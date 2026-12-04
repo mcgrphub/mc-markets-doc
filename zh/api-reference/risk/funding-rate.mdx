@@ -26,12 +26,14 @@ description: "资金费率相关 OpenAPI 接口。"
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| size | integer | 否 | 每页显示条数 |
-| current | integer | 否 | 当前页码 |
-| orderBy | string | 否 | 支持多字段排序，用逗号分隔 |
-| orderDirection | string | 否 | ASC升序/DESC降序，多字段时用逗号分隔; 可选值：`ASC`, `DESC` |
+| size | integer | 否 | 每页条数，范围 1 至 1000 |
+| current | integer | 否 | 页码，从 1 开始 |
 | symbol | string | 是 | 交易币种 |
-| isSettlementRate | boolean | 否 | 是否是结算价; 可选值：`true`, `false` |
+| isSettlementRate | boolean | 否 | 查询结算费率记录，默认 `true` |
+| rateView | string | 否 | `RAW` 为原始分量（默认），`DIRECTIONAL` 提供方向费率 |
+| businessLineId | integer | 否 | 如传入，必须等于签名密钥绑定的业务线 |
+
+查询范围由签名密钥绑定的业务线决定。旧历史记录可能缺少方向费率和快照字段。响应顶层的 `businessLineId` 为 JSON 整数，`rateView` 为实际返回的费率视图。
 
 ### 响应 `data` 字段
 
@@ -39,8 +41,8 @@ description: "资金费率相关 OpenAPI 接口。"
 | --- | --- | --- |
 | records | array | 当前页记录列表 |
 | total | integer | 总记录数 |
-| size | integer | 每页条数 |
-| current | integer | 当前页码 |
+| size | integer | 每页条数，范围 1 至 1000 |
+| current | integer | 页码，从 1 开始 |
 | pages | integer | 总页数 |
 | hasPrevious | boolean | 是否有上一页 |
 | hasNext | boolean | 是否有下一页 |
@@ -49,7 +51,6 @@ description: "资金费率相关 OpenAPI 接口。"
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| businessLineId | string | 业务线 ID |
 | symbol | string | 交易品种 |
 | fundingRate | string | 资金费率 |
 | fundingRateStr | string | 资金费率原始字符串 |
@@ -64,10 +65,36 @@ description: "资金费率相关 OpenAPI 接口。"
 | longInterestRateStr | string | 多头利息费率原始字符串 |
 | shortInterestRate | string | 空头利息费率 |
 | shortInterestRateStr | string | 空头利息费率原始字符串 |
-| isSettlementRate | boolean | 是否为结算费率记录 |
+| isSettlementRate | boolean | 查询结算费率记录，默认 `true` |
 | nextSettlementTime | string | 下次结算时间（Unix 毫秒时间戳） |
 | timestamp | string | 资金费率生成时间（Unix 毫秒时间戳） |
 | settlementCycle | string | 结算周期（秒） |
+| businessLineId | integer | 业务线 ID，JSON int64 |
+| rateView | string | 返回视图，`RAW` 或 `DIRECTIONAL` |
+| financingSnapshotId | string | 已冻结的融资费率快照 ID |
+| financingConfigRevision | string | 生效配置版本，格式为 `businessLineId:configId:version` |
+| financingSnapshotTimestamp | integer | 正式快照时间，UTC 毫秒 |
+| financingRateVersion | integer | 方向计算版本 |
+| longFinancingRate | string | 多头小时融资费率，十进制小数，可为负 |
+| shortFinancingRate | string | 空头小时融资费率，十进制小数，可为负 |
+| longFinancingAnnualRatePct | string | 包含资金费率的多头年化融资百分数，`5.876` 表示 5.876% |
+| shortFinancingAnnualRatePct | string | 包含资金费率的空头年化融资百分数，可为负 |
+| ratePurpose | string | 历史分页返回 `LATEST_RECORD` |
+| externalSampleCount | integer | 有效的外部小时样本数，范围 0 至 168 |
+| externalMeanAnnualPct | string | 外部样本的平均年化百分数 |
+| externalWindowFromTimestamp | integer | 外部样本窗口起点，UTC 毫秒，含起点 |
+| externalWindowToTimestamp | integer | 外部样本窗口终点，UTC 毫秒，不含终点 |
+| externalSource | object | 冻结的外部行情源，可能为空 |
+
+`externalSource`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| mappingRevision | string | 来源映射版本 |
+| marketSourceId | integer | 主行情源 ID，JSON int64 |
+| lpCode | string | 流动性源编码 |
+| sourceSymbol | string | 来源品种标识 |
+| availability | string | `SUPPORTED` 或 `UNSUPPORTED` |
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-risk/funding-rate" \

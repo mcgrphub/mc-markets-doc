@@ -22,7 +22,7 @@ Paths in this group use the `/openapi/v1/mc-account/` prefix.
 
 `GET /openapi/v1/mc-account/funding-fee-record/page/v2` — permission `READ`.
 
-`feeType` is fixed to INTEREST_FEE/FUNDING_FEE; amounts are aggregated by `positionId` + `dealTime`.
+Omit `viewMode` for the original history, which groups charges by position ID and fee time. Use `SUMMARY` to include normal hourly fees and posted catch-up charges.
 
 ### Query / path parameters
 
@@ -36,6 +36,11 @@ Paths in this group use the `/openapi/v1/mc-account/` prefix.
 | login | string | No | Trading account login |
 | dealTimeStart | string | No | Fee start time, yyyy-MM-dd HH:mm:ss |
 | dealTimeEnd | string | No | Fee end time, yyyy-MM-dd HH:mm:ss |
+| viewMode | string | No | Set to `SUMMARY` to query consolidated charges |
+| settledAtFrom | integer | No | `SUMMARY` only. Inclusive posting-time lower bound in UTC milliseconds. |
+| settledAtTo | integer | No | `SUMMARY` only. Inclusive posting-time upper bound in UTC milliseconds. |
+
+For `SUMMARY`, provide `login` or use `userId` as a fallback. Use positive `current` and `size`. If you send `orderDirection`, use `DESC`. The original history accepts `dealTimeStart`, `dealTimeEnd`, and `orderBy`.
 
 ### Response `data` fields
 
@@ -78,6 +83,19 @@ Paths in this group use the `/openapi/v1/mc-account/` prefix.
 | createTimeTimestamp | string | Creation time in Unix milliseconds |
 | updateTimeTimestamp | string | Update time in Unix milliseconds |
 | batchTimeTimestamp | string | Settlement batch time in Unix milliseconds |
+
+### `SUMMARY` response
+
+`total` and `pages` are always 0. Use `hasNext` to check for another page. Some record fields can be null. Read the catch-up balance change from `amount` or `amountDisplay`. The view returns these additional fields.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| feeType | string | Fee type for a single catch-up charge, `FUNDING_FEE` or `INTEREST_FEE` |
+| settlementMode | string | `MARKET_REOPEN_CATCHUP` for a catch-up charge, null for ordinary records |
+| catchupBatchId | string | Representative catch-up batch ID for the group |
+| batchAmount | string | Balance change, negative for debits, with 6 decimal places for USDC and 8 for other currencies |
+| settlementSymbol | string | Compatibility field that is always null. Read the denomination from `symbol`. |
+| postedAt | string | Posting time of the last catch-up charge in the group, in UTC milliseconds |
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/funding-fee-record/page/v2" \

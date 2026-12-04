@@ -193,6 +193,8 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 
 `POST /openapi/v1/mc-trade/trade/orders/close` — 权限 `TRADE`。
 
+合约账户在 STRICT 模式下必须提供 `clientRequestId`。合约请求主动传入该编号时也采用相同规则。此时 `position` 和 `volumeExt` 必须是正的 JSON int64。现货账户忽略 `clientRequestId`。
+
 ### 请求体（JSON）
 
 | 字段 | 类型 | 必填 | 说明 |
@@ -202,7 +204,9 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 | volumeExt | integer | 是 | 交易量（持仓量精度换算后），如下单 1 手则传入 100000000 |
 | price | number | 否 | 下单价格，不传默认0, 0为市价，其他为限价 |
 | type | integer | 是 | 订单类型             "0-OP_BUY: 市价买入",             "1-OP_SELL: 市价卖出",             "2-OP_BUY_LIMIT: 限价买入挂单",             "3-OP_SELL_LIMIT: 限价卖出挂单",             "4-OP_BUY_STOP: 止损买入挂单",             "5-OP_SELL_STOP: 止损卖出挂单",             "6-OP_BUY_STOP_LIMIT: 止损限价买入挂单",             "7-OP_SELL_STOP_LIMIT: 止损限价卖出挂单",             "8-OP_CLOSE_BY: 相互平仓订单，该操作仅适用于锁仓模式" |
-| position | integer | 否 | 持仓ID, 默认0 |
+| position | integer | 否 | 持仓 ID。编号合约请求必填，旧调用默认 0。 |
+| clientRequestId | string | 否 | 合约请求编号，8 至 64 位，首位是 ASCII 字母或数字，其余可包含下划线和连字符。 |
+| forceClose | integer | 否 | 传 `1` 表示全部关闭。 |
 | typeFill | integer | 是 | 成交类型             "0-Fill or Kill（成交或取消）。订单必须全部成交或直接取消，不保留部分未成交量。",             "1-Immediate or Cancel（立即或取消）。订单可部分成交，剩余未成交量自动取消。",             "2-剩余量回退队列。该模式用于挂单（如限价挂单、止损挂单），仅支持“交易所执行的市价单”场景：未成交部分会重新加入订单队列等待后续成交。",             "3-BOC（Book or Cancel，订单簿或取消）。订单只能在市场深度（订单簿）中提交，若下单时能立即成交则直接取消。" |
 | typeTime | integer | 否 | 有效期类型，不传默认0             "0-取消前有效",             "1-当天有效",             "2-指定时间",             "3-指定某日。到期时间为指定某日的00:00或最近的交易时间" |
 | expiration | integer | 否 | 过期时间戳（typeTime=2时必填），不传默认0不自动过期 |

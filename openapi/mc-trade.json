@@ -5402,7 +5402,7 @@
                   },
                   "volumeExt": {
                     "type": "integer",
-                    "description": "交易量（持仓量精度换算后），如下单 1 手则传入 100000000",
+                    "description": "按持仓量精度换算的交易量。合约编号请求必须传 JSON 正整数。",
                     "format": "int64",
                     "example": "2100000000"
                   },
@@ -5419,7 +5419,7 @@
                   },
                   "position": {
                     "type": "integer",
-                    "description": "持仓ID, 默认0",
+                    "description": "持仓 ID。合约编号请求必须传 JSON 正整数，旧调用默认 0。",
                     "format": "int64",
                     "example": "31000"
                   },
@@ -5461,6 +5461,15 @@
                     "type": "number",
                     "description": "市价参考价格（可选），不能小于0",
                     "example": "30000.5"
+                  },
+                  "clientRequestId": {
+                    "type": "string",
+                    "description": "合约编号请求的单笔请求编号。STRICT 合约必填，现货忽略。",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$"
+                  },
+                  "forceClose": {
+                    "type": "integer",
+                    "description": "传 1 表示全部关闭。"
                   }
                 },
                 "required": [
