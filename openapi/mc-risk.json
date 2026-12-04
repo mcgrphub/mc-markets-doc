@@ -235,7 +235,8 @@
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 1000
+              "maximum": 1000,
+              "default": 10
             }
           },
           {
@@ -245,7 +246,8 @@
             "description": "页码，从 1 开始。",
             "schema": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "default": 1
             }
           },
           {
@@ -425,14 +427,14 @@
                               "nextSettlementTime": {
                                 "title": "下次结算时间 unix时间戳",
                                 "type": "string",
-                                "description": "下次结算时间（Unix 毫秒时间戳）",
-                                "example": "1697331200000"
+                                "description": "下次结算时间，Unix 秒时间戳。",
+                                "example": "1697334800"
                               },
                               "timestamp": {
                                 "title": "资金费率生成时间 unix时间戳",
                                 "type": "string",
-                                "description": "资金费率生成时间（Unix 毫秒时间戳）",
-                                "example": "1697331200000"
+                                "description": "资金费率记录时间，Unix 秒时间戳。",
+                                "example": "1697331200"
                               },
                               "settlementCycle": {
                                 "title": "结算周期（单位：秒）",

@@ -26,8 +26,8 @@ description: "资金费率相关 OpenAPI 接口。"
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| size | integer | 否 | 每页条数，范围 1 至 1000 |
-| current | integer | 否 | 页码，从 1 开始 |
+| size | integer | 否 | 每页条数，范围 1 至 1000，默认 10 |
+| current | integer | 否 | 页码，从 1 开始，默认 1 |
 | symbol | string | 是 | 交易币种 |
 | isSettlementRate | boolean | 否 | 查询结算费率记录，默认 `true` |
 | rateView | string | 否 | `RAW` 为原始分量（默认），`DIRECTIONAL` 提供方向费率 |
@@ -65,9 +65,9 @@ description: "资金费率相关 OpenAPI 接口。"
 | longInterestRateStr | string | 多头利息费率原始字符串 |
 | shortInterestRate | string | 空头利息费率 |
 | shortInterestRateStr | string | 空头利息费率原始字符串 |
-| isSettlementRate | boolean | 查询结算费率记录，默认 `true` |
-| nextSettlementTime | string | 下次结算时间（Unix 毫秒时间戳） |
-| timestamp | string | 资金费率生成时间（Unix 毫秒时间戳） |
+| isSettlementRate | boolean | 是否为结算费率记录 |
+| nextSettlementTime | string | 下次结算时间（Unix 秒时间戳） |
+| timestamp | string | 资金费率记录时间（Unix 秒时间戳） |
 | settlementCycle | string | 结算周期（秒） |
 | businessLineId | integer | 业务线 ID，JSON int64 |
 | rateView | string | 返回视图，`RAW` 或 `DIRECTIONAL` |
