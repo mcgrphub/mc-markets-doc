@@ -26,8 +26,8 @@ Paths in this group use the `/openapi/v1/mc-risk/` prefix.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| size | integer | No | Page size, from 1 to 1000 |
-| current | integer | No | Page number, starting at 1 |
+| size | integer | No | Page size, from 1 to 1000. Defaults to 10. |
+| current | integer | No | Page number, starting at 1. Defaults to 1. |
 | symbol | string | Yes | Trading symbol |
 | isSettlementRate | boolean | No | Query settlement rate records. Defaults to `true`. |
 | rateView | string | No | `RAW` returns the original components by default. `DIRECTIONAL` includes directional rates. |
@@ -65,9 +65,9 @@ The API key determines the business line for this query. Older history records m
 | longInterestRateStr | string | Long interest rate raw decimal string |
 | shortInterestRate | string | Short Interest Rate |
 | shortInterestRateStr | string | Short interest rate raw decimal string |
-| isSettlementRate | boolean | Query settlement rate records. Defaults to `true`. |
-| nextSettlementTime | string | Next settlement time Unix timestamp |
-| timestamp | string | Funding rate generation time Unix timestamp |
+| isSettlementRate | boolean | Whether the record is a settlement rate |
+| nextSettlementTime | string | Next settlement time in Unix seconds |
+| timestamp | string | Funding rate record time in Unix seconds |
 | settlementCycle | string | Settlement cycle (unit: seconds) |
 | businessLineId | integer | Business line ID as a JSON int64 |
 | rateView | string | Returned view, `RAW` or `DIRECTIONAL` |
