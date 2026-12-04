@@ -22,7 +22,7 @@ description: "资金费历史相关 OpenAPI 接口。"
 
 `GET /openapi/v1/mc-account/funding-fee-record/page/v2` — 权限 `READ`。
 
-feeType固定为INTEREST_FEE/FUNDING_FEE，按positionId+dealTime分组汇总amount
+省略 `viewMode` 时沿用历史分页，按持仓 ID 和扣费时间汇总。`SUMMARY` 同时查询正常小时费和已入账的补收费用。
 
 ### 查询 / 路径参数
 
@@ -36,6 +36,11 @@ feeType固定为INTEREST_FEE/FUNDING_FEE，按positionId+dealTime分组汇总amo
 | login | string | 否 | 交易账户登录号 |
 | dealTimeStart | string | 否 | 开始扣费时间，格式为 yyyy-MM-dd HH:mm:ss |
 | dealTimeEnd | string | 否 | 结束扣费时间，格式为 yyyy-MM-dd HH:mm:ss |
+| viewMode | string | 否 | 传入 `SUMMARY` 查询合并后的费用 |
+| settledAtFrom | integer | 否 | 仅 `SUMMARY`，入账时间下界（含），UTC 毫秒 |
+| settledAtTo | integer | 否 | 仅 `SUMMARY`，入账时间上界（含），UTC 毫秒 |
+
+`SUMMARY` 需要传入 `login`（兼容使用 `userId`）。`current` 和 `size` 必须大于 0，`orderDirection` 如传入仅支持 `DESC`。`dealTimeStart`、`dealTimeEnd` 和 `orderBy` 仅用于历史分页。
 
 ### 响应 `data` 字段
 
@@ -78,6 +83,19 @@ feeType固定为INTEREST_FEE/FUNDING_FEE，按positionId+dealTime分组汇总amo
 | createTimeTimestamp | string | 记录创建时间毫秒时间戳 |
 | updateTimeTimestamp | string | 记录更新时间毫秒时间戳 |
 | batchTimeTimestamp | string | 费用结算批次时间毫秒时间戳 |
+
+### `SUMMARY` 响应
+
+`total` 和 `pages` 固定为 0。通过 `hasNext` 判断是否还有下一页。记录中的部分字段允许为空，补收金额使用 `amount` 或 `amountDisplay`。以下为该视图额外返回的字段。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| feeType | string | 单笔补收的费用类型，`FUNDING_FEE` 或 `INTEREST_FEE` |
+| settlementMode | string | 补收为 `MARKET_REOPEN_CATCHUP`，普通记录为空 |
+| catchupBatchId | string | 代表该汇总组的补收批次 ID |
+| batchAmount | string | 余额变化金额，扣款为负。USDC 6 位，其他币种 8 位 |
+| settlementSymbol | string | 兼容字段，固定为空，计价币种见 `symbol` |
+| postedAt | string | 组内最后一笔补收入账时间，UTC 毫秒 |
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/funding-fee-record/page/v2" \

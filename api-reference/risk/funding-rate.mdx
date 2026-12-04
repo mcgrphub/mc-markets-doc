@@ -26,12 +26,14 @@ Paths in this group use the `/openapi/v1/mc-risk/` prefix.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| size | integer | No | Page size |
-| current | integer | No | Current page number |
-| orderBy | string | No | Multi-field sort; comma-separated fields |
-| orderDirection | string | No | ASC ascending / DESC descending; comma-separated for multiple fields; Allowed values: `ASC`, `DESC` |
+| size | integer | No | Page size, from 1 to 1000 |
+| current | integer | No | Page number, starting at 1 |
 | symbol | string | Yes | Trading symbol |
-| isSettlementRate | boolean | No | Whether this is the settlement rate; Allowed values: `true`, `false` |
+| isSettlementRate | boolean | No | Query settlement rate records. Defaults to `true`. |
+| rateView | string | No | `RAW` returns the original components by default. `DIRECTIONAL` includes directional rates. |
+| businessLineId | integer | No | If supplied, this must match the business line bound to the API key. |
+
+The API key determines the business line for this query. Older history records may lack directional rates and snapshot fields. The response envelope returns `businessLineId` as a JSON integer and `rateView` as the selected view.
 
 ### Response `data` fields
 
@@ -39,8 +41,8 @@ Paths in this group use the `/openapi/v1/mc-risk/` prefix.
 | --- | --- | --- |
 | records | array | Records on the current page |
 | total | integer | Total record count in standard mode; `0` in cursor mode |
-| size | integer | Page size |
-| current | integer | Current page number |
+| size | integer | Page size, from 1 to 1000 |
+| current | integer | Page number, starting at 1 |
 | pages | integer | Total page count in standard mode; `0` in cursor mode |
 | hasPrevious | boolean | Whether a previous page exists |
 | hasNext | boolean | Whether a next page exists |
@@ -49,7 +51,6 @@ Paths in this group use the `/openapi/v1/mc-risk/` prefix.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| businessLineId | string | Business line ID |
 | symbol | string | Trading symbol |
 | fundingRate | string | Funding Rate |
 | fundingRateStr | string | Funding rate raw decimal string |
@@ -64,10 +65,36 @@ Paths in this group use the `/openapi/v1/mc-risk/` prefix.
 | longInterestRateStr | string | Long interest rate raw decimal string |
 | shortInterestRate | string | Short Interest Rate |
 | shortInterestRateStr | string | Short interest rate raw decimal string |
-| isSettlementRate | boolean | Whether it is the settlement rate |
+| isSettlementRate | boolean | Query settlement rate records. Defaults to `true`. |
 | nextSettlementTime | string | Next settlement time Unix timestamp |
 | timestamp | string | Funding rate generation time Unix timestamp |
 | settlementCycle | string | Settlement cycle (unit: seconds) |
+| businessLineId | integer | Business line ID as a JSON int64 |
+| rateView | string | Returned view, `RAW` or `DIRECTIONAL` |
+| financingSnapshotId | string | Frozen financing rate snapshot ID |
+| financingConfigRevision | string | Effective configuration revision, formatted as `businessLineId:configId:version` |
+| financingSnapshotTimestamp | integer | Official snapshot time in UTC milliseconds |
+| financingRateVersion | integer | Directional calculation version |
+| longFinancingRate | string | Hourly long financing rate as a decimal fraction, which may be negative |
+| shortFinancingRate | string | Hourly short financing rate as a decimal fraction, which may be negative |
+| longFinancingAnnualRatePct | string | Annualized long financing percentage including funding, where `5.876` means 5.876% |
+| shortFinancingAnnualRatePct | string | Annualized short financing percentage including funding, which may be negative |
+| ratePurpose | string | History requests return `LATEST_RECORD` |
+| externalSampleCount | integer | Number of valid external hourly samples, from 0 to 168 |
+| externalMeanAnnualPct | string | Mean annualized percentage from external samples |
+| externalWindowFromTimestamp | integer | Inclusive start of the external sample window in UTC milliseconds |
+| externalWindowToTimestamp | integer | Exclusive end of the external sample window in UTC milliseconds |
+| externalSource | object | Frozen external market data source, which may be null |
+
+`externalSource`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| mappingRevision | string | Source mapping revision |
+| marketSourceId | integer | Primary market data source ID as a JSON int64 |
+| lpCode | string | Liquidity provider code |
+| sourceSymbol | string | Source symbol |
+| availability | string | `SUPPORTED` or `UNSUPPORTED` |
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-risk/funding-rate" \

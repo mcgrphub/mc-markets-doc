@@ -221,7 +221,7 @@
       "get": {
         "summary": "分页查询交易币种资金费率历史数据",
         "deprecated": false,
-        "description": "分页查询交易品种资金费率历史",
+        "description": "按签名密钥绑定的业务线查询历史。支持 RAW（默认）和 DIRECTIONAL；仅支持历史用途。",
         "operationId": "page",
         "tags": [
           "资金费率"
@@ -231,52 +231,21 @@
             "name": "size",
             "in": "query",
             "required": false,
-            "description": "每页显示条数",
+            "description": "每页条数，范围 1 至 1000。",
             "schema": {
               "type": "integer",
-              "description": "每页显示条数",
-              "title": "每页显示条数",
-              "example": "10"
+              "minimum": 1,
+              "maximum": 1000
             }
           },
           {
             "name": "current",
             "in": "query",
             "required": false,
-            "description": "当前页码",
+            "description": "页码，从 1 开始。",
             "schema": {
               "type": "integer",
-              "description": "当前页码",
-              "title": "当前页",
-              "example": "1"
-            }
-          },
-          {
-            "name": "orderBy",
-            "in": "query",
-            "required": false,
-            "description": "支持多字段排序，用逗号分隔",
-            "schema": {
-              "type": "string",
-              "description": "支持多字段排序，用逗号分隔",
-              "title": "排序字段",
-              "example": "id,createTime"
-            }
-          },
-          {
-            "name": "orderDirection",
-            "in": "query",
-            "required": false,
-            "description": "ASC升序/DESC降序，多字段时用逗号分隔",
-            "schema": {
-              "type": "string",
-              "description": "ASC升序/DESC降序，多字段时用逗号分隔",
-              "title": "排序方向",
-              "example": "DESC,ASC",
-              "enum": [
-                "ASC",
-                "DESC"
-              ]
+              "minimum": 1
             }
           },
           {
@@ -293,14 +262,37 @@
             "name": "isSettlementRate",
             "in": "query",
             "required": false,
-            "description": "是否是结算价",
+            "description": "查询结算费率记录，默认 true。",
             "schema": {
               "type": "boolean",
-              "description": "是否是结算价",
+              "default": true
+            }
+          },
+          {
+            "name": "rateView",
+            "in": "query",
+            "required": false,
+            "description": "费率视图。RAW 为原始分量，DIRECTIONAL 提供方向费率。",
+            "schema": {
+              "type": "string",
+              "description": "费率视图。RAW 为原始分量，DIRECTIONAL 提供方向费率。",
               "enum": [
-                "true",
-                "false"
-              ]
+                "RAW",
+                "DIRECTIONAL"
+              ],
+              "default": "RAW"
+            }
+          },
+          {
+            "name": "businessLineId",
+            "in": "query",
+            "required": false,
+            "description": "可选校验值，必须等于签名密钥绑定的业务线。",
+            "schema": {
+              "type": "integer",
+              "description": "可选校验值，必须等于签名密钥绑定的业务线。",
+              "format": "int64",
+              "minimum": 1
             }
           }
         ],
@@ -333,10 +325,10 @@
                             "type": "object",
                             "properties": {
                               "businessLineId": {
-                                "title": "业务线 ID",
-                                "type": "string",
-                                "description": "业务线 ID",
-                                "example": "1"
+                                "type": "integer",
+                                "description": "业务线 ID，JSON int64",
+                                "nullable": true,
+                                "format": "int64"
                               },
                               "symbol": {
                                 "title": "币种",
@@ -447,6 +439,112 @@
                                 "type": "string",
                                 "description": "结算周期（秒）",
                                 "example": "3600"
+                              },
+                              "rateView": {
+                                "type": "string",
+                                "description": "返回视图，`RAW` 或 `DIRECTIONAL`",
+                                "nullable": true
+                              },
+                              "financingSnapshotId": {
+                                "type": "string",
+                                "description": "已冻结的融资费率快照 ID",
+                                "nullable": true
+                              },
+                              "financingConfigRevision": {
+                                "type": "string",
+                                "description": "生效配置版本，格式为 `businessLineId:configId:version`",
+                                "nullable": true
+                              },
+                              "financingSnapshotTimestamp": {
+                                "type": "integer",
+                                "description": "正式快照时间，UTC 毫秒",
+                                "nullable": true,
+                                "format": "int64"
+                              },
+                              "financingRateVersion": {
+                                "type": "integer",
+                                "description": "方向计算版本",
+                                "nullable": true
+                              },
+                              "longFinancingRate": {
+                                "type": "string",
+                                "description": "多头小时融资费率，十进制小数，可为负",
+                                "nullable": true
+                              },
+                              "shortFinancingRate": {
+                                "type": "string",
+                                "description": "空头小时融资费率，十进制小数，可为负",
+                                "nullable": true
+                              },
+                              "longFinancingAnnualRatePct": {
+                                "type": "string",
+                                "description": "包含资金费率的多头年化融资百分数，`5.876` 表示 5.876%",
+                                "nullable": true
+                              },
+                              "shortFinancingAnnualRatePct": {
+                                "type": "string",
+                                "description": "包含资金费率的空头年化融资百分数，可为负",
+                                "nullable": true
+                              },
+                              "ratePurpose": {
+                                "type": "string",
+                                "description": "历史分页返回 `LATEST_RECORD`",
+                                "nullable": true
+                              },
+                              "externalSampleCount": {
+                                "type": "integer",
+                                "description": "有效的外部小时样本数，范围 0 至 168",
+                                "nullable": true
+                              },
+                              "externalMeanAnnualPct": {
+                                "type": "string",
+                                "description": "外部样本的平均年化百分数",
+                                "nullable": true
+                              },
+                              "externalWindowFromTimestamp": {
+                                "type": "integer",
+                                "description": "外部样本窗口起点，UTC 毫秒，含起点",
+                                "nullable": true,
+                                "format": "int64"
+                              },
+                              "externalWindowToTimestamp": {
+                                "type": "integer",
+                                "description": "外部样本窗口终点，UTC 毫秒，不含终点",
+                                "nullable": true,
+                                "format": "int64"
+                              },
+                              "externalSource": {
+                                "type": "object",
+                                "description": "冻结的外部行情源，可能为空",
+                                "nullable": true,
+                                "properties": {
+                                  "mappingRevision": {
+                                    "type": "string",
+                                    "description": "来源映射版本",
+                                    "nullable": true
+                                  },
+                                  "marketSourceId": {
+                                    "type": "integer",
+                                    "description": "主行情源 ID，JSON int64",
+                                    "nullable": true,
+                                    "format": "int64"
+                                  },
+                                  "lpCode": {
+                                    "type": "string",
+                                    "description": "流动性源编码",
+                                    "nullable": true
+                                  },
+                                  "sourceSymbol": {
+                                    "type": "string",
+                                    "description": "来源品种标识",
+                                    "nullable": true
+                                  },
+                                  "availability": {
+                                    "type": "string",
+                                    "description": "`SUPPORTED` 或 `UNSUPPORTED`",
+                                    "nullable": true
+                                  }
+                                }
                               }
                             }
                           }
@@ -489,6 +587,19 @@
                     },
                     "success": {
                       "type": "boolean"
+                    },
+                    "businessLineId": {
+                      "type": "integer",
+                      "description": "签名密钥绑定的业务线。",
+                      "format": "int64"
+                    },
+                    "rateView": {
+                      "type": "string",
+                      "description": "实际返回的费率视图。",
+                      "enum": [
+                        "RAW",
+                        "DIRECTIONAL"
+                      ]
                     }
                   }
                 }

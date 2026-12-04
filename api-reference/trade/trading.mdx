@@ -193,6 +193,8 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 
 `POST /openapi/v1/mc-trade/trade/orders/close` — permission `TRADE`.
 
+Contract accounts in STRICT mode require `clientRequestId`. The same rules apply when a contract request supplies the ID explicitly. Send `position` and `volumeExt` as positive JSON int64 values. Spot accounts ignore `clientRequestId`.
+
 ### Request body (JSON)
 
 | Field | Type | Required | Description |
@@ -202,7 +204,9 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 | volumeExt | integer | Yes | Volume scaled to position-volume precision; send 100000000 for 1 lot |
 | price | number | No | Order price; defaults to 0 if omitted; 0 = market, any other value = limit |
 | type | integer | Yes | Order type: 0 OP_BUY market buy; 1 OP_SELL market sell; 2 OP_BUY_LIMIT buy limit; 3 OP_SELL_LIMIT sell limit; 4 OP_BUY_STOP buy stop; 5 OP_SELL_STOP sell stop; 6 OP_BUY_STOP_LIMIT buy stop-limit; 7 OP_SELL_STOP_LIMIT sell stop-limit; 8 OP_CLOSE_BY close by an opposite position in hedging mode |
-| position | integer | No | Position ID; defaults to 0 |
+| position | integer | No | Position ID. Required for numbered contract requests. Defaults to 0 for legacy requests. |
+| clientRequestId | string | No | Contract request ID, 8 to 64 characters, starting with an ASCII letter or digit. Later characters may also include underscores and hyphens. |
+| forceClose | integer | No | Set to `1` to close the entire position. |
 | typeFill | integer | Yes | Fill policy: 0 Fill or Kill requires a full fill or cancels the order; 1 Immediate or Cancel permits a partial fill and cancels the remainder; 2 Return puts the remainder back in the queue for supported exchange execution orders; 3 Book or Cancel places the order in the book only and cancels it if it would execute immediately |
 | typeTime | integer | No | Time policy, default 0: 0 good till canceled; 1 valid for the day; 2 valid until a specified time; 3 valid until 00:00 on a specified date or the nearest trading time |
 | expiration | integer | No | Expiration timestamp, required when typeTime=2. Default 0 means no automatic expiration |
