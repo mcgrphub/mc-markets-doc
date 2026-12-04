@@ -241,3 +241,7 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-trade/export-tasks/TASK_D
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE"
 ```
+
+## List TWAP export history
+
+Send `source=TWAP`, `accountKind` and `accountId` to `GET /openapi/v1/mc-trade/export-tasks`. Vault contracts also require `vaultId`. Use `pageSize` (default 20, maximum 100) and `cursor` for pagination. Keep the account scope and page size when fetching the next page.

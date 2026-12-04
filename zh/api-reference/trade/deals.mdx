@@ -302,3 +302,9 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/deals
   "timeZone": "Asia/Shanghai"
 }'
 ```
+
+## TWAP 成交 CSV 导出
+
+创建时传 `source=TWAP`、`accountKind`、`accountId`、`clientRequestId`、`sort=DEAL_TIME_DESC` 和 IANA `timeZone`。金库合约必须传 `vaultId`。查询或下载时使用创建任务的同一账户范围。
+
+`fromMs`、`toMs` 使用 UTC 毫秒闭区间，可以省略或传 null。TWAP 模式不接受普通成交导出的 `from`、`to`。可用筛选为 `strategyId`、`symbol`、`side` 和 `positionType`，现货不支持 `positionType`。
