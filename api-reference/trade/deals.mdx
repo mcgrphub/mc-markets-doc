@@ -302,3 +302,9 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/deals
   "timeZone": "Asia/Shanghai"
 }'
 ```
+
+## TWAP fill CSV export
+
+To create the task, send `source=TWAP`, `accountKind`, `accountId`, `clientRequestId`, `sort=DEAL_TIME_DESC` and an IANA `timeZone`. Vault contracts also require `vaultId`. Use the same account scope when reading or downloading the task.
+
+`fromMs` and `toMs` are inclusive UTC millisecond bounds. You can omit them or send null. Omit the ordinary export fields `from` and `to` in TWAP mode. Optional filters include `strategyId`, `symbol`, `side` and `positionType`. Omit `positionType` for spot accounts.

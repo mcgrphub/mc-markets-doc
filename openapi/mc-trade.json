@@ -11576,7 +11576,7 @@
       "post": {
         "summary": "创建成交历史 CSV 导出任务",
         "deprecated": false,
-        "description": "",
+        "description": "。TWAP 模式传 source=TWAP，日期使用可省略或为 null 的 UTC 毫秒闭区间，不允许传入旧 from/to 字段。",
         "operationId": "create_1",
         "tags": [
           "成交历史 CSV 导出"
@@ -11587,74 +11587,191 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "clientRequestId": {
-                    "maxLength": 64,
-                    "minLength": 0,
-                    "type": "string",
-                    "description": "客户端幂等请求标识，去除首尾空白后为 1 到 64 个可打印字符"
-                  },
-                  "sourceView": {
-                    "type": "string",
-                    "description": "来源列表：SPOT、CONTRACT、PORTFOLIO、VAULT；旧调用可不传",
-                    "enum": [
-                      "SPOT",
-                      "CONTRACT",
-                      "PORTFOLIO",
-                      "VAULT"
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "clientRequestId": {
+                        "maxLength": 64,
+                        "minLength": 0,
+                        "type": "string",
+                        "description": "客户端幂等请求标识，去除首尾空白后为 1 到 64 个可打印字符"
+                      },
+                      "sourceView": {
+                        "type": "string",
+                        "description": "来源列表：SPOT、CONTRACT、PORTFOLIO、VAULT；旧调用可不传",
+                        "enum": [
+                          "SPOT",
+                          "CONTRACT",
+                          "PORTFOLIO",
+                          "VAULT"
+                        ],
+                        "nullable": true
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "账户数据类型：SPOT、CONTRACT 或 SPOT_CONTRACT",
+                        "enum": [
+                          "SPOT",
+                          "CONTRACT",
+                          "SPOT_CONTRACT"
+                        ]
+                      },
+                      "from": {
+                        "type": "integer",
+                        "description": "查询开始时间，Unix 秒，UTC epoch",
+                        "format": "int64"
+                      },
+                      "to": {
+                        "type": "integer",
+                        "description": "查询结束时间，Unix 秒，UTC epoch；必须不早于 from",
+                        "format": "int64"
+                      },
+                      "symbol": {
+                        "maxLength": 64,
+                        "minLength": 0,
+                        "type": "string",
+                        "description": "可选交易品种；空值表示全部品种"
+                      },
+                      "sort": {
+                        "type": "string",
+                        "description": "固定倒序规则；成交与订单使用各自的排序枚举",
+                        "enum": [
+                          "DEAL_TIME_DESC",
+                          "ORDER_TIME_DESC"
+                        ]
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "CSV 语言标签；别名、空值与未知标签由共享目录规范化"
+                      },
+                      "timeZone": {
+                        "type": "string",
+                        "description": "IANA 时区标识"
+                      },
+                      "source": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          null
+                        ],
+                        "description": "普通导出省略 source 或传 null。"
+                      }
+                    },
+                    "required": [
+                      "clientRequestId",
+                      "type",
+                      "from",
+                      "to",
+                      "sort",
+                      "timeZone"
                     ],
-                    "nullable": true
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "fromMs"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "toMs"
+                          ]
+                        }
+                      ]
+                    }
                   },
-                  "type": {
-                    "type": "string",
-                    "description": "账户数据类型：SPOT、CONTRACT 或 SPOT_CONTRACT",
-                    "enum": [
-                      "SPOT",
-                      "CONTRACT",
-                      "SPOT_CONTRACT"
-                    ]
-                  },
-                  "from": {
-                    "type": "integer",
-                    "description": "查询开始时间，Unix 秒，UTC epoch",
-                    "format": "int64"
-                  },
-                  "to": {
-                    "type": "integer",
-                    "description": "查询结束时间，Unix 秒，UTC epoch；必须不早于 from",
-                    "format": "int64"
-                  },
-                  "symbol": {
-                    "maxLength": 64,
-                    "minLength": 0,
-                    "type": "string",
-                    "description": "可选交易品种；空值表示全部品种"
-                  },
-                  "sort": {
-                    "type": "string",
-                    "description": "固定倒序规则；成交与订单使用各自的排序枚举",
-                    "enum": [
-                      "DEAL_TIME_DESC",
-                      "ORDER_TIME_DESC"
-                    ]
-                  },
-                  "language": {
-                    "type": "string",
-                    "description": "CSV 语言标签；别名、空值与未知标签由共享目录规范化"
-                  },
-                  "timeZone": {
-                    "type": "string",
-                    "description": "IANA 时区标识"
+                  {
+                    "type": "object",
+                    "required": [
+                      "source",
+                      "accountKind",
+                      "accountId",
+                      "clientRequestId",
+                      "sort",
+                      "timeZone"
+                    ],
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "enum": [
+                          "TWAP"
+                        ]
+                      },
+                      "accountKind": {
+                        "type": "string",
+                        "enum": [
+                          "SPOT",
+                          "CONTRACT",
+                          "VAULT_CONTRACT"
+                        ]
+                      },
+                      "accountId": {
+                        "type": "string"
+                      },
+                      "vaultId": {
+                        "type": "string",
+                        "description": "仅金库合约必传，个人账户不传。"
+                      },
+                      "clientRequestId": {
+                        "type": "string",
+                        "maxLength": 64
+                      },
+                      "strategyId": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "symbol": {
+                        "type": "string",
+                        "nullable": true,
+                        "maxLength": 64
+                      },
+                      "side": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "BUY",
+                          "SELL",
+                          null
+                        ]
+                      },
+                      "positionType": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "OPEN",
+                          "REDUCE_ONLY",
+                          null
+                        ]
+                      },
+                      "fromMs": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "nullable": true
+                      },
+                      "toMs": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "nullable": true
+                      },
+                      "sort": {
+                        "type": "string",
+                        "enum": [
+                          "DEAL_TIME_DESC"
+                        ]
+                      },
+                      "language": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "timeZone": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
                   }
-                },
-                "required": [
-                  "clientRequestId",
-                  "type",
-                  "from",
-                  "to",
-                  "sort",
-                  "timeZone"
                 ]
               }
             }
@@ -12303,7 +12420,7 @@
       "get": {
         "summary": "查询成交历史 CSV 导出任务",
         "deprecated": false,
-        "description": "",
+        "description": "。读取 TWAP 任务须沿用创建时相同的完整账户范围，可传 source=TWAP。",
         "operationId": "get_1",
         "tags": [
           "成交历史 CSV 导出"
@@ -12319,6 +12436,47 @@
               "maxLength": 64,
               "minLength": 1,
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "TWAP"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "accountKind",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "VAULT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "accountId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "vaultId",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "仅金库合约必传，个人账户不传。"
             }
           }
         ],
@@ -12965,7 +13123,7 @@
       "get": {
         "summary": "下载成交历史 CSV",
         "deprecated": false,
-        "description": "",
+        "description": "。读取 TWAP 任务须沿用创建时相同的完整账户范围，可传 source=TWAP。",
         "operationId": "download_1",
         "tags": [
           "成交历史 CSV 导出"
@@ -12981,6 +13139,47 @@
               "maxLength": 64,
               "minLength": 1,
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "TWAP"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "accountKind",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "VAULT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "accountId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "vaultId",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "仅金库合约必传，个人账户不传。"
             }
           }
         ],
@@ -13055,7 +13254,7 @@
       "get": {
         "summary": "查询当前用户三类 CSV 导出历史",
         "deprecated": false,
-        "description": "",
+        "description": "。TWAP 导出历史需传 source=TWAP 和完整账户范围，仅接受账户参数、pageSize、cursor。",
         "operationId": "page",
         "tags": [
           "统一导出历史"
@@ -13115,6 +13314,47 @@
               "type": "string",
               "description": "服务端签名的不可变快照游标",
               "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "TWAP"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "accountKind",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "VAULT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "accountId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "vaultId",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "仅金库合约必传，个人账户不传。"
             }
           }
         ],

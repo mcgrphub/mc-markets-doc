@@ -241,3 +241,7 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-trade/export-tasks/TASK_D
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE"
 ```
+
+## 查询 TWAP 导出历史
+
+向 `GET /openapi/v1/mc-trade/export-tasks` 传入 `source=TWAP`、`accountKind` 和 `accountId`。金库合约同时传 `vaultId`。分页支持 `pageSize`（默认 20，最大 100）和 `cursor`。续页使用相同的账户范围和页大小。
