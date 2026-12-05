@@ -1,0 +1,204 @@
+---
+title: "RFQ quotes"
+sidebarTitle: "RFQ quotes"
+---
+
+## Endpoints
+
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| GET | /openapi/v1/mc-trade/trade/rfq-settings | READ | Get RFQ settings |
+| POST | /openapi/v1/mc-trade/trade/rfq-quotes | TRADE | Create an RFQ quote |
+| GET | `/openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}` | READ | Get an RFQ quote or execution result |
+| POST | `/openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}/acceptances` | TRADE | Accept an RFQ quote |
+| DELETE | `/openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}` | TRADE | Cancel an RFQ quote |
+
+Sign requests as described in [Authentication](/authentication) and use the [production gateway](/api-reference/base-url).
+
+## Get RFQ settings
+
+`GET /openapi/v1/mc-trade/trade/rfq-settings` · `READ`
+
+Returns the current global RFQ settings. When `configured=false`, the threshold, rate and validity fields can be null.
+
+Response `data`: `RfqSettingsView`.
+
+### Request example
+
+```bash
+curl -sS -X GET "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-settings" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+## Create an RFQ quote
+
+`POST /openapi/v1/mc-trade/trade/rfq-quotes` · `TRADE`
+
+Reuse the original `Idempotency-Key` when retrying the same request. Supply `vaultId` for a vault account and omit it for personal accounts. Take-profit and stop-loss prices are available for contract accounts. Use `previousQuoteId` to requote the same order intent.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Idempotency-Key` | header | string | Yes | 1 to 128 printable ASCII characters. Reuse for retries of the same request. |
+| `accountKind` | body | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `PERSONAL_CONTRACT`, `VAULT_CONTRACT` |
+| `login` | body | string | Yes | Execution account login. |
+| `vaultId` | body | string | No | Required for vault contracts. Omit for personal accounts. |
+| `symbol` | body | string | Yes | Exact trading symbol. |
+| `side` | body | string | Yes | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
+| `volumeExt` | body | string | Yes | Positive integer string in lots scaled by 100,000,000. |
+| `previousQuoteId` | body | string | No | Original quote ID when requoting the same trading intent. |
+| `priceSL` | body | string | No | Optional non-negative decimal stop-loss price for contracts. |
+| `priceTP` | body | string | No | Optional non-negative decimal take-profit price for contracts. |
+| `userSlippageLimitPercent` | body | string | No | Optional maximum slippage percentage as a decimal string. |
+
+Response `data`: `RfqQuoteView`.
+
+### Request example
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-quotes" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Idempotency-Key: YOUR_IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"accountKind":"SPOT","login":"10000001","symbol":"BTCUSDC","side":"BUY","volumeExt":"1000000"}'
+```
+
+## Get an RFQ quote or execution result
+
+`GET /openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}` · `READ`
+
+Reads the quote state or the execution result after acceptance. Omit query parameters and the request body.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `quoteId` | path | string | Yes | RFQ quote identifier. |
+
+Response `data`: `RfqQuoteView`.
+
+### Request example
+
+```bash
+curl -sS -X GET "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-quotes/12345" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+## Accept an RFQ quote
+
+`POST /openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}/acceptances` · `TRADE`
+
+Send an empty body. Reuse the original `Idempotency-Key` to retry the acceptance. If the state is `EXECUTING` or `RECONCILING`, use quote lookup to check the result.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `quoteId` | path | string | Yes | RFQ quote identifier. |
+| `Idempotency-Key` | header | string | Yes | 1 to 128 printable ASCII characters. Reuse for retries of the same request. |
+
+Response `data`: `RfqQuoteView`.
+
+### Request example
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-quotes/12345/acceptances" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Idempotency-Key: YOUR_IDEMPOTENCY_KEY"
+```
+
+## Cancel an RFQ quote
+
+`DELETE /openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}` · `TRADE`
+
+Cancels an unaccepted quote. Omit query parameters and the request body.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `quoteId` | path | string | Yes | RFQ quote identifier. |
+
+Response `data`: `RfqQuoteView`.
+
+### Request example
+
+```bash
+curl -sS -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-quotes/12345" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+### `RfqFillView`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `orderId` | string | Order identifier from the execution venue. |
+| `dealId` | string | Fill identifier from the execution venue. |
+| `filledVolumeExt` | string | Executed volume as an integer string scaled by 100,000,000 lots. |
+| `filledPrice` | string | Executed price at the quote’s price precision. |
+| `filledNotionalUsdc` | string | Filled Notional Usdc |
+| `ordinaryFeeUsdc` | string | Ordinary fee in USDC. The estimate can be null when unavailable. |
+| `rfqExtraFeeUsdc` | string | RFQ fee in USDC. On a quote this is an estimate, rounded up to six decimal places. |
+| `totalFeeUsdc` | string | Sum of ordinary and RFQ fees in USDC, to six decimal places. |
+| `filledAt` | integer | Fill time in Unix milliseconds. |
+
+### `RfqQuoteView`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `quoteId` | string | Quote Id |
+| `accountKind` | string | Account type for this execution. |
+| `login` | string | Trading account login. In the vault overview this is null until an account is assigned. |
+| `vaultId` | string / null | Public vault identifier. Personal accounts have no vault identifier. |
+| `symbol` | string | Symbol |
+| `side` | string | `BUY`, `SELL` |
+| `volumeExt` | string | Volume Ext |
+| `quantity` | string | Quantity |
+| `quantityUnit` | string | Quantity Unit |
+| `quantityDigits` | integer | Quantity Digits |
+| `lockedPrice` | string | Locked Price |
+| `priceDigits` | integer | Price Digits |
+| `notionalUsdc` | string | Quoted notional value in USDC, rounded down to six decimal places. |
+| `rfqExtraFeeUsdc` | string | RFQ fee in USDC. On a quote this is an estimate, rounded up to six decimal places. |
+| `ordinaryFeeUsdc` | string / null | Ordinary fee in USDC. The estimate can be null when unavailable. |
+| `settings` | `RfqSettingsView` | Settings in force for the account or captured with the quote. |
+| `quotedAt` | integer | Quote issue time in Unix milliseconds. |
+| `expiresAt` | integer | Quote expiry time in Unix milliseconds. |
+| `serverTime` | integer | Server time when the response was generated, in Unix milliseconds. |
+| `state` | string | Quote lifecycle state. |
+| `reason` | string / null | Reason |
+| `executionId` | string / null | Identifier of the accepted execution, or null before acceptance. |
+| `acceptedAt` | integer / null | Acceptance time in Unix milliseconds, or null before acceptance. |
+| `fill` | `RfqFillView` | Fill data. Present when the quote is FILLED. |
+
+### `RfqSettingsView`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `configured` | boolean | Whether a global RFQ configuration exists. |
+| `version` | string | Version |
+| `notionalThresholdUsdc` | string / null | Minimum notional threshold in USDC, with up to six decimal places. |
+| `extraFeeRatePercent` | string / null | Extra Fee Rate Percent |
+| `quoteValiditySeconds` | integer / null | Quote lifetime in seconds, from 1 through 600. |
+| `protectionDeviationPercent` | string / null | Protection Deviation Percent |
+| `updatedAt` | integer / null | Settings update time in Unix milliseconds, or null when unconfigured. |
+
+### Error responses
+
+Read `params.reason` for the error reason. If present, `params.field` identifies an invalid input field.

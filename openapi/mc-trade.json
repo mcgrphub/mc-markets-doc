@@ -17612,6 +17612,1569 @@
         },
         "x-openapi-permission": "READ"
       }
+    },
+    "/openapi/v1/mc-trade/trade/rfq-settings": {
+      "get": {
+        "summary": "查询 RFQ 全局参数",
+        "operationId": "rfqSettings",
+        "x-openapi-permission": "READ",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RfqSettingsView"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，按 params.reason 识别原因。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "localizedMessage": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "params": {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string"
+                        },
+                        "field": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "RFQ 报价"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/RfqController.java",
+          "line": 29
+        },
+        "description": "返回当前全局 RFQ 参数。未配置时 `configured=false`，以下阈值、费率和时效字段可为 null。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      }
+    },
+    "/openapi/v1/mc-trade/trade/rfq-quotes": {
+      "post": {
+        "summary": "创建 RFQ 报价",
+        "operationId": "createRfqQuote",
+        "x-openapi-permission": "TRADE",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[ -~]+$"
+            },
+            "description": "1 至 128 位可打印 ASCII。重试同一意图时使用原值。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RfqQuoteView"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，按 params.reason 识别原因。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "localizedMessage": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "params": {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string"
+                        },
+                        "field": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRfqQuoteRequest"
+              }
+            }
+          }
+        },
+        "tags": [
+          "RFQ 报价"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/RfqController.java",
+          "line": 37
+        },
+        "description": "提交相同请求时复用原 `Idempotency-Key`。金库账户必须传 `vaultId`，个人账户不得传入。仅合约可传止盈止损。`previousQuoteId` 用于对同一订单意图重新报价。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      }
+    },
+    "/openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}": {
+      "get": {
+        "summary": "查询 RFQ 报价或执行结果",
+        "operationId": "getRfqQuote",
+        "x-openapi-permission": "READ",
+        "parameters": [
+          {
+            "name": "quoteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RfqQuoteView"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，按 params.reason 识别原因。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "localizedMessage": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "params": {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string"
+                        },
+                        "field": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "RFQ 报价"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/RfqController.java",
+          "line": 46
+        },
+        "description": "查询当前报价状态或已受理后的执行结果。请求不带查询参数或正文。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "取消 RFQ 报价",
+        "operationId": "cancelRfqQuote",
+        "x-openapi-permission": "TRADE",
+        "parameters": [
+          {
+            "name": "quoteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RfqQuoteView"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，按 params.reason 识别原因。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "localizedMessage": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "params": {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string"
+                        },
+                        "field": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "RFQ 报价"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/RfqController.java",
+          "line": 65
+        },
+        "description": "仅可取消尚未受理的报价。请求不带查询参数或正文。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      }
+    },
+    "/openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}/acceptances": {
+      "post": {
+        "summary": "接受 RFQ 报价",
+        "operationId": "acceptRfqQuote",
+        "x-openapi-permission": "TRADE",
+        "parameters": [
+          {
+            "name": "quoteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[ -~]+$"
+            },
+            "description": "1 至 128 位可打印 ASCII。重试同一意图时使用原值。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RfqQuoteView"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，按 params.reason 识别原因。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "localizedMessage": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "params": {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string"
+                        },
+                        "field": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "RFQ 报价"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/RfqController.java",
+          "line": 55
+        },
+        "description": "请求体必须为空。使用 `Idempotency-Key` 重查或重试原受理请求。返回 `EXECUTING` 或 `RECONCILING` 时，可通过报价查询获取后续结果。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      }
+    },
+    "/openapi/v1/mc-trade/twap/settings": {
+      "get": {
+        "summary": "读取 TWAP 账户配置",
+        "operationId": "twapSettings",
+        "x-openapi-permission": "READ",
+        "parameters": [
+          {
+            "name": "accountKind",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "VAULT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vaultId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/TwapSettingsView"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TWAP 分时委托"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/TwapController.java",
+          "line": 36
+        },
+        "description": "使用完整交易账户编号查询生效配置。只有金库合约需要提供 `vaultId`。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      }
+    },
+    "/openapi/v1/mc-trade/twap/preview": {
+      "get": {
+        "summary": "预览 TWAP 计划",
+        "operationId": "previewTwap",
+        "x-openapi-permission": "READ",
+        "parameters": [
+          {
+            "name": "accountKind",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "VAULT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vaultId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "side",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BUY",
+                "SELL"
+              ]
+            }
+          },
+          {
+            "name": "totalQuantity",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "plannedDurationMinutes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "triggerPrice",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "worstPrice",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reduceOnly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "userSlippageLimit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PreviewView"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TWAP 分时委托"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/TwapController.java",
+          "line": 44
+        },
+        "description": "请求传入计划执行总时长 `plannedDurationMinutes`。返回服务端计算的笔数、间隔与 `previewToken`。创建时沿用同一有效计划参数。合约必须传 `reduceOnly` 及 `userSlippageLimit`，现货的 `reduceOnly` 可省略或传 false，最大滑点可选。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      }
+    },
+    "/openapi/v1/mc-trade/twap/strategies": {
+      "post": {
+        "summary": "创建 TWAP 策略",
+        "operationId": "createTwapStrategy",
+        "x-openapi-permission": "TRADE",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/StrategyView"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TwapCreateHttpRequest"
+              }
+            }
+          }
+        },
+        "tags": [
+          "TWAP 分时委托"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/TwapController.java",
+          "line": 56
+        },
+        "description": "传入预览返回的 `previewToken` 和原创建意图的 `clientRequestId`。返回母策略，带触发价的策略可处于 `WAITING_TRIGGER`。如果结果暂不可知，用原意图编号只读查询。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      },
+      "get": {
+        "summary": "查询 TWAP 策略或原创建意图",
+        "operationId": "queryTwapStrategies",
+        "x-openapi-permission": "READ",
+        "parameters": [
+          {
+            "name": "accountKind",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "VAULT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vaultId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "clientRequestId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CURRENT",
+                "HISTORY"
+              ]
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "side",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BUY",
+                "SELL"
+              ]
+            }
+          },
+          {
+            "name": "positionType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OPEN",
+                "REDUCE_ONLY"
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "COMPLETED",
+                "PARTIALLY_COMPLETED",
+                "UNFILLED",
+                "CANCELLED"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "current",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/StrategyPage"
+                        },
+                        {
+                          "$ref": "#/components/schemas/CreationLookupView"
+                        }
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TWAP 分时委托"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/TwapController.java",
+          "line": 64
+        },
+        "description": "传 `clientRequestId` 时仅查询该原创建意图，不可混入列表条件，返回 `NOT_FOUND`、`PROCESSING`、`CREATED` 或 `REJECTED`。省略编号时须传 `state`，返回分页列表。`status`、`from`、`to` 仅用于 `HISTORY`。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      }
+    },
+    "/openapi/v1/mc-trade/twap/strategies/{strategyId}/batches": {
+      "get": {
+        "summary": "查询 TWAP 执行批次",
+        "operationId": "queryTwapBatches",
+        "x-openapi-permission": "READ",
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountKind",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "VAULT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vaultId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "current",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/BatchPage"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TWAP 分时委托"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/TwapController.java",
+          "line": 81
+        },
+        "description": "返回同一读取时点的批次分页和母策略统计。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      }
+    },
+    "/openapi/v1/mc-trade/twap/fills": {
+      "get": {
+        "summary": "查询 TWAP 成交",
+        "operationId": "queryTwapFills",
+        "x-openapi-permission": "READ",
+        "parameters": [
+          {
+            "name": "accountKind",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "VAULT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vaultId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "strategyId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "side",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BUY",
+                "SELL"
+              ]
+            }
+          },
+          {
+            "name": "positionType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OPEN",
+                "REDUCE_ONLY"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "current",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/FillPage"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TWAP 分时委托"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/TwapController.java",
+          "line": 88
+        },
+        "description": "分页查询已经归集的真实成交。时间筛选使用 UTC 毫秒闭区间，现货账户不接受 `positionType`。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      }
+    },
+    "/openapi/v1/mc-trade/twap/strategies/{strategyId}": {
+      "delete": {
+        "summary": "停止 TWAP 策略",
+        "operationId": "cancelTwapStrategy",
+        "x-openapi-permission": "TRADE",
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountKind",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "VAULT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vaultId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "code": {},
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "localizedMessage": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CancelView"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TWAP 分时委托"
+        ],
+        "x-main-source": {
+          "repository": "mc-trade",
+          "sha": "0e144200189a20984a258046da870a1aafb05f1a",
+          "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/TwapController.java",
+          "line": 95
+        },
+        "description": "停止未来批次调度，并记录仍在处理的取消请求。若 `cancellationPending=true`，可继续查询母策略和批次。",
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -28022,6 +29585,1141 @@
             "type": "string",
             "description": "交易对，例如 BTCUSDT",
             "example": "BTCUSDT"
+          }
+        }
+      },
+      "RfqSettingsView": {
+        "type": "object",
+        "properties": {
+          "configured": {
+            "type": "boolean",
+            "description": "是否已配置唯一全局组"
+          },
+          "version": {
+            "type": "string",
+            "description": "不透明配置版本；未配置为0"
+          },
+          "notionalThresholdUsdc": {
+            "type": "string",
+            "description": "USDC门槛，最多6位；未配置为null",
+            "nullable": true
+          },
+          "extraFeeRatePercent": {
+            "type": "string",
+            "description": "额外费率百分数，最多6位；未配置为null",
+            "nullable": true
+          },
+          "quoteValiditySeconds": {
+            "type": "integer",
+            "description": "有效期秒数1～600；未配置为null",
+            "nullable": true
+          },
+          "protectionDeviationPercent": {
+            "type": "string",
+            "description": "保护百分数0～100；未配置为null",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "UTC epoch毫秒；未配置为null",
+            "nullable": true
+          }
+        },
+        "required": [
+          "configured",
+          "version",
+          "notionalThresholdUsdc",
+          "extraFeeRatePercent",
+          "quoteValiditySeconds",
+          "protectionDeviationPercent",
+          "updatedAt"
+        ]
+      },
+      "CreateRfqQuoteRequest": {
+        "type": "object",
+        "properties": {
+          "accountKind": {
+            "type": "string",
+            "enum": [
+              "SPOT",
+              "PERSONAL_CONTRACT",
+              "VAULT_CONTRACT"
+            ],
+            "description": "SPOT/PERSONAL_CONTRACT/VAULT_CONTRACT"
+          },
+          "login": {
+            "type": "string",
+            "description": "待核对执行账户"
+          },
+          "vaultId": {
+            "type": "string",
+            "description": "仅金库必填；其他账户禁止出现"
+          },
+          "symbol": {
+            "type": "string",
+            "description": "精确可交易品种"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ],
+            "description": "BUY或SELL；现货SELL为减持"
+          },
+          "volumeExt": {
+            "type": "string",
+            "description": "正uint64整数文本，1e8手数",
+            "pattern": "^[1-9][0-9]{0,19}$"
+          },
+          "previousQuoteId": {
+            "type": "string",
+            "description": "可选原报价ID，必须完整绑定同一订单"
+          },
+          "priceSL": {
+            "type": "string",
+            "description": "可选合约止损，非负decimal string"
+          },
+          "priceTP": {
+            "type": "string",
+            "description": "可选合约止盈，非负decimal string"
+          },
+          "userSlippageLimitPercent": {
+            "type": "string",
+            "description": "可选用户滑点百分数（现货/合约均可），沿既有平台上限"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "accountKind",
+          "login",
+          "symbol",
+          "side",
+          "volumeExt"
+        ]
+      },
+      "RfqQuoteView": {
+        "type": "object",
+        "properties": {
+          "quoteId": {
+            "type": "string",
+            "description": "Java持久报价ID，非原生订单ID"
+          },
+          "accountKind": {
+            "type": "string",
+            "enum": [
+              "SPOT",
+              "PERSONAL_CONTRACT",
+              "VAULT_CONTRACT"
+            ],
+            "description": "SPOT现货/PERSONAL_CONTRACT个人合约/VAULT_CONTRACT金库合约"
+          },
+          "login": {
+            "type": "string",
+            "description": "已绑定执行账户"
+          },
+          "vaultId": {
+            "type": "string",
+            "description": "非金库为null",
+            "nullable": true
+          },
+          "symbol": {
+            "type": "string",
+            "description": "精确品种标识"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ],
+            "description": "BUY买入/SELL卖出；现货SELL为减持"
+          },
+          "volumeExt": {
+            "type": "string",
+            "description": "完整1e8手数整数文本"
+          },
+          "quantity": {
+            "type": "string",
+            "description": "按quantityDigits补零的完整数量"
+          },
+          "quantityUnit": {
+            "type": "string",
+            "description": "现货基础币种或合约LOT"
+          },
+          "quantityDigits": {
+            "type": "integer",
+            "description": "数量小数位数"
+          },
+          "lockedPrice": {
+            "type": "string",
+            "description": "正锁价，按priceDigits补零"
+          },
+          "priceDigits": {
+            "type": "integer",
+            "description": "价格小数位数"
+          },
+          "notionalUsdc": {
+            "type": "string",
+            "description": "报价名义价值，向下6位USDC"
+          },
+          "rfqExtraFeeUsdc": {
+            "type": "string",
+            "description": "绑定额外费估值，向上6位USDC；不表示已扣费"
+          },
+          "ordinaryFeeUsdc": {
+            "type": "string",
+            "description": "报价普通费估值，6位USDC；未知为null",
+            "nullable": true
+          },
+          "settings": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RfqSettingsView"
+              }
+            ],
+            "description": "签发时配置快照"
+          },
+          "quotedAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "签发UTC epoch毫秒"
+          },
+          "expiresAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "截止UTC epoch毫秒"
+          },
+          "serverTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "返回时master UTC epoch毫秒"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "QUOTED",
+              "EXPIRED",
+              "CANCELLED",
+              "SUPERSEDED",
+              "EXECUTING",
+              "RECONCILING",
+              "FILLED",
+              "REJECTED"
+            ],
+            "description": "QUOTED/EXPIRED/CANCELLED/SUPERSEDED/EXECUTING/RECONCILING/FILLED/REJECTED"
+          },
+          "reason": {
+            "type": "string",
+            "description": "批准原因或null；包括AUTH_UNVERIFIED/AUTH_CONFIGURATION_UNAVAILABLE/AUTH_REJECTED",
+            "nullable": true
+          },
+          "executionId": {
+            "type": "string",
+            "description": "唯一受理ID；未受理null",
+            "nullable": true
+          },
+          "acceptedAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "取锁后UTC epoch毫秒；未受理null",
+            "nullable": true
+          },
+          "fill": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RfqFillView"
+              }
+            ],
+            "description": "仅FILLED非null",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "quoteId",
+          "accountKind",
+          "login",
+          "vaultId",
+          "symbol",
+          "side",
+          "volumeExt",
+          "quantity",
+          "quantityUnit",
+          "quantityDigits",
+          "lockedPrice",
+          "priceDigits",
+          "notionalUsdc",
+          "rfqExtraFeeUsdc",
+          "ordinaryFeeUsdc",
+          "settings",
+          "quotedAt",
+          "expiresAt",
+          "serverTime",
+          "state",
+          "reason",
+          "executionId",
+          "acceptedAt",
+          "fill"
+        ]
+      },
+      "RfqFillView": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "description": "可靠原生订单ID"
+          },
+          "dealId": {
+            "type": "string",
+            "description": "可靠原生成交ID"
+          },
+          "filledVolumeExt": {
+            "type": "string",
+            "description": "完整1e8手数整数文本"
+          },
+          "filledPrice": {
+            "type": "string",
+            "description": "成交锁价，按报价priceDigits补零"
+          },
+          "filledNotionalUsdc": {
+            "type": "string",
+            "description": "最终执行名义价值，6位USDC"
+          },
+          "ordinaryFeeUsdc": {
+            "type": "string",
+            "description": "普通费非负成本，6位USDC"
+          },
+          "rfqExtraFeeUsdc": {
+            "type": "string",
+            "description": "报价绑定RFQ费，6位USDC"
+          },
+          "totalFeeUsdc": {
+            "type": "string",
+            "description": "两项费用之和，6位USDC"
+          },
+          "filledAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "成交UTC epoch毫秒"
+          }
+        },
+        "required": [
+          "orderId",
+          "dealId",
+          "filledVolumeExt",
+          "filledPrice",
+          "filledNotionalUsdc",
+          "ordinaryFeeUsdc",
+          "rfqExtraFeeUsdc",
+          "totalFeeUsdc",
+          "filledAt"
+        ]
+      },
+      "TwapSettingsView": {
+        "type": "object",
+        "properties": {
+          "minRunningDurationMinutes": {
+            "type": "integer",
+            "description": "计划执行时长下限（分钟）；约束下单 plannedDurationMinutes，未初始化可为null",
+            "nullable": true
+          },
+          "maxRunningDurationMinutes": {
+            "type": "integer",
+            "description": "计划执行时长上限（分钟）；约束下单 plannedDurationMinutes，未初始化可为null",
+            "nullable": true
+          },
+          "orderIntervalSeconds": {
+            "type": "integer",
+            "description": "子单发单间隔（秒），只读；未初始化可为null",
+            "nullable": true
+          },
+          "initialized": {
+            "type": "boolean",
+            "description": "所有有效配置及后台属性是否齐备"
+          },
+          "version": {
+            "type": "string",
+            "description": "TWAP配置版本的完整十进制字符串"
+          },
+          "firstExecutionMode": {
+            "type": "string",
+            "description": "IMMEDIATE立即首笔，AFTER_INTERVAL等待一个间隔",
+            "nullable": true
+          },
+          "contractSymbolScope": {
+            "type": "string",
+            "description": "ALL全部合约品种，SPECIFIED指定合约品种",
+            "nullable": true
+          },
+          "contractSymbols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "指定合约品种；SPECIFIED时非空，未初始化可为null",
+            "nullable": true
+          }
+        }
+      },
+      "PreviewView": {
+        "type": "object",
+        "properties": {
+          "previewToken": {
+            "type": "string",
+            "description": "服务端计划签名，不承载授权"
+          },
+          "settings": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TwapSettingsView"
+              }
+            ],
+            "description": "当前账户配置C"
+          },
+          "batchCount": {
+            "type": "integer",
+            "description": "计划笔数=2×分钟+1"
+          },
+          "intervalSeconds": {
+            "type": "integer",
+            "description": "发单间隔秒"
+          },
+          "firstOffsetSeconds": {
+            "type": "integer",
+            "description": "首笔相对创建时点偏移秒"
+          },
+          "plannedDurationSeconds": {
+            "type": "integer",
+            "description": "计划执行总跨度（秒）= plannedDurationMinutes×60"
+          },
+          "regularBatchQuantity": {
+            "type": "string",
+            "description": "前N-1笔数量"
+          },
+          "lastBatchQuantity": {
+            "type": "string",
+            "description": "尾笔数量"
+          },
+          "effectiveSlippageLimit": {
+            "type": "string",
+            "description": "有效用户最大滑点百分比；未设置null",
+            "nullable": true
+          },
+          "requiredMargin": {
+            "type": "string",
+            "description": "当前null，不估算",
+            "nullable": true
+          },
+          "marginCurrency": {
+            "type": "string",
+            "description": "当前null",
+            "nullable": true
+          },
+          "marginStatus": {
+            "type": "string",
+            "description": "合约UNAVAILABLE，现货NOT_APPLICABLE"
+          },
+          "marginUnavailableReason": {
+            "type": "string",
+            "description": "合约AUTHORITATIVE_SOURCE_UNAVAILABLE，现货null",
+            "nullable": true
+          },
+          "validationStatus": {
+            "type": "string",
+            "description": "PASSED/REJECTED/UNAVAILABLE"
+          },
+          "businessCode": {
+            "type": "string",
+            "description": "真实校验业务码，PASSED为null",
+            "nullable": true
+          },
+          "downstreamCode": {
+            "type": "string",
+            "description": "真实原码，无原始结果为null",
+            "nullable": true
+          },
+          "downstreamReason": {
+            "type": "string",
+            "description": "真实安全业务原因，无原始结果为null",
+            "nullable": true
+          }
+        }
+      },
+      "StrategyView": {
+        "type": "object",
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "description": "原创建意图ID"
+          },
+          "strategyId": {
+            "type": "string",
+            "description": "母策略ID"
+          },
+          "accountKind": {
+            "type": "string",
+            "description": "SPOT/CONTRACT/VAULT_CONTRACT"
+          },
+          "accountId": {
+            "type": "string",
+            "description": "实际交易账户完整编号"
+          },
+          "vaultId": {
+            "type": "string",
+            "description": "金库编号，个人为null",
+            "nullable": true
+          },
+          "symbol": {
+            "type": "string",
+            "description": "品种"
+          },
+          "side": {
+            "type": "string",
+            "description": "BUY/SELL"
+          },
+          "totalQuantity": {
+            "type": "string",
+            "description": "计划代币总量"
+          },
+          "executedQuantity": {
+            "type": "string",
+            "description": "真实成交总量"
+          },
+          "averagePrice": {
+            "type": "string",
+            "description": "精确累计后按品种精度显示的均价，零成交null",
+            "nullable": true
+          },
+          "batchCount": {
+            "type": "integer",
+            "description": "计划笔数"
+          },
+          "successCount": {
+            "type": "integer",
+            "description": "全量成交批次数"
+          },
+          "failureCount": {
+            "type": "integer",
+            "description": "跳过/失败/取消且未全量的批次数"
+          },
+          "executingCount": {
+            "type": "integer",
+            "description": "真实结果未最终确定的批次数"
+          },
+          "intervalSeconds": {
+            "type": "integer",
+            "description": "批次间隔秒"
+          },
+          "plannedDurationSeconds": {
+            "type": "integer",
+            "description": "计划执行总跨度（秒）= plannedDurationMinutes×60；下单时定好的计划长度，不是已执行多久"
+          },
+          "plannedDurationMinutes": {
+            "type": "integer",
+            "description": "计划执行总时长（分钟）；与下单入参 plannedDurationMinutes 一致，不是已执行多久"
+          },
+          "elapsedRunningSeconds": {
+            "type": "integer",
+            "description": "已执行秒数：从 activatedAt 起算到 asOf/endedAt；待触发或未激活为 0。C端列表/详情「运行时间」用此字段÷60 展示"
+          },
+          "minPrice": {
+            "type": "string",
+            "description": "含端点最低价，未设置null",
+            "nullable": true
+          },
+          "maxPrice": {
+            "type": "string",
+            "description": "含端点最高价，未设置null",
+            "nullable": true
+          },
+          "triggerPrice": {
+            "type": "string",
+            "description": "触发价，未设置null",
+            "nullable": true
+          },
+          "worstPrice": {
+            "type": "string",
+            "description": "按方向投影的最坏成交价，未设置null",
+            "nullable": true
+          },
+          "reduceOnly": {
+            "type": "boolean",
+            "description": "合约只减仓，现货null",
+            "nullable": true
+          },
+          "effectiveSlippageLimit": {
+            "type": "string",
+            "description": "有效用户最大滑点百分比；未设置null",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "WAITING_TRIGGER/RUNNING/COMPLETED/PARTIALLY_COMPLETED/UNFILLED/CANCELLED"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "创建UTC epoch毫秒"
+          },
+          "activatedAt": {
+            "type": "string",
+            "description": "启动时刻 UTC epoch 毫秒：无触发价=创建时；有触发价=触发成功进入 RUNNING 时；待触发为 null。已执行时长从此刻起算",
+            "nullable": true
+          },
+          "endedAt": {
+            "type": "string",
+            "description": "真实结束UTC epoch毫秒，未结束null",
+            "nullable": true
+          },
+          "cancelReason": {
+            "type": "string",
+            "description": "原持久取消类别，非取消null",
+            "nullable": true
+          },
+          "cancelDetail": {
+            "type": "string",
+            "description": "脱敏的原取消细节，非取消null",
+            "nullable": true
+          },
+          "canCancel": {
+            "type": "boolean",
+            "description": "当前写资格有效且仍有未来或未决部分"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "本次master读视图UTC epoch毫秒"
+          },
+          "randomized": {
+            "type": "boolean",
+            "description": "固定false"
+          }
+        }
+      },
+      "TwapCreateHttpRequest": {
+        "type": "object",
+        "properties": {
+          "accountKind": {
+            "type": "string",
+            "description": "SPOT/CONTRACT/VAULT_CONTRACT",
+            "enum": [
+              "SPOT",
+              "CONTRACT",
+              "VAULT_CONTRACT"
+            ]
+          },
+          "accountId": {
+            "type": "string",
+            "description": "实际账户完整字符串"
+          },
+          "vaultId": {
+            "type": "string",
+            "description": "仅金库必填，个人禁止提供"
+          },
+          "symbol": {
+            "type": "string",
+            "description": "品种"
+          },
+          "side": {
+            "type": "string",
+            "description": "BUY/SELL",
+            "enum": [
+              "BUY",
+              "SELL"
+            ]
+          },
+          "totalQuantity": {
+            "type": "string",
+            "description": "正十进制字符串代币总量"
+          },
+          "plannedDurationMinutes": {
+            "type": "integer",
+            "description": "计划执行总时长（正整数分钟）；下单表单「小时+分钟」合成值，不是已执行多久",
+            "minimum": 1
+          },
+          "triggerPrice": {
+            "type": "string",
+            "description": "可空正十进制触发价；有则进入WAITING_TRIGGER",
+            "nullable": true
+          },
+          "worstPrice": {
+            "type": "string",
+            "description": "可空正十进制最坏成交价；买映射maxPrice，卖映射minPrice",
+            "nullable": true
+          },
+          "reduceOnly": {
+            "type": "boolean",
+            "description": "合约必填；现货仅可省略或false"
+          },
+          "userSlippageLimit": {
+            "type": "string",
+            "description": "用户最大滑点百分比十进制字符串；合约必填，现货可选（对齐普通市价/RFQ）"
+          },
+          "clientRequestId": {
+            "type": "string",
+            "description": "1至64位原意图ID，完整且大小写敏感",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "previewToken": {
+            "type": "string",
+            "description": "服务端预览签名，不承载授权"
+          }
+        },
+        "required": [
+          "accountKind",
+          "accountId",
+          "symbol",
+          "side",
+          "totalQuantity",
+          "plannedDurationMinutes",
+          "clientRequestId",
+          "previewToken"
+        ],
+        "additionalProperties": false
+      },
+      "CreationLookupView": {
+        "type": "object",
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "description": "原创建意图ID"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "NOT_FOUND/PROCESSING/CREATED/REJECTED"
+          },
+          "strategyId": {
+            "type": "string",
+            "description": "仅CREATED有值"
+          },
+          "strategy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StrategyView"
+              }
+            ],
+            "description": "仅CREATED有值，asOf与本对象一致",
+            "type": "object"
+          },
+          "failureCode": {
+            "type": "string",
+            "description": "仅REJECTED有值"
+          },
+          "failureReason": {
+            "type": "string",
+            "description": "仅REJECTED有值"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "master读视图UTC epoch毫秒"
+          }
+        },
+        "required": [
+          "clientRequestId",
+          "outcome",
+          "asOf"
+        ]
+      },
+      "StrategyPage": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrategyView"
+            }
+          },
+          "current": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "asOf": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "records",
+          "current",
+          "size",
+          "total",
+          "asOf"
+        ]
+      },
+      "BatchPage": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BatchView"
+            },
+            "description": "批次记录"
+          },
+          "current": {
+            "type": "integer",
+            "description": "从1开始页号"
+          },
+          "size": {
+            "type": "integer",
+            "description": "每页1至100条"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "总批次数"
+          },
+          "asOf": {
+            "type": "integer",
+            "format": "int64",
+            "description": "master读视图UTC epoch毫秒"
+          },
+          "strategy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StrategyView"
+              }
+            ],
+            "description": "同一读视图母策略"
+          }
+        }
+      },
+      "BatchView": {
+        "type": "object",
+        "properties": {
+          "batchNo": {
+            "type": "integer",
+            "description": "从1开始的批次序号"
+          },
+          "attemptId": {
+            "type": "string",
+            "description": "发送尝试ID，未发送null",
+            "nullable": true
+          },
+          "orderId": {
+            "type": "string",
+            "description": "已证实真实订单号，未确认null",
+            "nullable": true
+          },
+          "plannedAt": {
+            "type": "string",
+            "description": "计划UTC epoch毫秒"
+          },
+          "attemptedAt": {
+            "type": "string",
+            "description": "发送意图UTC epoch毫秒，未发送null",
+            "nullable": true
+          },
+          "plannedQuantity": {
+            "type": "string",
+            "description": "本批计划量"
+          },
+          "filledQuantity": {
+            "type": "string",
+            "description": "真实成交量"
+          },
+          "remainingQuantity": {
+            "type": "string",
+            "description": "计划量减真实成交量，不代表可撤余量"
+          },
+          "averagePrice": {
+            "type": "string",
+            "description": "本批真实加权均价，零成交null",
+            "nullable": true
+          },
+          "executionState": {
+            "type": "string",
+            "description": "PENDING/EXECUTING/SUCCEEDED/SKIPPED/FAILED/CANCELLED"
+          },
+          "placementState": {
+            "type": "string",
+            "description": "PLACED/REJECTED/UNKNOWN，未发送null",
+            "nullable": true
+          },
+          "cancelState": {
+            "type": "string",
+            "description": "NONE/PENDING/CONFIRMED/FAILED"
+          },
+          "resultUncertain": {
+            "type": "boolean",
+            "description": "发送已提交但尚无明确关联或拒绝"
+          },
+          "reason": {
+            "type": "string",
+            "description": "本批安全原因，允许null",
+            "nullable": true
+          },
+          "downstreamCode": {
+            "type": "string",
+            "description": "实际下游原码，允许null",
+            "nullable": true
+          },
+          "downstreamReason": {
+            "type": "string",
+            "description": "脱敏实际业务原因，允许null",
+            "nullable": true
+          }
+        }
+      },
+      "FillPage": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FillView"
+            }
+          },
+          "current": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "asOf": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "FillView": {
+        "type": "object",
+        "properties": {
+          "strategyId": {
+            "type": "string",
+            "description": "母策略ID"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "真实订单号"
+          },
+          "dealId": {
+            "type": "string",
+            "description": "真实成交号"
+          },
+          "batchNo": {
+            "type": "integer",
+            "description": "所属批次"
+          },
+          "symbol": {
+            "type": "string",
+            "description": "品种"
+          },
+          "side": {
+            "type": "string",
+            "description": "BUY/SELL"
+          },
+          "filledAt": {
+            "type": "string",
+            "description": "真实成交UTC epoch毫秒"
+          },
+          "price": {
+            "type": "string",
+            "description": "按品种精度显示的成交价"
+          },
+          "quantity": {
+            "type": "string",
+            "description": "真实代币成交量"
+          },
+          "value": {
+            "type": "string",
+            "description": "按币种精度FLOOR的真实价值"
+          },
+          "fee": {
+            "type": "string",
+            "description": "沿普通符号且按费用绝对值CEILING"
+          },
+          "closedPnl": {
+            "type": "string",
+            "description": "沿普通符号及HALF_UP盈亏"
+          },
+          "quoteCurrency": {
+            "type": "string",
+            "description": "计价币种"
+          },
+          "batchCount": {
+            "type": "integer",
+            "description": "母策略计划笔数"
+          },
+          "successCount": {
+            "type": "integer",
+            "description": "同一asOf母策略成功笔数"
+          },
+          "failureCount": {
+            "type": "integer",
+            "description": "同一asOf母策略失败笔数"
+          },
+          "executingCount": {
+            "type": "integer",
+            "description": "同一asOf母策略执行中笔数"
+          }
+        }
+      },
+      "CancelView": {
+        "type": "object",
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "description": "原创建意图ID"
+          },
+          "strategyId": {
+            "type": "string",
+            "description": "母策略ID"
+          },
+          "accountKind": {
+            "type": "string",
+            "description": "SPOT/CONTRACT/VAULT_CONTRACT"
+          },
+          "accountId": {
+            "type": "string",
+            "description": "实际交易账户完整编号"
+          },
+          "vaultId": {
+            "type": "string",
+            "description": "金库编号，个人为null",
+            "nullable": true
+          },
+          "symbol": {
+            "type": "string",
+            "description": "品种"
+          },
+          "side": {
+            "type": "string",
+            "description": "BUY/SELL"
+          },
+          "totalQuantity": {
+            "type": "string",
+            "description": "计划代币总量"
+          },
+          "executedQuantity": {
+            "type": "string",
+            "description": "真实成交总量"
+          },
+          "averagePrice": {
+            "type": "string",
+            "description": "精确累计后按品种精度显示的均价，零成交null",
+            "nullable": true
+          },
+          "batchCount": {
+            "type": "integer",
+            "description": "计划笔数"
+          },
+          "successCount": {
+            "type": "integer",
+            "description": "全量成交批次数"
+          },
+          "failureCount": {
+            "type": "integer",
+            "description": "跳过/失败/取消且未全量的批次数"
+          },
+          "executingCount": {
+            "type": "integer",
+            "description": "真实结果未最终确定的批次数"
+          },
+          "intervalSeconds": {
+            "type": "integer",
+            "description": "批次间隔秒"
+          },
+          "plannedDurationSeconds": {
+            "type": "integer",
+            "description": "计划执行总跨度（秒）= plannedDurationMinutes×60；下单时定好的计划长度，不是已执行多久"
+          },
+          "plannedDurationMinutes": {
+            "type": "integer",
+            "description": "计划执行总时长（分钟）；与下单入参 plannedDurationMinutes 一致，不是已执行多久"
+          },
+          "elapsedRunningSeconds": {
+            "type": "integer",
+            "description": "已执行秒数：从 activatedAt 起算到 asOf/endedAt；待触发或未激活为 0。C端列表/详情「运行时间」用此字段÷60 展示"
+          },
+          "minPrice": {
+            "type": "string",
+            "description": "含端点最低价，未设置null",
+            "nullable": true
+          },
+          "maxPrice": {
+            "type": "string",
+            "description": "含端点最高价，未设置null",
+            "nullable": true
+          },
+          "triggerPrice": {
+            "type": "string",
+            "description": "触发价，未设置null",
+            "nullable": true
+          },
+          "worstPrice": {
+            "type": "string",
+            "description": "按方向投影的最坏成交价，未设置null",
+            "nullable": true
+          },
+          "reduceOnly": {
+            "type": "boolean",
+            "description": "合约只减仓，现货null",
+            "nullable": true
+          },
+          "effectiveSlippageLimit": {
+            "type": "string",
+            "description": "有效用户最大滑点百分比；未设置null",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "WAITING_TRIGGER/RUNNING/COMPLETED/PARTIALLY_COMPLETED/UNFILLED/CANCELLED"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "创建UTC epoch毫秒"
+          },
+          "activatedAt": {
+            "type": "string",
+            "description": "启动时刻 UTC epoch 毫秒：无触发价=创建时；有触发价=触发成功进入 RUNNING 时；待触发为 null。已执行时长从此刻起算",
+            "nullable": true
+          },
+          "endedAt": {
+            "type": "string",
+            "description": "真实结束UTC epoch毫秒，未结束null",
+            "nullable": true
+          },
+          "cancelReason": {
+            "type": "string",
+            "description": "原持久取消类别，非取消null",
+            "nullable": true
+          },
+          "cancelDetail": {
+            "type": "string",
+            "description": "脱敏的原取消细节，非取消null",
+            "nullable": true
+          },
+          "canCancel": {
+            "type": "boolean",
+            "description": "当前写资格有效且仍有未来或未决部分"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "本次master读视图UTC epoch毫秒"
+          },
+          "randomized": {
+            "type": "boolean",
+            "description": "固定false"
+          },
+          "schedulingStopped": {
+            "type": "boolean",
+            "description": "持久策略调度已经停止"
+          },
+          "cancellationPending": {
+            "type": "boolean",
+            "description": "仍有已发未决关联或待撤余量"
           }
         }
       }

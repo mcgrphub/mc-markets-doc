@@ -1,0 +1,473 @@
+---
+title: "TWAP 分时委托"
+sidebarTitle: "TWAP 分时委托"
+---
+
+## 接口列表
+
+| 方法 | 路径 | 权限 | 描述 |
+| --- | --- | --- | --- |
+| GET | /openapi/v1/mc-trade/twap/settings | READ | 读取 TWAP 账户配置 |
+| GET | /openapi/v1/mc-trade/twap/preview | READ | 预览 TWAP 计划 |
+| POST | /openapi/v1/mc-trade/twap/strategies | TRADE | 创建 TWAP 策略 |
+| GET | /openapi/v1/mc-trade/twap/strategies | READ | 查询 TWAP 策略或原创建意图 |
+| GET | `/openapi/v1/mc-trade/twap/strategies/{strategyId}/batches` | READ | 查询 TWAP 执行批次 |
+| GET | /openapi/v1/mc-trade/twap/fills | READ | 查询 TWAP 成交 |
+| DELETE | `/openapi/v1/mc-trade/twap/strategies/{strategyId}` | TRADE | 停止 TWAP 策略 |
+
+请按[认证](/zh/authentication)说明签名，通过[生产网关](/zh/api-reference/base-url)调用。
+
+## 读取 TWAP 账户配置
+
+`GET /openapi/v1/mc-trade/twap/settings` · `READ`
+
+使用完整交易账户编号查询生效配置。只有金库合约需要提供 `vaultId`。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | 是 | Complete trading account ID. |
+| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
+
+响应 `data`：`TwapSettingsView`。
+
+### 请求示例
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/settings" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001"
+```
+
+## 预览 TWAP 计划
+
+`GET /openapi/v1/mc-trade/twap/preview` · `READ`
+
+请求传入计划执行总时长 `plannedDurationMinutes`。返回服务端计算的笔数、间隔与 `previewToken`。创建时沿用同一有效计划参数。合约必须传 `reduceOnly` 及 `userSlippageLimit`，现货的 `reduceOnly` 可省略或传 false，最大滑点可选。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | 是 | Complete trading account ID. |
+| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
+| `symbol` | query | string | 是 | Exact trading symbol. |
+| `side` | query | string | 是 | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
+| `totalQuantity` | query | string | 是 | Positive decimal string in asset units. |
+| `plannedDurationMinutes` | query | integer | 是 | Planned duration in positive whole minutes. |
+| `triggerPrice` | query | string | 否 | Optional positive decimal trigger price. |
+| `worstPrice` | query | string | 否 | Optional positive decimal limit. A buy sets the maximum and a sell sets the minimum. |
+| `reduceOnly` | query | boolean | 否 | Required for contracts. For spot, omit it or send false. |
+| `userSlippageLimit` | query | string | 否 | Maximum slippage as a decimal percentage string. Required for contracts and optional for spot. |
+
+响应 `data`：`PreviewView`。
+
+### 请求示例
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/preview" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001" \
+  --data-urlencode "symbol=BTCUSDC" \
+  --data-urlencode "side=BUY" \
+  --data-urlencode "totalQuantity=0.01" \
+  --data-urlencode "plannedDurationMinutes=30"
+```
+
+## 创建 TWAP 策略
+
+`POST /openapi/v1/mc-trade/twap/strategies` · `TRADE`
+
+传入预览返回的 `previewToken` 和原创建意图的 `clientRequestId`。返回母策略，带触发价的策略可处于 `WAITING_TRIGGER`。如果结果暂不可知，用原意图编号只读查询。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `accountKind` | body | string | 是 | SPOT/CONTRACT/VAULT_CONTRACT `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | body | string | 是 | 实际账户完整字符串 |
+| `vaultId` | body | string | 否 | 仅金库必填，个人禁止提供 |
+| `symbol` | body | string | 是 | 品种 |
+| `side` | body | string | 是 | BUY/SELL `BUY`, `SELL` |
+| `totalQuantity` | body | string | 是 | 正十进制字符串代币总量 |
+| `plannedDurationMinutes` | body | integer | 是 | 计划执行总时长（正整数分钟）；下单表单「小时+分钟」合成值，不是已执行多久 |
+| `triggerPrice` | body | string / null | 否 | 可空正十进制触发价；有则进入WAITING_TRIGGER |
+| `worstPrice` | body | string / null | 否 | 可空正十进制最坏成交价；买映射maxPrice，卖映射minPrice |
+| `reduceOnly` | body | boolean | 否 | 合约必填；现货仅可省略或false |
+| `userSlippageLimit` | body | string | 否 | 用户最大滑点百分比十进制字符串；合约必填，现货可选（对齐普通市价/RFQ） |
+| `clientRequestId` | body | string | 是 | 1至64位原意图ID，完整且大小写敏感 |
+| `previewToken` | body | string | 是 | 服务端预览签名，不承载授权 |
+
+响应 `data`：`StrategyView`。
+
+### 请求示例
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Content-Type: application/json" \
+  -d '{"accountKind":"SPOT","accountId":"10000001","symbol":"BTCUSDC","side":"BUY","totalQuantity":"0.01","plannedDurationMinutes":30,"clientRequestId":"twap-demo-001","previewToken":"YOUR_PREVIEW_TOKEN"}'
+```
+
+## 查询 TWAP 策略或原创建意图
+
+`GET /openapi/v1/mc-trade/twap/strategies` · `READ`
+
+传 `clientRequestId` 时仅查询该原创建意图，不可混入列表条件，返回 `NOT_FOUND`、`PROCESSING`、`CREATED` 或 `REJECTED`。省略编号时须传 `state`，返回分页列表。`status`、`from`、`to` 仅用于 `HISTORY`。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | 是 | Complete trading account ID. |
+| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
+| `clientRequestId` | query | string | 否 | Creation request ID, 1 to 64 characters. |
+| `state` | query | string | 否 | state `CURRENT`, `HISTORY` |
+| `symbol` | query | string | 否 | Exact trading symbol. |
+| `side` | query | string | 否 | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
+| `positionType` | query | string | 否 | position Type `OPEN`, `REDUCE_ONLY` |
+| `status` | query | string | 否 | status `COMPLETED`, `PARTIALLY_COMPLETED`, `UNFILLED`, `CANCELLED` |
+| `from` | query | integer | 否 | Inclusive UTC millisecond lower bound. |
+| `to` | query | integer | 否 | Inclusive UTC millisecond upper bound. |
+| `current` | query | integer | 否 | Page number. Defaults to 1. |
+| `size` | query | integer | 否 | Page size from 1 to 100. Defaults to 20. |
+
+响应 `data`：`StrategyPage` / `CreationLookupView`。
+
+### 请求示例
+
+**列表查询**
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001" \
+  --data-urlencode "state=CURRENT"
+```
+
+**按原创建意图查询**
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001" \
+  --data-urlencode "clientRequestId=twap-demo-001"
+```
+
+## 查询 TWAP 执行批次
+
+`GET /openapi/v1/mc-trade/twap/strategies/{strategyId}/batches` · `READ`
+
+返回同一读取时点的批次分页和母策略统计。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `strategyId` | path | string | 是 | TWAP parent strategy identifier. |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | 是 | Complete trading account ID. |
+| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
+| `current` | query | integer | 否 | Page number. Defaults to 1. |
+| `size` | query | integer | 否 | Page size from 1 to 100. Defaults to 20. |
+
+响应 `data`：`BatchPage`。
+
+### 请求示例
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies/12345/batches" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001"
+```
+
+## 查询 TWAP 成交
+
+`GET /openapi/v1/mc-trade/twap/fills` · `READ`
+
+分页查询已经归集的真实成交。时间筛选使用 UTC 毫秒闭区间，现货账户不接受 `positionType`。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | 是 | Complete trading account ID. |
+| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
+| `strategyId` | query | string | 否 | TWAP parent strategy identifier. |
+| `symbol` | query | string | 否 | Exact trading symbol. |
+| `side` | query | string | 否 | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
+| `positionType` | query | string | 否 | position Type `OPEN`, `REDUCE_ONLY` |
+| `from` | query | integer | 否 | Inclusive UTC millisecond lower bound. |
+| `to` | query | integer | 否 | Inclusive UTC millisecond upper bound. |
+| `current` | query | integer | 否 | Page number. Defaults to 1. |
+| `size` | query | integer | 否 | Page size from 1 to 100. Defaults to 20. |
+
+响应 `data`：`FillPage`。
+
+### 请求示例
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/fills" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001"
+```
+
+## 停止 TWAP 策略
+
+`DELETE /openapi/v1/mc-trade/twap/strategies/{strategyId}` · `TRADE`
+
+停止未来批次调度，并记录仍在处理的取消请求。若 `cancellationPending=true`，可继续查询母策略和批次。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `strategyId` | path | string | 是 | TWAP parent strategy identifier. |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | 是 | Complete trading account ID. |
+| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
+
+响应 `data`：`CancelView`。
+
+### 请求示例
+
+```bash
+curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies/12345" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001"
+```
+
+### `BatchPage`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `records` | array of `BatchView` | 批次记录 |
+| `current` | integer | 从1开始页号 |
+| `size` | integer | 每页1至100条 |
+| `total` | integer | 总批次数 |
+| `asOf` | integer | master读视图UTC epoch毫秒 |
+| `strategy` | `StrategyView` | 同一读视图母策略 |
+
+### `BatchView`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `batchNo` | integer | 从1开始的批次序号 |
+| `attemptId` | string / null | 发送尝试ID，未发送null |
+| `orderId` | string / null | 已证实真实订单号，未确认null |
+| `plannedAt` | string | 计划UTC epoch毫秒 |
+| `attemptedAt` | string / null | 发送意图UTC epoch毫秒，未发送null |
+| `plannedQuantity` | string | 本批计划量 |
+| `filledQuantity` | string | 真实成交量 |
+| `remainingQuantity` | string | 计划量减真实成交量，不代表可撤余量 |
+| `averagePrice` | string / null | 本批真实加权均价，零成交null |
+| `executionState` | string | PENDING/EXECUTING/SUCCEEDED/SKIPPED/FAILED/CANCELLED |
+| `placementState` | string / null | PLACED/REJECTED/UNKNOWN，未发送null |
+| `cancelState` | string | NONE/PENDING/CONFIRMED/FAILED |
+| `resultUncertain` | boolean | 发送已提交但尚无明确关联或拒绝 |
+| `reason` | string / null | 本批安全原因，允许null |
+| `downstreamCode` | string / null | 实际下游原码，允许null |
+| `downstreamReason` | string / null | 脱敏实际业务原因，允许null |
+
+### `CancelView`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `clientRequestId` | string | 原创建意图ID |
+| `strategyId` | string | 母策略ID |
+| `accountKind` | string | SPOT/CONTRACT/VAULT_CONTRACT |
+| `accountId` | string | 实际交易账户完整编号 |
+| `vaultId` | string / null | 金库编号，个人为null |
+| `symbol` | string | 品种 |
+| `side` | string | BUY/SELL |
+| `totalQuantity` | string | 计划代币总量 |
+| `executedQuantity` | string | 真实成交总量 |
+| `averagePrice` | string / null | 精确累计后按品种精度显示的均价，零成交null |
+| `batchCount` | integer | 计划笔数 |
+| `successCount` | integer | 全量成交批次数 |
+| `failureCount` | integer | 跳过/失败/取消且未全量的批次数 |
+| `executingCount` | integer | 真实结果未最终确定的批次数 |
+| `intervalSeconds` | integer | 批次间隔秒 |
+| `plannedDurationSeconds` | integer | 计划执行总跨度（秒）= plannedDurationMinutes×60；下单时定好的计划长度，不是已执行多久 |
+| `plannedDurationMinutes` | integer | 计划执行总时长（分钟）；与下单入参 plannedDurationMinutes 一致，不是已执行多久 |
+| `elapsedRunningSeconds` | integer | 已执行秒数：从 activatedAt 起算到 asOf/endedAt；待触发或未激活为 0。C端列表/详情「运行时间」用此字段÷60 展示 |
+| `minPrice` | string / null | 含端点最低价，未设置null |
+| `maxPrice` | string / null | 含端点最高价，未设置null |
+| `triggerPrice` | string / null | 触发价，未设置null |
+| `worstPrice` | string / null | 按方向投影的最坏成交价，未设置null |
+| `reduceOnly` | boolean / null | 合约只减仓，现货null |
+| `effectiveSlippageLimit` | string / null | 有效用户最大滑点百分比；未设置null |
+| `status` | string | WAITING_TRIGGER/RUNNING/COMPLETED/PARTIALLY_COMPLETED/UNFILLED/CANCELLED |
+| `createdAt` | string | 创建UTC epoch毫秒 |
+| `activatedAt` | string / null | 启动时刻 UTC epoch 毫秒：无触发价=创建时；有触发价=触发成功进入 RUNNING 时；待触发为 null。已执行时长从此刻起算 |
+| `endedAt` | string / null | 真实结束UTC epoch毫秒，未结束null |
+| `cancelReason` | string / null | 原持久取消类别，非取消null |
+| `cancelDetail` | string / null | 脱敏的原取消细节，非取消null |
+| `canCancel` | boolean | 当前写资格有效且仍有未来或未决部分 |
+| `asOf` | string | 本次master读视图UTC epoch毫秒 |
+| `randomized` | boolean | 固定false |
+| `schedulingStopped` | boolean | 持久策略调度已经停止 |
+| `cancellationPending` | boolean | 仍有已发未决关联或待撤余量 |
+
+### `CreationLookupView`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `clientRequestId` | string | 原创建意图ID |
+| `outcome` | string | NOT_FOUND/PROCESSING/CREATED/REJECTED |
+| `strategyId` | string | 仅CREATED有值 |
+| `strategy` | `StrategyView` | 仅CREATED有值，asOf与本对象一致 |
+| `failureCode` | string | 仅REJECTED有值 |
+| `failureReason` | string | 仅REJECTED有值 |
+| `asOf` | string | master读视图UTC epoch毫秒 |
+
+### `FillPage`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `records` | array of `FillView` | records |
+| `current` | integer | current |
+| `size` | integer | size |
+| `total` | integer | total |
+| `asOf` | integer | as Of |
+
+### `FillView`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `strategyId` | string | 母策略ID |
+| `orderId` | string | 真实订单号 |
+| `dealId` | string | 真实成交号 |
+| `batchNo` | integer | 所属批次 |
+| `symbol` | string | 品种 |
+| `side` | string | BUY/SELL |
+| `filledAt` | string | 真实成交UTC epoch毫秒 |
+| `price` | string | 按品种精度显示的成交价 |
+| `quantity` | string | 真实代币成交量 |
+| `value` | string | 按币种精度FLOOR的真实价值 |
+| `fee` | string | 沿普通符号且按费用绝对值CEILING |
+| `closedPnl` | string | 沿普通符号及HALF_UP盈亏 |
+| `quoteCurrency` | string | 计价币种 |
+| `batchCount` | integer | 母策略计划笔数 |
+| `successCount` | integer | 同一asOf母策略成功笔数 |
+| `failureCount` | integer | 同一asOf母策略失败笔数 |
+| `executingCount` | integer | 同一asOf母策略执行中笔数 |
+
+### `PreviewView`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `previewToken` | string | 服务端计划签名，不承载授权 |
+| `settings` | `TwapSettingsView` | 当前账户配置C |
+| `batchCount` | integer | 计划笔数=2×分钟+1 |
+| `intervalSeconds` | integer | 发单间隔秒 |
+| `firstOffsetSeconds` | integer | 首笔相对创建时点偏移秒 |
+| `plannedDurationSeconds` | integer | 计划执行总跨度（秒）= plannedDurationMinutes×60 |
+| `regularBatchQuantity` | string | 前N-1笔数量 |
+| `lastBatchQuantity` | string | 尾笔数量 |
+| `effectiveSlippageLimit` | string / null | 有效用户最大滑点百分比；未设置null |
+| `requiredMargin` | string / null | 当前null，不估算 |
+| `marginCurrency` | string / null | 当前null |
+| `marginStatus` | string | 合约UNAVAILABLE，现货NOT_APPLICABLE |
+| `marginUnavailableReason` | string / null | 合约AUTHORITATIVE_SOURCE_UNAVAILABLE，现货null |
+| `validationStatus` | string | PASSED/REJECTED/UNAVAILABLE |
+| `businessCode` | string / null | 真实校验业务码，PASSED为null |
+| `downstreamCode` | string / null | 真实原码，无原始结果为null |
+| `downstreamReason` | string / null | 真实安全业务原因，无原始结果为null |
+
+### `StrategyPage`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `records` | array of `StrategyView` | records |
+| `current` | integer | current |
+| `size` | integer | size |
+| `total` | integer | total |
+| `asOf` | integer | as Of |
+
+### `StrategyView`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `clientRequestId` | string | 原创建意图ID |
+| `strategyId` | string | 母策略ID |
+| `accountKind` | string | SPOT/CONTRACT/VAULT_CONTRACT |
+| `accountId` | string | 实际交易账户完整编号 |
+| `vaultId` | string / null | 金库编号，个人为null |
+| `symbol` | string | 品种 |
+| `side` | string | BUY/SELL |
+| `totalQuantity` | string | 计划代币总量 |
+| `executedQuantity` | string | 真实成交总量 |
+| `averagePrice` | string / null | 精确累计后按品种精度显示的均价，零成交null |
+| `batchCount` | integer | 计划笔数 |
+| `successCount` | integer | 全量成交批次数 |
+| `failureCount` | integer | 跳过/失败/取消且未全量的批次数 |
+| `executingCount` | integer | 真实结果未最终确定的批次数 |
+| `intervalSeconds` | integer | 批次间隔秒 |
+| `plannedDurationSeconds` | integer | 计划执行总跨度（秒）= plannedDurationMinutes×60；下单时定好的计划长度，不是已执行多久 |
+| `plannedDurationMinutes` | integer | 计划执行总时长（分钟）；与下单入参 plannedDurationMinutes 一致，不是已执行多久 |
+| `elapsedRunningSeconds` | integer | 已执行秒数：从 activatedAt 起算到 asOf/endedAt；待触发或未激活为 0。C端列表/详情「运行时间」用此字段÷60 展示 |
+| `minPrice` | string / null | 含端点最低价，未设置null |
+| `maxPrice` | string / null | 含端点最高价，未设置null |
+| `triggerPrice` | string / null | 触发价，未设置null |
+| `worstPrice` | string / null | 按方向投影的最坏成交价，未设置null |
+| `reduceOnly` | boolean / null | 合约只减仓，现货null |
+| `effectiveSlippageLimit` | string / null | 有效用户最大滑点百分比；未设置null |
+| `status` | string | WAITING_TRIGGER/RUNNING/COMPLETED/PARTIALLY_COMPLETED/UNFILLED/CANCELLED |
+| `createdAt` | string | 创建UTC epoch毫秒 |
+| `activatedAt` | string / null | 启动时刻 UTC epoch 毫秒：无触发价=创建时；有触发价=触发成功进入 RUNNING 时；待触发为 null。已执行时长从此刻起算 |
+| `endedAt` | string / null | 真实结束UTC epoch毫秒，未结束null |
+| `cancelReason` | string / null | 原持久取消类别，非取消null |
+| `cancelDetail` | string / null | 脱敏的原取消细节，非取消null |
+| `canCancel` | boolean | 当前写资格有效且仍有未来或未决部分 |
+| `asOf` | string | 本次master读视图UTC epoch毫秒 |
+| `randomized` | boolean | 固定false |
+
+### `TwapSettingsView`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `minRunningDurationMinutes` | integer / null | 计划执行时长下限（分钟）；约束下单 plannedDurationMinutes，未初始化可为null |
+| `maxRunningDurationMinutes` | integer / null | 计划执行时长上限（分钟）；约束下单 plannedDurationMinutes，未初始化可为null |
+| `orderIntervalSeconds` | integer / null | 子单发单间隔（秒），只读；未初始化可为null |
+| `initialized` | boolean | 所有有效配置及后台属性是否齐备 |
+| `version` | string | TWAP配置版本的完整十进制字符串 |
+| `firstExecutionMode` | string / null | IMMEDIATE立即首笔，AFTER_INTERVAL等待一个间隔 |
+| `contractSymbolScope` | string / null | ALL全部合约品种，SPECIFIED指定合约品种 |
+| `contractSymbols` | array of string / null | 指定合约品种；SPECIFIED时非空，未初始化可为null |

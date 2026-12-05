@@ -1,0 +1,204 @@
+---
+title: "RFQ 报价"
+sidebarTitle: "RFQ 报价"
+---
+
+## 接口列表
+
+| 方法 | 路径 | 权限 | 描述 |
+| --- | --- | --- | --- |
+| GET | /openapi/v1/mc-trade/trade/rfq-settings | READ | 查询 RFQ 全局参数 |
+| POST | /openapi/v1/mc-trade/trade/rfq-quotes | TRADE | 创建 RFQ 报价 |
+| GET | `/openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}` | READ | 查询 RFQ 报价或执行结果 |
+| POST | `/openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}/acceptances` | TRADE | 接受 RFQ 报价 |
+| DELETE | `/openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}` | TRADE | 取消 RFQ 报价 |
+
+请按[认证](/zh/authentication)说明签名，通过[生产网关](/zh/api-reference/base-url)调用。
+
+## 查询 RFQ 全局参数
+
+`GET /openapi/v1/mc-trade/trade/rfq-settings` · `READ`
+
+返回当前全局 RFQ 参数。未配置时 `configured=false`，以下阈值、费率和时效字段可为 null。
+
+响应 `data`：`RfqSettingsView`。
+
+### 请求示例
+
+```bash
+curl -sS -X GET "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-settings" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+## 创建 RFQ 报价
+
+`POST /openapi/v1/mc-trade/trade/rfq-quotes` · `TRADE`
+
+提交相同请求时复用原 `Idempotency-Key`。金库账户必须传 `vaultId`，个人账户不得传入。仅合约可传止盈止损。`previousQuoteId` 用于对同一订单意图重新报价。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Idempotency-Key` | header | string | 是 | 1 至 128 位可打印 ASCII。重试同一意图时使用原值。 |
+| `accountKind` | body | string | 是 | SPOT/PERSONAL_CONTRACT/VAULT_CONTRACT `SPOT`, `PERSONAL_CONTRACT`, `VAULT_CONTRACT` |
+| `login` | body | string | 是 | 待核对执行账户 |
+| `vaultId` | body | string | 否 | 仅金库必填；其他账户禁止出现 |
+| `symbol` | body | string | 是 | 精确可交易品种 |
+| `side` | body | string | 是 | BUY或SELL；现货SELL为减持 `BUY`, `SELL` |
+| `volumeExt` | body | string | 是 | 正uint64整数文本，1e8手数 |
+| `previousQuoteId` | body | string | 否 | 可选原报价ID，必须完整绑定同一订单 |
+| `priceSL` | body | string | 否 | 可选合约止损，非负decimal string |
+| `priceTP` | body | string | 否 | 可选合约止盈，非负decimal string |
+| `userSlippageLimitPercent` | body | string | 否 | 可选用户滑点百分数（现货/合约均可），沿既有平台上限 |
+
+响应 `data`：`RfqQuoteView`。
+
+### 请求示例
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-quotes" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Idempotency-Key: YOUR_IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"accountKind":"SPOT","login":"10000001","symbol":"BTCUSDC","side":"BUY","volumeExt":"1000000"}'
+```
+
+## 查询 RFQ 报价或执行结果
+
+`GET /openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}` · `READ`
+
+查询当前报价状态或已受理后的执行结果。请求不带查询参数或正文。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `quoteId` | path | string | 是 | RFQ quote identifier. |
+
+响应 `data`：`RfqQuoteView`。
+
+### 请求示例
+
+```bash
+curl -sS -X GET "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-quotes/12345" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+## 接受 RFQ 报价
+
+`POST /openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}/acceptances` · `TRADE`
+
+请求体必须为空。使用 `Idempotency-Key` 重查或重试原受理请求。返回 `EXECUTING` 或 `RECONCILING` 时，可通过报价查询获取后续结果。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `quoteId` | path | string | 是 | RFQ quote identifier. |
+| `Idempotency-Key` | header | string | 是 | 1 至 128 位可打印 ASCII。重试同一意图时使用原值。 |
+
+响应 `data`：`RfqQuoteView`。
+
+### 请求示例
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-quotes/12345/acceptances" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Idempotency-Key: YOUR_IDEMPOTENCY_KEY"
+```
+
+## 取消 RFQ 报价
+
+`DELETE /openapi/v1/mc-trade/trade/rfq-quotes/{quoteId}` · `TRADE`
+
+仅可取消尚未受理的报价。请求不带查询参数或正文。
+
+### 请求参数
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `quoteId` | path | string | 是 | RFQ quote identifier. |
+
+响应 `data`：`RfqQuoteView`。
+
+### 请求示例
+
+```bash
+curl -sS -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-quotes/12345" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+### `RfqFillView`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `orderId` | string | 可靠原生订单ID |
+| `dealId` | string | 可靠原生成交ID |
+| `filledVolumeExt` | string | 完整1e8手数整数文本 |
+| `filledPrice` | string | 成交锁价，按报价priceDigits补零 |
+| `filledNotionalUsdc` | string | 最终执行名义价值，6位USDC |
+| `ordinaryFeeUsdc` | string | 普通费非负成本，6位USDC |
+| `rfqExtraFeeUsdc` | string | 报价绑定RFQ费，6位USDC |
+| `totalFeeUsdc` | string | 两项费用之和，6位USDC |
+| `filledAt` | integer | 成交UTC epoch毫秒 |
+
+### `RfqQuoteView`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `quoteId` | string | Java持久报价ID，非原生订单ID |
+| `accountKind` | string | SPOT现货/PERSONAL_CONTRACT个人合约/VAULT_CONTRACT金库合约。`SPOT`, `PERSONAL_CONTRACT`, `VAULT_CONTRACT` |
+| `login` | string | 已绑定执行账户 |
+| `vaultId` | string / null | 非金库为null |
+| `symbol` | string | 精确品种标识 |
+| `side` | string | BUY买入/SELL卖出；现货SELL为减持。`BUY`, `SELL` |
+| `volumeExt` | string | 完整1e8手数整数文本 |
+| `quantity` | string | 按quantityDigits补零的完整数量 |
+| `quantityUnit` | string | 现货基础币种或合约LOT |
+| `quantityDigits` | integer | 数量小数位数 |
+| `lockedPrice` | string | 正锁价，按priceDigits补零 |
+| `priceDigits` | integer | 价格小数位数 |
+| `notionalUsdc` | string | 报价名义价值，向下6位USDC |
+| `rfqExtraFeeUsdc` | string | 绑定额外费估值，向上6位USDC；不表示已扣费 |
+| `ordinaryFeeUsdc` | string / null | 报价普通费估值，6位USDC；未知为null |
+| `settings` | `RfqSettingsView` | 签发时配置快照 |
+| `quotedAt` | integer | 签发UTC epoch毫秒 |
+| `expiresAt` | integer | 截止UTC epoch毫秒 |
+| `serverTime` | integer | 返回时master UTC epoch毫秒 |
+| `state` | string | QUOTED/EXPIRED/CANCELLED/SUPERSEDED/EXECUTING/RECONCILING/FILLED/REJECTED。`QUOTED`, `EXPIRED`, `CANCELLED`, `SUPERSEDED`, `EXECUTING`, `RECONCILING`, `FILLED`, `REJECTED` |
+| `reason` | string / null | 批准原因或null；包括AUTH_UNVERIFIED/AUTH_CONFIGURATION_UNAVAILABLE/AUTH_REJECTED |
+| `executionId` | string / null | 唯一受理ID；未受理null |
+| `acceptedAt` | integer / null | 取锁后UTC epoch毫秒；未受理null |
+| `fill` | `RfqFillView` | 仅FILLED非null |
+
+### `RfqSettingsView`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `configured` | boolean | 是否已配置唯一全局组 |
+| `version` | string | 不透明配置版本；未配置为0 |
+| `notionalThresholdUsdc` | string / null | USDC门槛，最多6位；未配置为null |
+| `extraFeeRatePercent` | string / null | 额外费率百分数，最多6位；未配置为null |
+| `quoteValiditySeconds` | integer / null | 有效期秒数1～600；未配置为null |
+| `protectionDeviationPercent` | string / null | 保护百分数0～100；未配置为null |
+| `updatedAt` | integer / null | UTC epoch毫秒；未配置为null |
+
+### 错误响应
+
+失败响应的 `params.reason` 是业务原因。输入无效时可读取 `params.field` 定位字段。

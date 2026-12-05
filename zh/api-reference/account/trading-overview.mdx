@@ -1,0 +1,54 @@
+---
+title: "用户交易概览"
+sidebarTitle: "用户交易概览"
+---
+
+## 接口列表
+
+| 方法 | 路径 | 权限 | 描述 |
+| --- | --- | --- | --- |
+| GET | /openapi/v1/mc-account/trading-overview | READ | 查询本人及管理金库的持仓和挂单 |
+
+请按[认证](/zh/authentication)说明签名，通过[生产网关](/zh/api-reference/base-url)调用。
+
+## 查询本人及管理金库的持仓和挂单
+
+`GET /openapi/v1/mc-account/trading-overview` · `READ`
+
+个人现货和合约明细合并返回，可使用明细的 `login` 区分账户。管理金库包含已关闭金库，排除创建失败及仅投资的金库。返回全量列表。任一交易下游读取失败时，整个请求失败。
+
+响应 `data`：`UserTradingOverviewRsp`。
+
+### 请求示例
+
+```bash
+curl -sS -X GET "https://gateway.mcconnects.com/openapi/v1/mc-account/trading-overview" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+### `TradingDetails`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `positions` | array of object | positions |
+| `pendingOrders` | array of object | pending Orders |
+
+### `UserTradingOverviewRsp`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `personal` | `TradingDetails` | 个人现货、合约账户合并明细，按明细 login 区分账户 |
+| `vaults` | array of `VaultTradingDetails` | 本人管理的全部金库，含已关闭，不含创建失败或仅投资的金库 |
+
+### `VaultTradingDetails`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `positions` | array of object | positions |
+| `pendingOrders` | array of object | pending Orders |
+| `vaultId` | string | 金库对外 ID |
+| `name` | string | 金库名称 |
+| `login` | string / null | 金库 MT5 账户；尚未分配时为 null |

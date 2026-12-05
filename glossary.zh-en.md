@@ -95,3 +95,11 @@ Referenced from [`AGENTS.md`](AGENTS.md) — do not duplicate these tables inlin
 | account-export-controller / account-export-history-controller | 账户导出任务 | Account export tasks | `export-tasks` | account |
 | 资金费率 | 资金费率历史 | Funding rate history | `funding-rate-history` | trade |
 | 当前列表 CSV 导出 | 导出历史 | Export history | `export-history` | trade |
+
+## 2026-12-05 新增公开接口映射
+
+| Spec tag | 对外中文 | English | slug | service |
+| --- | --- | --- | --- | --- |
+| 用户交易概览 | 用户交易概览 | Trading overview | `trading-overview` | account |
+| RFQ 报价 | RFQ 报价 | RFQ quotes | `rfq` | trade |
+| TWAP 分时委托 | TWAP 分时委托 | TWAP strategies | `twap` | trade |

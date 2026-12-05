@@ -103,7 +103,10 @@
                   "api-reference/account/funding-fee-export",
                   "api-reference/trade/export-history",
                   "api-reference/account/export-tasks",
-                  "api-reference/trade/funding-rate-history"
+                  "api-reference/trade/funding-rate-history",
+                  "api-reference/account/trading-overview",
+                  "api-reference/trade/rfq",
+                  "api-reference/trade/twap"
                 ]
               },
               {
@@ -201,7 +204,10 @@
                   "zh/api-reference/account/funding-fee-export",
                   "zh/api-reference/trade/export-history",
                   "zh/api-reference/account/export-tasks",
-                  "zh/api-reference/trade/funding-rate-history"
+                  "zh/api-reference/trade/funding-rate-history",
+                  "zh/api-reference/account/trading-overview",
+                  "zh/api-reference/trade/rfq",
+                  "zh/api-reference/trade/twap"
                 ]
               },
               {

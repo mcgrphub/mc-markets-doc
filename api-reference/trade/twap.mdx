@@ -1,0 +1,473 @@
+---
+title: "TWAP strategies"
+sidebarTitle: "TWAP strategies"
+---
+
+## Endpoints
+
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| GET | /openapi/v1/mc-trade/twap/settings | READ | Get TWAP account settings |
+| GET | /openapi/v1/mc-trade/twap/preview | READ | Preview a TWAP plan |
+| POST | /openapi/v1/mc-trade/twap/strategies | TRADE | Create a TWAP strategy |
+| GET | /openapi/v1/mc-trade/twap/strategies | READ | List TWAP strategies or look up a creation request |
+| GET | `/openapi/v1/mc-trade/twap/strategies/{strategyId}/batches` | READ | List execution batches |
+| GET | /openapi/v1/mc-trade/twap/fills | READ | List TWAP fills |
+| DELETE | `/openapi/v1/mc-trade/twap/strategies/{strategyId}` | TRADE | Stop a TWAP strategy |
+
+Sign requests as described in [Authentication](/authentication) and use the [production gateway](/api-reference/base-url).
+
+## Get TWAP account settings
+
+`GET /openapi/v1/mc-trade/twap/settings` · `READ`
+
+Use the complete trading account ID. Supply `vaultId` for a vault contract account.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | Yes | Complete trading account ID. |
+| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
+
+Response `data`: `TwapSettingsView`.
+
+### Request example
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/settings" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001"
+```
+
+## Preview a TWAP plan
+
+`GET /openapi/v1/mc-trade/twap/preview` · `READ`
+
+Supply the planned duration in `plannedDurationMinutes`. The server calculates the batch count and interval and returns a `previewToken`. Use the same effective plan when creating a strategy. Contracts require `reduceOnly` and `userSlippageLimit`. For spot, omit `reduceOnly` or send false. A slippage limit is optional for spot.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | Yes | Complete trading account ID. |
+| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
+| `symbol` | query | string | Yes | Exact trading symbol. |
+| `side` | query | string | Yes | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
+| `totalQuantity` | query | string | Yes | Positive decimal string in asset units. |
+| `plannedDurationMinutes` | query | integer | Yes | Planned duration in positive whole minutes. |
+| `triggerPrice` | query | string | No | Optional positive decimal trigger price. |
+| `worstPrice` | query | string | No | Optional positive decimal limit. A buy sets the maximum and a sell sets the minimum. |
+| `reduceOnly` | query | boolean | No | Required for contracts. For spot, omit it or send false. |
+| `userSlippageLimit` | query | string | No | Maximum slippage as a decimal percentage string. Required for contracts and optional for spot. |
+
+Response `data`: `PreviewView`.
+
+### Request example
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/preview" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001" \
+  --data-urlencode "symbol=BTCUSDC" \
+  --data-urlencode "side=BUY" \
+  --data-urlencode "totalQuantity=0.01" \
+  --data-urlencode "plannedDurationMinutes=30"
+```
+
+## Create a TWAP strategy
+
+`POST /openapi/v1/mc-trade/twap/strategies` · `TRADE`
+
+Send the preview’s `previewToken` and a `clientRequestId` for the creation intent. The returned strategy may be `WAITING_TRIGGER` if it has a trigger price. If the outcome is unknown, look up the original request ID.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `accountKind` | body | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | body | string | Yes | Complete trading account ID. |
+| `vaultId` | body | string | No | Required for vault contracts. Omit for personal accounts. |
+| `symbol` | body | string | Yes | Exact trading symbol. |
+| `side` | body | string | Yes | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
+| `totalQuantity` | body | string | Yes | Positive decimal string in asset units. |
+| `plannedDurationMinutes` | body | integer | Yes | Planned duration in positive whole minutes. |
+| `triggerPrice` | body | string / null | No | Optional positive decimal trigger price. |
+| `worstPrice` | body | string / null | No | Optional positive decimal limit. A buy sets the maximum and a sell sets the minimum. |
+| `reduceOnly` | body | boolean | No | Required for contracts. For spot, omit it or send false. |
+| `userSlippageLimit` | body | string | No | Maximum slippage as a decimal percentage string. Required for contracts and optional for spot. |
+| `clientRequestId` | body | string | Yes | Creation request ID, 1 to 64 characters. |
+| `previewToken` | body | string | Yes | Plan token returned by preview. |
+
+Response `data`: `StrategyView`.
+
+### Request example
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Content-Type: application/json" \
+  -d '{"accountKind":"SPOT","accountId":"10000001","symbol":"BTCUSDC","side":"BUY","totalQuantity":"0.01","plannedDurationMinutes":30,"clientRequestId":"twap-demo-001","previewToken":"YOUR_PREVIEW_TOKEN"}'
+```
+
+## List TWAP strategies or look up a creation request
+
+`GET /openapi/v1/mc-trade/twap/strategies` · `READ`
+
+With `clientRequestId`, look up just that creation request and omit list filters. The outcome is `NOT_FOUND`, `PROCESSING`, `CREATED` or `REJECTED`. Without the ID, supply `state` to receive a paginated list. Use `status`, `from` and `to` with `HISTORY`.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | Yes | Complete trading account ID. |
+| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
+| `clientRequestId` | query | string | No | Creation request ID, 1 to 64 characters. |
+| `state` | query | string | No | state `CURRENT`, `HISTORY` |
+| `symbol` | query | string | No | Exact trading symbol. |
+| `side` | query | string | No | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
+| `positionType` | query | string | No | position Type `OPEN`, `REDUCE_ONLY` |
+| `status` | query | string | No | status `COMPLETED`, `PARTIALLY_COMPLETED`, `UNFILLED`, `CANCELLED` |
+| `from` | query | integer | No | Inclusive UTC millisecond lower bound. |
+| `to` | query | integer | No | Inclusive UTC millisecond upper bound. |
+| `current` | query | integer | No | Page number. Defaults to 1. |
+| `size` | query | integer | No | Page size from 1 to 100. Defaults to 20. |
+
+Response `data`: `StrategyPage` / `CreationLookupView`.
+
+### Request example
+
+**List strategies**
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001" \
+  --data-urlencode "state=CURRENT"
+```
+
+**Look up a creation request**
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001" \
+  --data-urlencode "clientRequestId=twap-demo-001"
+```
+
+## List execution batches
+
+`GET /openapi/v1/mc-trade/twap/strategies/{strategyId}/batches` · `READ`
+
+Returns a page of batches and the parent strategy from the same read snapshot.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `strategyId` | path | string | Yes | TWAP parent strategy identifier. |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | Yes | Complete trading account ID. |
+| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
+| `current` | query | integer | No | Page number. Defaults to 1. |
+| `size` | query | integer | No | Page size from 1 to 100. Defaults to 20. |
+
+Response `data`: `BatchPage`.
+
+### Request example
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies/12345/batches" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001"
+```
+
+## List TWAP fills
+
+`GET /openapi/v1/mc-trade/twap/fills` · `READ`
+
+Returns recorded fills. Time filters use inclusive UTC millisecond bounds. Omit `positionType` for spot accounts.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | Yes | Complete trading account ID. |
+| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
+| `strategyId` | query | string | No | TWAP parent strategy identifier. |
+| `symbol` | query | string | No | Exact trading symbol. |
+| `side` | query | string | No | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
+| `positionType` | query | string | No | position Type `OPEN`, `REDUCE_ONLY` |
+| `from` | query | integer | No | Inclusive UTC millisecond lower bound. |
+| `to` | query | integer | No | Inclusive UTC millisecond upper bound. |
+| `current` | query | integer | No | Page number. Defaults to 1. |
+| `size` | query | integer | No | Page size from 1 to 100. Defaults to 20. |
+
+Response `data`: `FillPage`.
+
+### Request example
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/fills" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001"
+```
+
+## Stop a TWAP strategy
+
+`DELETE /openapi/v1/mc-trade/twap/strategies/{strategyId}` · `TRADE`
+
+Stops scheduling future batches and records outstanding cancellation requests. If `cancellationPending=true`, continue checking the strategy and its batches.
+
+### Request parameters
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `strategyId` | path | string | Yes | TWAP parent strategy identifier. |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountId` | query | string | Yes | Complete trading account ID. |
+| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
+
+Response `data`: `CancelView`.
+
+### Request example
+
+```bash
+curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies/12345" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "accountKind=SPOT" \
+  --data-urlencode "accountId=10000001"
+```
+
+### `BatchPage`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `records` | array of `BatchView` | Records on the current page. |
+| `current` | integer | Current |
+| `size` | integer | Size |
+| `total` | integer | Total matching record count. |
+| `asOf` | integer | Unix milliseconds at the time of this read. |
+| `strategy` | `StrategyView` | Strategy |
+
+### `BatchView`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `batchNo` | integer | Batch number, starting at 1. |
+| `attemptId` | string / null | Attempt Id |
+| `orderId` | string / null | Order identifier from the execution venue. |
+| `plannedAt` | string | Scheduled batch time in Unix milliseconds. |
+| `attemptedAt` | string / null | Placement intent time in Unix milliseconds, or null if not sent. |
+| `plannedQuantity` | string | Planned Quantity |
+| `filledQuantity` | string | Filled Quantity |
+| `remainingQuantity` | string | Remaining Quantity |
+| `averagePrice` | string / null | Average Price |
+| `executionState` | string | Execution State |
+| `placementState` | string / null | Placement State |
+| `cancelState` | string | Cancel State |
+| `resultUncertain` | boolean | Result Uncertain |
+| `reason` | string / null | Reason |
+| `downstreamCode` | string / null | Downstream Code |
+| `downstreamReason` | string / null | Downstream Reason |
+
+### `CancelView`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `clientRequestId` | string | Client Request Id |
+| `strategyId` | string | Strategy Id |
+| `accountKind` | string | Account type for this execution. |
+| `accountId` | string | Full trading account ID, with its original formatting. |
+| `vaultId` | string / null | Public vault identifier. Personal accounts have no vault identifier. |
+| `symbol` | string | Symbol |
+| `side` | string | Side |
+| `totalQuantity` | string | Total Quantity |
+| `executedQuantity` | string | Executed Quantity |
+| `averagePrice` | string / null | Average Price |
+| `batchCount` | integer | Batch Count |
+| `successCount` | integer | Success Count |
+| `failureCount` | integer | Failure Count |
+| `executingCount` | integer | Executing Count |
+| `intervalSeconds` | integer | Interval between batches, in seconds. |
+| `plannedDurationSeconds` | integer | Total scheduled duration in seconds. |
+| `plannedDurationMinutes` | integer | Scheduled duration in whole minutes. |
+| `elapsedRunningSeconds` | integer | Elapsed Running Seconds |
+| `minPrice` | string / null | Min Price |
+| `maxPrice` | string / null | Max Price |
+| `triggerPrice` | string / null | Trigger Price |
+| `worstPrice` | string / null | Worst Price |
+| `reduceOnly` | boolean / null | Reduce Only |
+| `effectiveSlippageLimit` | string / null | Effective Slippage Limit |
+| `status` | string | Status |
+| `createdAt` | string | Creation time in Unix milliseconds. |
+| `activatedAt` | string / null | Unix milliseconds when scheduling began, or null while awaiting the trigger. |
+| `endedAt` | string / null | End time in Unix milliseconds, or null while active. |
+| `cancelReason` | string / null | Cancel Reason |
+| `cancelDetail` | string / null | Cancel Detail |
+| `canCancel` | boolean | Can Cancel |
+| `asOf` | string | Unix milliseconds at the time of this read. |
+| `randomized` | boolean | Randomized |
+| `schedulingStopped` | boolean | Whether the strategy has stopped scheduling further batches. |
+| `cancellationPending` | boolean | Whether an unresolved placement or cancellation still needs reconciliation. |
+
+### `CreationLookupView`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `clientRequestId` | string | Client Request Id |
+| `outcome` | string | Outcome of the original creation request. |
+| `strategyId` | string | Strategy Id |
+| `strategy` | `StrategyView` | Strategy |
+| `failureCode` | string | Failure Code |
+| `failureReason` | string | Failure Reason |
+| `asOf` | string | Unix milliseconds at the time of this read. |
+
+### `FillPage`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `records` | array of `FillView` | Records on the current page. |
+| `current` | integer | Current |
+| `size` | integer | Size |
+| `total` | integer | Total matching record count. |
+| `asOf` | integer | Unix milliseconds at the time of this read. |
+
+### `FillView`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `strategyId` | string | Strategy Id |
+| `orderId` | string | Order identifier from the execution venue. |
+| `dealId` | string | Fill identifier from the execution venue. |
+| `batchNo` | integer | Batch number, starting at 1. |
+| `symbol` | string | Symbol |
+| `side` | string | Side |
+| `filledAt` | string | Fill time in Unix milliseconds. |
+| `price` | string | Price |
+| `quantity` | string | Quantity |
+| `value` | string | Value |
+| `fee` | string | Fee |
+| `closedPnl` | string | Closed Pnl |
+| `quoteCurrency` | string | Quote Currency |
+| `batchCount` | integer | Batch Count |
+| `successCount` | integer | Success Count |
+| `failureCount` | integer | Failure Count |
+| `executingCount` | integer | Executing Count |
+
+### `PreviewView`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `previewToken` | string | Server-issued token for the previewed plan. |
+| `settings` | `TwapSettingsView` | Settings in force for the account or captured with the quote. |
+| `batchCount` | integer | Batch Count |
+| `intervalSeconds` | integer | Interval between batches, in seconds. |
+| `firstOffsetSeconds` | integer | First Offset Seconds |
+| `plannedDurationSeconds` | integer | Total scheduled duration in seconds. |
+| `regularBatchQuantity` | string | Regular Batch Quantity |
+| `lastBatchQuantity` | string | Last Batch Quantity |
+| `effectiveSlippageLimit` | string / null | Effective Slippage Limit |
+| `requiredMargin` | string / null | Reserved response field. Currently null. |
+| `marginCurrency` | string / null | Reserved response field. Currently null. |
+| `marginStatus` | string | Margin Status |
+| `marginUnavailableReason` | string / null | Margin Unavailable Reason |
+| `validationStatus` | string | Result of validating the whole planned order. |
+| `businessCode` | string / null | Business Code |
+| `downstreamCode` | string / null | Downstream Code |
+| `downstreamReason` | string / null | Downstream Reason |
+
+### `StrategyPage`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `records` | array of `StrategyView` | Records on the current page. |
+| `current` | integer | Current |
+| `size` | integer | Size |
+| `total` | integer | Total matching record count. |
+| `asOf` | integer | Unix milliseconds at the time of this read. |
+
+### `StrategyView`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `clientRequestId` | string | Client Request Id |
+| `strategyId` | string | Strategy Id |
+| `accountKind` | string | Account type for this execution. |
+| `accountId` | string | Full trading account ID, with its original formatting. |
+| `vaultId` | string / null | Public vault identifier. Personal accounts have no vault identifier. |
+| `symbol` | string | Symbol |
+| `side` | string | Side |
+| `totalQuantity` | string | Total Quantity |
+| `executedQuantity` | string | Executed Quantity |
+| `averagePrice` | string / null | Average Price |
+| `batchCount` | integer | Batch Count |
+| `successCount` | integer | Success Count |
+| `failureCount` | integer | Failure Count |
+| `executingCount` | integer | Executing Count |
+| `intervalSeconds` | integer | Interval between batches, in seconds. |
+| `plannedDurationSeconds` | integer | Total scheduled duration in seconds. |
+| `plannedDurationMinutes` | integer | Scheduled duration in whole minutes. |
+| `elapsedRunningSeconds` | integer | Elapsed Running Seconds |
+| `minPrice` | string / null | Min Price |
+| `maxPrice` | string / null | Max Price |
+| `triggerPrice` | string / null | Trigger Price |
+| `worstPrice` | string / null | Worst Price |
+| `reduceOnly` | boolean / null | Reduce Only |
+| `effectiveSlippageLimit` | string / null | Effective Slippage Limit |
+| `status` | string | Status |
+| `createdAt` | string | Creation time in Unix milliseconds. |
+| `activatedAt` | string / null | Unix milliseconds when scheduling began, or null while awaiting the trigger. |
+| `endedAt` | string / null | End time in Unix milliseconds, or null while active. |
+| `cancelReason` | string / null | Cancel Reason |
+| `cancelDetail` | string / null | Cancel Detail |
+| `canCancel` | boolean | Can Cancel |
+| `asOf` | string | Unix milliseconds at the time of this read. |
+| `randomized` | boolean | Randomized |
+
+### `TwapSettingsView`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `minRunningDurationMinutes` | integer / null | Shortest allowed planned duration in minutes. |
+| `maxRunningDurationMinutes` | integer / null | Longest allowed planned duration in minutes. |
+| `orderIntervalSeconds` | integer / null | Interval between child orders, in seconds. |
+| `initialized` | boolean | Initialized |
+| `version` | string | Version |
+| `firstExecutionMode` | string / null | First Execution Mode |
+| `contractSymbolScope` | string / null | Contract Symbol Scope |
+| `contractSymbols` | array of string / null | Contract Symbols |
