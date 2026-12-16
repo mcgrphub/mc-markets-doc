@@ -22,6 +22,8 @@ description: "交易品种列表等 Risk 交易相关接口。"
 
 `GET /openapi/v1/mc-risk/trade/symbol/list` — 权限 `READ`。
 
+已下架品种不返回。定时下架生效前，仍可返回在线品种。
+
 根据当前用户的UID查询交易品种列表
 
 ### 查询 / 路径参数

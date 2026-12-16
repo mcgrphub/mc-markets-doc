@@ -22,6 +22,8 @@ Paths in this group use the `/openapi/v1/mc-risk/` prefix.
 
 `GET /openapi/v1/mc-risk/trade/symbol/list` — permission `READ`.
 
+The list excludes delisted symbols. Online symbols remain visible until their scheduled delisting takes effect.
+
 Query the trading symbol list for the current user.
 
 ### Query / path parameters

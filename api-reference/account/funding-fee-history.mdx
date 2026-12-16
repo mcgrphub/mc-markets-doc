@@ -39,6 +39,9 @@ Omit `viewMode` for the original history, which groups charges by position ID an
 | viewMode | string | No | Set to `SUMMARY` to query consolidated charges |
 | settledAtFrom | integer | No | `SUMMARY` only. Inclusive posting-time lower bound in UTC milliseconds. |
 | settledAtTo | integer | No | `SUMMARY` only. Inclusive posting-time upper bound in UTC milliseconds. |
+| cursor | string | No | For `SUMMARY` only. When you pass a cursor, set `current` to `1`. |
+
+If both posting-time bounds are omitted, the query reads backward from the current time. Build the cursor from the last row of the previous page as `dealTimeTimestamp:REGULAR:relatedBizId` for an ordinary fee or `dealTimeTimestamp:CATCHUP:catchupBatchId` for a catch-up. For an ordinary fee with a null `relatedBizId`, omit the trailing colon and ID.
 
 For `SUMMARY`, provide `login` or use `userId` as a fallback. Use positive `current` and `size`. If you send `orderDirection`, use `DESC`. The original history accepts `dealTimeStart`, `dealTimeEnd`, and `orderBy`.
 

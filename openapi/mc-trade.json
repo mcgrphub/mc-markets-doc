@@ -2246,7 +2246,7 @@
       "get": {
         "summary": "查询历史订单列表V3",
         "deprecated": false,
-        "description": "查询当前用户的历史订单；可按账户数据类型（现货/合约/合并）筛选",
+        "description": "查询当前用户的历史订单；可按账户数据类型（现货/合约/合并）筛选 from 和 to 必须同时传入或同时省略。省略时从当前时间倒序查询，续页使用该操作的一对游标字段。",
         "operationId": "getHistoryOrdersV3",
         "tags": [
           "订单"
@@ -2312,8 +2312,8 @@
           {
             "name": "from",
             "in": "query",
-            "required": true,
-            "description": "开始时间戳（Unix时间戳，秒）",
+            "required": false,
+            "description": "开始时间戳（Unix时间戳，秒）；与另一时间参数同时传入或同时省略。",
             "schema": {
               "type": "integer",
               "description": "开始时间戳（Unix时间戳，秒）",
@@ -2323,8 +2323,8 @@
           {
             "name": "to",
             "in": "query",
-            "required": true,
-            "description": "结束时间戳（Unix时间戳，秒）",
+            "required": false,
+            "description": "结束时间戳（Unix时间戳，秒）；与另一时间参数同时传入或同时省略。",
             "schema": {
               "type": "integer",
               "description": "结束时间戳（Unix时间戳，秒）",
@@ -3204,7 +3204,7 @@
       "get": {
         "summary": "查询历史成交列表V3",
         "deprecated": false,
-        "description": "查询当前用户的成交；可按账户数据类型（现货/合约/合并）筛选。接口支持普通分页和游标分页；游标模式不执行 COUNT，total/pages 固定为 0，请使用 hasNext 判断是否继续翻页。使用游标模式时需同时传 cursorTimeMsc 和 cursorDealId",
+        "description": "查询当前用户的成交；可按账户数据类型（现货/合约/合并）筛选。接口支持普通分页和游标分页；游标模式不执行 COUNT，total/pages 固定为 0，请使用 hasNext 判断是否继续翻页。使用游标模式时需同时传 cursorTimeMsc 和 cursorDealId from 和 to 必须同时传入或同时省略。省略时从当前时间倒序查询，续页使用该操作的一对游标字段。",
         "operationId": "getHistoryDealsV3",
         "tags": [
           "成交"
@@ -3270,8 +3270,8 @@
           {
             "name": "from",
             "in": "query",
-            "required": true,
-            "description": "开始时间戳（Unix时间戳，秒）",
+            "required": false,
+            "description": "开始时间戳（Unix时间戳，秒）；与另一时间参数同时传入或同时省略。",
             "schema": {
               "type": "integer",
               "description": "开始时间戳（Unix时间戳，秒）",
@@ -3281,8 +3281,8 @@
           {
             "name": "to",
             "in": "query",
-            "required": true,
-            "description": "结束时间戳（Unix时间戳，秒）",
+            "required": false,
+            "description": "结束时间戳（Unix时间戳，秒）；与另一时间参数同时传入或同时省略。",
             "schema": {
               "type": "integer",
               "description": "结束时间戳（Unix时间戳，秒）",
@@ -19174,6 +19174,341 @@
             "McNonce": []
           }
         ]
+      }
+    },
+    "/openapi/v1/mc-trade/trade/deals/history/export": {
+      "get": {
+        "summary": "下载最新历史成交",
+        "operationId": "exportRecentTradeDeals",
+        "tags": [
+          "成交"
+        ],
+        "description": "直接返回英文 CSV。最多返回最新 30 条。",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "本人账户类型。传入金库时使用金库合约账户。",
+            "schema": {
+              "type": "string",
+              "default": "SPOT_CONTRACT",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "SPOT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "description": "品种，最多 64 字符。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "required": false,
+            "description": "IANA 时区，默认 UTC。",
+            "schema": {
+              "type": "string",
+              "default": "UTC"
+            }
+          },
+          {
+            "name": "vaultId",
+            "in": "query",
+            "required": false,
+            "description": "当前由你管理的金库 ID。省略时使用本人账户。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV 文件",
+            "headers": {
+              "Content-Disposition": {
+                "description": "下载文件名为 trade-history.csv。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            },
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。"
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-openapi-permission": "READ"
+      }
+    },
+    "/openapi/v1/mc-trade/trade/orders/history/export": {
+      "get": {
+        "summary": "下载最新历史委托",
+        "operationId": "exportRecentTradeOrders",
+        "tags": [
+          "订单"
+        ],
+        "description": "直接返回英文 CSV。最多返回最新 30 条。",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "本人账户类型。传入金库时使用金库合约账户。",
+            "schema": {
+              "type": "string",
+              "default": "SPOT_CONTRACT",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "SPOT_CONTRACT"
+              ]
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "description": "品种，最多 64 字符。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "description": "订单方向，默认 ALL。",
+            "schema": {
+              "type": "string",
+              "default": "ALL",
+              "enum": [
+                "ALL",
+                "BUY",
+                "SELL"
+              ]
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "required": false,
+            "description": "IANA 时区，默认 UTC。",
+            "schema": {
+              "type": "string",
+              "default": "UTC"
+            }
+          },
+          {
+            "name": "vaultId",
+            "in": "query",
+            "required": false,
+            "description": "当前由你管理的金库 ID。省略时使用本人账户。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV 文件",
+            "headers": {
+              "Content-Disposition": {
+                "description": "下载文件名为 order-history.csv。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            },
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。"
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-openapi-permission": "READ"
+      }
+    },
+    "/openapi/v1/mc-trade/trade/positions/current/export": {
+      "get": {
+        "summary": "下载金库当前仓位",
+        "operationId": "exportCurrentVaultPositions",
+        "tags": [
+          "导出历史"
+        ],
+        "description": "直接返回英文 CSV。需要当前由你管理的金库 ID。",
+        "parameters": [
+          {
+            "name": "vaultId",
+            "in": "query",
+            "required": true,
+            "description": "当前由你管理的金库 ID。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV 文件",
+            "headers": {
+              "Content-Disposition": {
+                "description": "下载文件名为 positions.csv。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            },
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。"
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-openapi-permission": "READ"
+      }
+    },
+    "/openapi/v1/mc-trade/trade/orders/current/export": {
+      "get": {
+        "summary": "下载金库当前委托",
+        "operationId": "exportCurrentVaultOrders",
+        "tags": [
+          "导出历史"
+        ],
+        "description": "直接返回英文 CSV。需要当前由你管理的金库 ID。",
+        "parameters": [
+          {
+            "name": "vaultId",
+            "in": "query",
+            "required": true,
+            "description": "当前由你管理的金库 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "required": false,
+            "description": "IANA 时区，默认 UTC。",
+            "schema": {
+              "type": "string",
+              "default": "UTC"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV 文件",
+            "headers": {
+              "Content-Disposition": {
+                "description": "下载文件名为 current-orders.csv。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            },
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。"
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-openapi-permission": "READ"
       }
     }
   },

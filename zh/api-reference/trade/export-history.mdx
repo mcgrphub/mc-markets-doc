@@ -245,3 +245,42 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-trade/export-tasks/TASK_D
 ## 查询 TWAP 导出历史
 
 向 `GET /openapi/v1/mc-trade/export-tasks` 传入 `source=TWAP`、`accountKind` 和 `accountId`。金库合约同时传 `vaultId`。分页支持 `pageSize`（默认 20，最大 100）和 `cursor`。续页使用相同的账户范围和页大小。
+
+## 下载金库当前仓位
+
+`GET /openapi/v1/mc-trade/trade/positions/current/export` · `READ`
+
+返回 UTF-8 英文 CSV，文件名为 `positions.csv`。
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `vaultId` | query | string | 是 | 当前由你管理的金库 ID。 |
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/positions/current/export" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "vaultId=VAULT_ID"
+```
+
+## 下载金库当前委托
+
+`GET /openapi/v1/mc-trade/trade/orders/current/export` · `READ`
+
+返回 UTF-8 英文 CSV，文件名为 `current-orders.csv`。
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `vaultId` | query | string | 是 | 当前由你管理的金库 ID。 |
+| `timeZone` | query | string | 否 | IANA 时区，默认 UTC。 |
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/orders/current/export" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "vaultId=VAULT_ID"
+```
