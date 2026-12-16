@@ -26,6 +26,8 @@ description: "成交相关 OpenAPI 接口。"
 
 `GET /openapi/v1/mc-trade/trade/deals/history/v3` — 权限 `READ`。
 
+省略 `from` 和 `to` 时，首页从当前时间倒序读取，续页传入一对游标字段。
+
 查询当前认证用户的历史成交，并按账户数据类型（`SPOT`、`CONTRACT` 或 `SPOT_CONTRACT`）筛选。接口支持普通分页和游标分页；游标模式不执行 COUNT，`total` 和 `pages` 固定为 `0`，请使用 `hasNext` 判断是否继续翻页。
 
 ### 查询 / 路径参数
@@ -37,8 +39,8 @@ description: "成交相关 OpenAPI 接口。"
 | orderBy | string | 否 |  |
 | sortOrder | string | 否 |  |
 | type | string | 是 | 账户数据类型：SPOT-现货，CONTRACT-合约，SPOT_CONTRACT-现货与合约合并; 可选值：`SPOT`, `CONTRACT`, `SPOT_CONTRACT` |
-| from | integer | 是 | 开始时间戳（Unix时间戳，秒） |
-| to | integer | 是 | 结束时间戳（Unix时间戳，秒） |
+| from | integer | 否 | 开始时间戳（Unix 秒）。与另一时间参数一起传入，或同时省略。 |
+| to | integer | 否 | 结束时间戳（Unix 秒）。与另一时间参数一起传入，或同时省略。 |
 | symbol | string | 否 | 交易品种名 |
 | cursorTimeMsc | integer | 否 | CURSOR 模式游标时间，取上一页最后一条 records.timeMsc，毫秒时间戳；与 cursorDealId 成对传入时走游标分页 |
 | cursorDealId | integer | 否 | CURSOR 模式游标成交号，取上一页最后一条 records.deal；与 cursorTimeMsc 成对传入时走游标分页 |
@@ -308,3 +310,24 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/deals
 创建时传 `source=TWAP`、`accountKind`、`accountId`、`clientRequestId`、`sort=DEAL_TIME_DESC` 和 IANA `timeZone`。金库合约必须传 `vaultId`。查询或下载时使用创建任务的同一账户范围。
 
 `fromMs`、`toMs` 使用 UTC 毫秒闭区间，可以省略或传 null。TWAP 模式不接受普通成交导出的 `from`、`to`。可用筛选为 `strategyId`、`symbol`、`side` 和 `positionType`，现货不支持 `positionType`。
+
+## 下载最新历史成交
+
+`GET /openapi/v1/mc-trade/trade/deals/history/export` · `READ`
+
+返回 UTF-8 英文 CSV，文件名为 `trade-history.csv`。 最多返回最新 30 条。
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `type` | query | string | 否 | 本人账户类型。传入金库时使用金库合约账户。 |
+| `symbol` | query | string | 否 | 品种，最多 64 字符。 |
+| `timeZone` | query | string | 否 | IANA 时区，默认 UTC。 |
+| `vaultId` | query | string | 否 | 当前由你管理的金库 ID。省略时使用本人账户。 |
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/deals/history/export" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```

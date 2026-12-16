@@ -26,6 +26,8 @@ Paths in this group use the `/openapi/v1/mc-trade/` prefix.
 
 `GET /openapi/v1/mc-trade/trade/deals/history/v3` — permission `READ`.
 
+If you omit `from` and `to`, the first page reads backward from the current time. Send both cursor fields to continue.
+
 Query historical deals for the current authenticated user and filter by account data type (`SPOT`, `CONTRACT`, or `SPOT_CONTRACT`). The endpoint supports standard and cursor pagination. Cursor mode does not run a COUNT query, so `total` and `pages` are `0`; use `hasNext` to decide whether to request another page.
 
 ### Query / path parameters
@@ -37,8 +39,8 @@ Query historical deals for the current authenticated user and filter by account 
 | orderBy | string | No |  |
 | sortOrder | string | No |  |
 | type | string | Yes | Account data type: SPOT — spot, CONTRACT — contract, SPOT_CONTRACT — spot and contract combined; Allowed values: `SPOT`, `CONTRACT`, `SPOT_CONTRACT` |
-| from | integer | Yes | Start timestamp (Unix timestamp, seconds) |
-| to | integer | Yes | End timestamp (Unix timestamp, seconds) |
+| from | integer | No | Start time in Unix seconds. Send both time bounds or omit both. |
+| to | integer | No | End time in Unix seconds. Send both time bounds or omit both. |
 | symbol | string | No | Trading symbol name |
 | cursorTimeMsc | integer | No | CURSOR timestamp from records.timeMsc of the last item on the previous page, in Unix milliseconds; provide together with cursorDealId |
 | cursorDealId | integer | No | CURSOR deal ID from records.deal of the last item on the previous page; provide together with cursorTimeMsc to use cursor pagination |
@@ -308,3 +310,24 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/deals
 To create the task, send `source=TWAP`, `accountKind`, `accountId`, `clientRequestId`, `sort=DEAL_TIME_DESC` and an IANA `timeZone`. Vault contracts also require `vaultId`. Use the same account scope when reading or downloading the task.
 
 `fromMs` and `toMs` are inclusive UTC millisecond bounds. You can omit them or send null. Omit the ordinary export fields `from` and `to` in TWAP mode. Optional filters include `strategyId`, `symbol`, `side` and `positionType`. Omit `positionType` for spot accounts.
+
+## Download recent deals
+
+`GET /openapi/v1/mc-trade/trade/deals/history/export` · `READ`
+
+Returns a UTF-8 English CSV named `trade-history.csv`. Includes up to the 30 most recent records.
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `type` | query | string | No | Your account type. With a vault ID, the vault contract account is used. |
+| `symbol` | query | string | No | Symbol, up to 64 characters. |
+| `timeZone` | query | string | No | IANA time zone. Defaults to UTC. |
+| `vaultId` | query | string | No | ID of the vault you currently manage. Omit to use your own account. |
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/deals/history/export" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```

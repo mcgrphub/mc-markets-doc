@@ -39,6 +39,9 @@ description: "资金费历史相关 OpenAPI 接口。"
 | viewMode | string | 否 | 传入 `SUMMARY` 查询合并后的费用 |
 | settledAtFrom | integer | 否 | 仅 `SUMMARY`，入账时间下界（含），UTC 毫秒 |
 | settledAtTo | integer | 否 | 仅 `SUMMARY`，入账时间上界（含），UTC 毫秒 |
+| cursor | string | 否 | 仅 `SUMMARY` 使用。传游标时 `current` 必须为 `1`。 |
+
+不传两个入账时间边界时，查询从当前时间向过去读取。使用上一页最后一行构造游标，普通费用为 `dealTimeTimestamp:REGULAR:relatedBizId`，补收为 `dealTimeTimestamp:CATCHUP:catchupBatchId`。普通费用的 `relatedBizId` 为空时，省略最后一个冒号和 ID。
 
 `SUMMARY` 需要传入 `login`（兼容使用 `userId`）。`current` 和 `size` 必须大于 0，`orderDirection` 如传入仅支持 `DESC`。`dealTimeStart`、`dealTimeEnd` 和 `orderBy` 仅用于历史分页。
 

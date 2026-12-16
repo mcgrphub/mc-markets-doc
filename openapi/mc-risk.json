@@ -36,7 +36,7 @@
       "get": {
         "summary": "交易品种列表",
         "deprecated": false,
-        "description": "查询当前可用的交易品种列表",
+        "description": "查询当前可用的交易品种列表 已下架品种不返回。定时下架生效前，仍可返回在线品种。",
         "operationId": "list",
         "tags": [
           "交易"
