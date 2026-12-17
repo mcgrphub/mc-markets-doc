@@ -8,6 +8,7 @@ description: "按后端 main 公开契约维护的接口。"
 
 | 方法 | 路径 | 权限 | 描述 |
 | --- | --- | --- | --- |
+| GET | `/openapi/v1/mc-account/balances/export` | READ | 下载当前余额 CSV |
 | GET | `/openapi/v1/mc-account/export-tasks` | READ | 查询账户导出历史 |
 | POST | `/openapi/v1/mc-account/export-tasks` | READ | 创建账户 CSV 导出任务 |
 | GET | `/openapi/v1/mc-account/export-tasks/{taskId}` | READ | 查询账户导出任务 |
@@ -239,4 +240,28 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-account/export-tasks/TASK
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE"
+```
+
+---
+
+## 下载当前余额 CSV
+
+`GET /openapi/v1/mc-account/balances/export` — 权限 `READ`。
+
+直接下载英文 UTF-8 文件 `balance.csv`（`text/csv`），无需创建任务。超过 10,000 行时返回 `EXPORT_INVALID_FILTER`。
+
+| 查询参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| sourceView | string | 否 | 余额视图，可选 `SPOT`、`CONTRACT` 或 `PORTFOLIO`，默认 `PORTFOLIO` |
+| hideSmallBalance | boolean | 否 | 是否隐藏小额余额，默认 `false` |
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/balances/export" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "sourceView=PORTFOLIO" \
+  --data-urlencode "hideSmallBalance=false" \
+  -o balance.csv
 ```

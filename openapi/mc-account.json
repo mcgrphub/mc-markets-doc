@@ -40304,15 +40304,15 @@
                         },
                         "toAmount": {
                           "type": "string",
-                          "description": "预计获得数量（to 数量）"
+                          "description": "预计到账数量。兑入 USDC、UDC 或 USC 时按账户货币精度向下取整，最多 8 位小数。其他币种向下取整至 8 位小数。"
                         },
                         "toAmountDisplay": {
                           "type": "string",
-                          "description": "预计获得数量（to 数量）展示值"
+                          "description": "按兑入币种精度格式化的到账数量，仅用于展示"
                         },
                         "toAmountScale": {
                           "type": "integer",
-                          "description": "预计获得数量（to 数量）展示精度",
+                          "description": "兑入币种的展示小数位数",
                           "format": "int32"
                         },
                         "convertFeePercent": {
@@ -40391,9 +40391,9 @@
         ],
         "x-main-source": {
           "repository": "mc-account",
-          "sha": "bb67cde97646d309560629aa119452291d2c4a64",
+          "sha": "239575584246a0ec9dac7a796bd38dcdeb77d353",
           "file": "mc-account-service/src/main/java/com/mc/account/service/web/openapi/ExchangeRateController.java",
-          "line": 113
+          "line": 121
         },
         "x-openapi-permission": "READ"
       }
@@ -43471,6 +43471,82 @@
             "headers": {
               "Content-Disposition": {
                 "description": "下载文件名为 funding-fee-history.csv。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            },
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。"
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-openapi-permission": "READ"
+      }
+    },
+    "/openapi/v1/mc-account/balances/export": {
+      "get": {
+        "summary": "下载当前余额 CSV",
+        "operationId": "exportCurrentBalances",
+        "tags": [
+          "账户导出任务"
+        ],
+        "description": "直接返回英文 UTF-8 CSV 文件，超过 10,000 行时返回 EXPORT_INVALID_FILTER。",
+        "parameters": [
+          {
+            "name": "sourceView",
+            "in": "query",
+            "required": false,
+            "description": "余额视图",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SPOT",
+                "CONTRACT",
+                "PORTFOLIO"
+              ],
+              "default": "PORTFOLIO"
+            }
+          },
+          {
+            "name": "hideSmallBalance",
+            "in": "query",
+            "required": false,
+            "description": "是否隐藏小额余额",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV 文件",
+            "headers": {
+              "Content-Disposition": {
+                "description": "下载文件名为 balance.csv。",
                 "schema": {
                   "type": "string"
                 }
@@ -54692,15 +54768,15 @@
           },
           "toAmount": {
             "type": "string",
-            "description": "预计获得数量（to 数量）"
+            "description": "预计到账数量。兑入 USDC、UDC 或 USC 时按账户货币精度向下取整，最多 8 位小数。其他币种向下取整至 8 位小数。"
           },
           "toAmountDisplay": {
             "type": "string",
-            "description": "预计获得数量（to 数量）展示值"
+            "description": "按兑入币种精度格式化的到账数量，仅用于展示"
           },
           "toAmountScale": {
             "type": "integer",
-            "description": "预计获得数量（to 数量）展示精度",
+            "description": "兑入币种的展示小数位数",
             "format": "int32"
           },
           "convertFeePercent": {

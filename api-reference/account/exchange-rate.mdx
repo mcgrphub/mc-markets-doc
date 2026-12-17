@@ -111,9 +111,9 @@ For USDT to BTC, set `from` to USDT and `to` to BTC.
 | feeAmountScale | integer | Actual fee charged (from amount) display precision |
 | netFromAmount | string | Net amount actually used in exchange (from amount) = fromAmount - feeAmount |
 | netFromAmountDisplay | string | Net amount actually used in exchange (from amount) display value |
-| toAmount | string | Expected received amount (to amount) |
-| toAmountDisplay | string | Expected received amount (to amount) display value |
-| toAmountScale | integer | Expected received amount (to amount) display precision |
+| toAmount | string | Expected amount. For USDC, UDC or USC, round down to the account currency precision, capped at 8 decimal places. For other currencies, round down to 8 decimal places. |
+| toAmountDisplay | string | Amount formatted for the target currency, for display only. |
+| toAmountScale | integer | Number of decimal places used to display the target currency. |
 | convertFeePercent | string | Flash exchange fee percentage (deducted from the source amount) |
 | dailyFreeConvertFeeQuotaUsd | string | Daily free flash exchange fee quota (USDC equivalent, accumulated per user, reset at UTC+8 daily cutover) |
 | dailyRemainingFreeConvertFeeQuotaUsd | string | Today's remaining free flash exchange fee quota (USDC equivalent, accumulated per user, reset at UTC+8 daily cutover) |
@@ -142,6 +142,5 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/exchange-rate/
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "from=1755792000" \
-  --data-urlencode "to=1755792000"
+  --data-urlencode "fromAmount=1.23"
 ```
