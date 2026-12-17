@@ -92,7 +92,7 @@ Referenced from [`AGENTS.md`](AGENTS.md) — do not duplicate these tables inlin
 
 | Spec tag / 内容 | 对外中文 | English | slug | service |
 | --- | --- | --- | --- | --- |
-| account-export-controller / account-export-history-controller | 账户导出任务 | Account export tasks | `export-tasks` | account |
+| account-export-controller / account-export-history-controller / balance-csv-export-controller / 账户导出任务 | 账户导出任务 | Account export tasks | `export-tasks` | account |
 | 资金费率 | 资金费率历史 | Funding rate history | `funding-rate-history` | trade |
 | 当前列表 CSV 导出 | 导出历史 | Export history | `export-history` | trade |
 

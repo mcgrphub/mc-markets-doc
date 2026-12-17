@@ -8,6 +8,7 @@ description: "Public API endpoints verified against the backend main contract."
 
 | Method | Path | Permission | Description |
 | --- | --- | --- | --- |
+| GET | `/openapi/v1/mc-account/balances/export` | READ | Download current balances as CSV |
 | GET | `/openapi/v1/mc-account/export-tasks` | READ | List account export history |
 | POST | `/openapi/v1/mc-account/export-tasks` | READ | Create an account CSV export task |
 | GET | `/openapi/v1/mc-account/export-tasks/{taskId}` | READ | Get an account export task |
@@ -239,4 +240,28 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-account/export-tasks/TASK
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE"
+```
+
+---
+
+## Download current balances as CSV
+
+`GET /openapi/v1/mc-account/balances/export` — permission `READ`.
+
+Download `balance.csv` directly as English UTF-8 `text/csv`. No task is required. More than 10,000 rows triggers `EXPORT_INVALID_FILTER`.
+
+| Query parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| sourceView | string | No | Balance view. Use `SPOT`, `CONTRACT` or `PORTFOLIO` (default). |
+| hideSmallBalance | boolean | No | Hide small balances. Defaults to `false`. |
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/balances/export" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "sourceView=PORTFOLIO" \
+  --data-urlencode "hideSmallBalance=false" \
+  -o balance.csv
 ```

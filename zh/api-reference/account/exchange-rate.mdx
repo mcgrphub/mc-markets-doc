@@ -111,9 +111,9 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/exchange-rate/
 | feeAmountScale | integer | 实收手续费（from 数量）展示精度 |
 | netFromAmount | string | 实际参与兑换的净额（from 数量）= fromAmount - feeAmount |
 | netFromAmountDisplay | string | 实际参与兑换的净额（from 数量）展示值 |
-| toAmount | string | 预计获得数量（to 数量） |
-| toAmountDisplay | string | 预计获得数量（to 数量）展示值 |
-| toAmountScale | integer | 预计获得数量（to 数量）展示精度 |
+| toAmount | string | 预计到账数量。兑入 USDC、UDC 或 USC 时按账户货币精度向下取整，最多 8 位小数。其他币种向下取整至 8 位小数。 |
+| toAmountDisplay | string | 按兑入币种精度格式化的到账数量，仅用于展示 |
+| toAmountScale | integer | 兑入币种的展示小数位数 |
 | convertFeePercent | string | 闪兑手续费百分比(对兑出的数量进行扣减) |
 | dailyFreeConvertFeeQuotaUsd | string | 每日免费闪兑手续费额度（USDC等值，按用户累计，UTC+8日切） |
 | dailyRemainingFreeConvertFeeQuotaUsd | string | 今日剩余免费闪兑手续费额度（USDC等值，按用户累计，UTC+8日切） |
@@ -142,6 +142,5 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/exchange-rate/
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "from=1755792000" \
-  --data-urlencode "to=1755792000"
+  --data-urlencode "fromAmount=1.23"
 ```
