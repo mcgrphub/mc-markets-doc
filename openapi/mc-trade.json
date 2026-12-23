@@ -5402,74 +5402,81 @@
                   },
                   "volumeExt": {
                     "type": "integer",
-                    "description": "按持仓量精度换算的交易量。合约编号请求必须传 JSON 正整数。",
+                    "description": "按持仓量精度换算的交易量，1 手传 100000000。",
                     "format": "int64",
-                    "example": "2100000000"
+                    "example": 2100000000
                   },
                   "price": {
                     "type": "number",
                     "description": "下单价格，不传默认0, 0为市价，其他为限价",
-                    "example": "30000"
+                    "example": 30000
                   },
                   "type": {
                     "type": "integer",
                     "description": "订单类型\n            \"0-OP_BUY: 市价买入\",\n            \"1-OP_SELL: 市价卖出\",\n            \"2-OP_BUY_LIMIT: 限价买入挂单\",\n            \"3-OP_SELL_LIMIT: 限价卖出挂单\",\n            \"4-OP_BUY_STOP: 止损买入挂单\",\n            \"5-OP_SELL_STOP: 止损卖出挂单\",\n            \"6-OP_BUY_STOP_LIMIT: 止损限价买入挂单\",\n            \"7-OP_SELL_STOP_LIMIT: 止损限价卖出挂单\",\n            \"8-OP_CLOSE_BY: 相互平仓订单，该操作仅适用于锁仓模式\"",
                     "format": "int32",
-                    "example": "0"
+                    "example": 0
                   },
                   "position": {
                     "type": "integer",
-                    "description": "持仓 ID。合约编号请求必须传 JSON 正整数，旧调用默认 0。",
+                    "description": "持仓 ID，省略时默认为 0。",
                     "format": "int64",
-                    "example": "31000"
+                    "example": 31000,
+                    "default": 0
                   },
                   "typeFill": {
                     "type": "integer",
                     "description": "成交类型\n            \"0-Fill or Kill（成交或取消）。订单必须全部成交或直接取消，不保留部分未成交量。\",\n            \"1-Immediate or Cancel（立即或取消）。订单可部分成交，剩余未成交量自动取消。\",\n            \"2-剩余量回退队列。该模式用于挂单（如限价挂单、止损挂单），仅支持“交易所执行的市价单”场景：未成交部分会重新加入订单队列等待后续成交。\",\n            \"3-BOC（Book or Cancel，订单簿或取消）。订单只能在市场深度（订单簿）中提交，若下单时能立即成交则直接取消。\"",
                     "format": "int32",
-                    "example": "0"
+                    "example": 0
                   },
                   "typeTime": {
                     "type": "integer",
                     "description": "有效期类型，不传默认0\n            \"0-取消前有效\",\n            \"1-当天有效\",\n            \"2-指定时间\",\n            \"3-指定某日。到期时间为指定某日的00:00或最近的交易时间\"",
                     "format": "int32",
-                    "example": "0"
+                    "example": 0
                   },
                   "expiration": {
                     "type": "integer",
                     "description": "过期时间戳（typeTime=2时必填），不传默认0不自动过期",
                     "format": "int64",
-                    "example": "1757647896769"
+                    "example": 1757647896769
                   },
                   "priceTrigger": {
                     "type": "number",
                     "description": "止损限价单触发价格, 不传默认0",
-                    "example": "29000"
+                    "example": 29000
                   },
                   "priceSL": {
                     "type": "number",
                     "description": "止损",
-                    "example": "31000"
+                    "example": 31000
                   },
                   "priceTP": {
                     "type": "number",
                     "description": "止盈",
-                    "example": "32000"
+                    "example": 32000
                   },
                   "frontMarketPrice": {
                     "minimum": 0,
                     "type": "number",
                     "description": "市价参考价格（可选），不能小于0",
-                    "example": "30000.5"
+                    "example": 30000.5
                   },
                   "clientRequestId": {
                     "type": "string",
-                    "description": "合约编号请求的单笔请求编号。STRICT 合约必填，现货忽略。",
-                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$"
+                    "description": "合约平仓可省略。同一次确认重发时复用小写 UUID 格式的编号。不可传 null。现货忽略。",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                    "example": "550e8400-e29b-41d4-a716-446655440000"
                   },
                   "forceClose": {
                     "type": "integer",
                     "description": "传 1 表示全部关闭。"
+                  },
+                  "userSlippageLimit": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "仅市价平仓或卖出时生效。不得超过该交易对已配置的最大滑点。"
                   }
                 },
                 "required": [

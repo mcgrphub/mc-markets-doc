@@ -193,7 +193,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 
 `POST /openapi/v1/mc-trade/trade/orders/close` — 权限 `TRADE`。
 
-合约账户在 STRICT 模式下必须提供 `clientRequestId`。合约请求主动传入该编号时也采用相同规则。此时 `position` 和 `volumeExt` 必须是正的 JSON int64。现货账户忽略 `clientRequestId`。
+合约平仓时可省略 `clientRequestId`。如需重发同一次平仓请求，请复用原编号。传入 `null`、非字符串或格式错误的编号会导致参数错误。现货账户忽略该编号。若收到重复提交提示，请先刷新持仓和委托，确认交易结果。
 
 ### 请求体（JSON）
 
@@ -204,8 +204,8 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 | volumeExt | integer | 是 | 交易量（持仓量精度换算后），如下单 1 手则传入 100000000 |
 | price | number | 否 | 下单价格，不传默认0, 0为市价，其他为限价 |
 | type | integer | 是 | 订单类型             "0-OP_BUY: 市价买入",             "1-OP_SELL: 市价卖出",             "2-OP_BUY_LIMIT: 限价买入挂单",             "3-OP_SELL_LIMIT: 限价卖出挂单",             "4-OP_BUY_STOP: 止损买入挂单",             "5-OP_SELL_STOP: 止损卖出挂单",             "6-OP_BUY_STOP_LIMIT: 止损限价买入挂单",             "7-OP_SELL_STOP_LIMIT: 止损限价卖出挂单",             "8-OP_CLOSE_BY: 相互平仓订单，该操作仅适用于锁仓模式" |
-| position | integer | 否 | 持仓 ID。编号合约请求必填，旧调用默认 0。 |
-| clientRequestId | string | 否 | 合约请求编号，8 至 64 位，首位是 ASCII 字母或数字，其余可包含下划线和连字符。 |
+| position | integer | 否 | 持仓 ID，省略时默认为 0。 |
+| clientRequestId | string | 否 | 小写 UUID 格式，例如 `550e8400-e29b-41d4-a716-446655440000`。 |
 | forceClose | integer | 否 | 传 `1` 表示全部关闭。 |
 | typeFill | integer | 是 | 成交类型             "0-Fill or Kill（成交或取消）。订单必须全部成交或直接取消，不保留部分未成交量。",             "1-Immediate or Cancel（立即或取消）。订单可部分成交，剩余未成交量自动取消。",             "2-剩余量回退队列。该模式用于挂单（如限价挂单、止损挂单），仅支持“交易所执行的市价单”场景：未成交部分会重新加入订单队列等待后续成交。",             "3-BOC（Book or Cancel，订单簿或取消）。订单只能在市场深度（订单簿）中提交，若下单时能立即成交则直接取消。" |
 | typeTime | integer | 否 | 有效期类型，不传默认0             "0-取消前有效",             "1-当天有效",             "2-指定时间",             "3-指定某日。到期时间为指定某日的00:00或最近的交易时间" |
@@ -214,6 +214,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 | priceSL | number | 否 | 止损 |
 | priceTP | number | 否 | 止盈 |
 | frontMarketPrice | number | 否 | 市价参考价格（可选），不能小于0; 最小值: 0 |
+| userSlippageLimit | number | 否 | 仅市价平仓或卖出时生效。最小值为 0，不得超过该交易对已配置的最大滑点。 |
 
 ### 响应 `data` 字段
 
@@ -243,6 +244,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
   "price": 0,
   "type": 1,
   "position": 123456789,
+  "clientRequestId": "550e8400-e29b-41d4-a716-446655440000",
   "typeFill": 1,
   "typeTime": 0
 }' 
