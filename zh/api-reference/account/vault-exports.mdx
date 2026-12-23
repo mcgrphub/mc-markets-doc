@@ -1,0 +1,193 @@
+---
+title: "金库记录导出"
+sidebarTitle: "金库记录导出"
+description: "按记录类型创建 CSV 导出任务，查询进度并下载自己的金库记录。"
+---
+
+存款、提款和收益结算各有独立的任务列表。先提交导出请求，再按同一类型查询任务。等 `downloadAvailable` 为 `true` 时，用该任务的 `taskId` 下载。原有[同步导出](/zh/api-reference/account/vault-account)仍可用。
+
+所有请求都需要 `READ` 权限。按[认证说明](/zh/authentication)对完整网关路径、查询参数和请求体签名，每次请求使用新 `X-Nonce`。
+
+## 接口列表
+
+| 方法 | 路径 | 权限 | 用途 |
+| --- | --- | --- | --- |
+| POST | `/openapi/v1/mc-account/mlp/deposits/export-tasks` | READ | 创建存款导出任务 |
+| GET | `/openapi/v1/mc-account/mlp/deposits/export-tasks` | READ | 查询存款导出任务 |
+| GET | `/openapi/v1/mc-account/mlp/deposits/export-tasks/{taskId}/download` | READ | 下载存款 CSV |
+| POST | `/openapi/v1/mc-account/mlp/withdrawals/export-tasks` | READ | 创建提款导出任务 |
+| GET | `/openapi/v1/mc-account/mlp/withdrawals/export-tasks` | READ | 查询提款导出任务 |
+| GET | `/openapi/v1/mc-account/mlp/withdrawals/export-tasks/{taskId}/download` | READ | 下载提款 CSV |
+| POST | `/openapi/v1/mc-account/mlp/settlements/export-tasks` | READ | 创建收益结算导出任务 |
+| GET | `/openapi/v1/mc-account/mlp/settlements/export-tasks` | READ | 查询收益结算导出任务 |
+| GET | `/openapi/v1/mc-account/mlp/settlements/export-tasks/{taskId}/download` | READ | 下载收益结算 CSV |
+
+## 创建条件
+
+使用 JSON。拒绝重复字段、未知字段和错误类型。省略时间边界或传 `null` 表示不加该边界。仅能导出从 `1793206800000` 起可见的数据。存款和提款按创建时间排序，收益结算按结算截止时间排序。
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| clientRequestId | string | 是 | 去除首尾空白后 1 至 64 个字符，不含控制字符。重试同一请求时复用，变更条件时换新编号。 |
+| symbolId | string | 否 | 已配置的品种 ID。省略或传 null 表示全部，不能传空白字符串。 |
+| fromMs | integer | 否 | 起点（含），UTC 毫秒。 |
+| toMs | integer | 否 | 终点（含），不得早于起点。两个时间均为 0 至 9007199254740991 的 JSON 整数。 |
+| orderDirection | string | 否 | ASC 或 DESC，省略时默认 DESC，不接受 null。 |
+
+## 任务和分页
+
+创建成功返回 HTTP 202，`data` 为当前任务。列表返回 HTTP 200，`data.items` 中每项使用同一结构。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| taskId | string | 任务标识，原样用于下载。 |
+| dataset | string | 由接口路径决定，见下方示例。 |
+| status | string | QUEUED 排队、RUNNING 生成中、SUCCEEDED 成功、FAILED 失败、EMPTY 无记录、OVER_LIMIT 超过 10,000 条。超限时缩小范围重新创建，不返回截断文件。 |
+| failureReason | string 或 null | 仅 FAILED 时为 RESTART、GENERATION、UPLOAD 或 TIMEOUT。 |
+| createdAt / updatedAt / expiresAt | integer | 创建、最近更新和过期时间，UTC 毫秒。 |
+| rowCount | integer 或 null | 成功时为 1 至 10,000，EMPTY 时为 0，其余为 null。 |
+| fileName | string 或 null | 成功时的文件名。 |
+| downloadAvailable | boolean | 当前是否可下载，下载时重新检查权限。 |
+
+列表按创建时间、任务 ID 降序排列。只接受 `pageSize`（1 至 100，默认 20）和 `cursor`（原样传回的 43 位游标），参数不可重复或留空。首屏省略游标。`snapshotAt` 是首屏快照的 UTC 毫秒时间，`hasMore=true` 时将 `nextCursor` 用于下一页，保持账户、记录类型和 `pageSize` 不变。没有下一页时游标为 `null`。有进行中的任务时 `pollAfterMs` 为 5000，否则为 `null`。刷新进度时重新请求首屏。
+
+## 下载和错误
+
+下载仅接受同类任务的路径参数 `taskId`（1 至 64 个字符）。HTTP 302 的 `Location` 是临时文件地址，响应体为空。单独请求该地址，切勿向文件主机转发 API 鉴权头。
+
+错误返回 JSON。400 `EXPORT_INVALID_FILTER` 表示条件、编号或游标无效，404 `EXPORT_TASK_UNAVAILABLE` 表示任务或文件不可用，409 `EXPORT_TASK_NOT_READY` 表示任务未成功，429 `EXPORT_ACTIVE_LIMIT_EXCEEDED` 表示并发任务已达上限，503 `EXPORT_BUSY` 表示服务繁忙。
+
+## 创建存款导出任务
+
+`POST /openapi/v1/mc-account/mlp/deposits/export-tasks` — 权限 `READ`
+
+请求体见上方创建条件。返回当前任务，数据集为 `MLP_DEPOSIT_HISTORY`。
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/deposits/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Content-Type: application/json" \
+  -d '{"clientRequestId":"vault-deposit-001","orderDirection":"DESC"}'
+```
+
+## 查询存款导出任务
+
+`GET /openapi/v1/mc-account/mlp/deposits/export-tasks` — 权限 `READ`
+
+可用 pageSize 和 cursor 翻页。列表中的数据集为 `MLP_DEPOSIT_HISTORY`。
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/deposits/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "pageSize=20"
+```
+
+## 下载存款 CSV
+
+`GET /openapi/v1/mc-account/mlp/deposits/export-tasks/{taskId}/download` — 权限 `READ`
+
+请将示例路径中的 `TASK_DEMO_001` 换成对应任务 ID。数据集为 `MLP_DEPOSIT_HISTORY`。
+
+```bash
+curl -sS -i "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/deposits/export-tasks/TASK_DEMO_001/download" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+## 创建提款导出任务
+
+`POST /openapi/v1/mc-account/mlp/withdrawals/export-tasks` — 权限 `READ`
+
+请求体见上方创建条件。返回当前任务，数据集为 `MLP_WITHDRAWAL_HISTORY`。
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/withdrawals/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Content-Type: application/json" \
+  -d '{"clientRequestId":"vault-withdrawal-001","orderDirection":"DESC"}'
+```
+
+## 查询提款导出任务
+
+`GET /openapi/v1/mc-account/mlp/withdrawals/export-tasks` — 权限 `READ`
+
+可用 pageSize 和 cursor 翻页。列表中的数据集为 `MLP_WITHDRAWAL_HISTORY`。
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/withdrawals/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "pageSize=20"
+```
+
+## 下载提款 CSV
+
+`GET /openapi/v1/mc-account/mlp/withdrawals/export-tasks/{taskId}/download` — 权限 `READ`
+
+请将示例路径中的 `TASK_DEMO_001` 换成对应任务 ID。数据集为 `MLP_WITHDRAWAL_HISTORY`。
+
+```bash
+curl -sS -i "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/withdrawals/export-tasks/TASK_DEMO_001/download" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+## 创建收益结算导出任务
+
+`POST /openapi/v1/mc-account/mlp/settlements/export-tasks` — 权限 `READ`
+
+请求体见上方创建条件。返回当前任务，数据集为 `MLP_SETTLEMENT_HISTORY`。
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/settlements/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Content-Type: application/json" \
+  -d '{"clientRequestId":"vault-settlement-001","orderDirection":"DESC"}'
+```
+
+## 查询收益结算导出任务
+
+`GET /openapi/v1/mc-account/mlp/settlements/export-tasks` — 权限 `READ`
+
+可用 pageSize 和 cursor 翻页。列表中的数据集为 `MLP_SETTLEMENT_HISTORY`。
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/settlements/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "pageSize=20"
+```
+
+## 下载收益结算 CSV
+
+`GET /openapi/v1/mc-account/mlp/settlements/export-tasks/{taskId}/download` — 权限 `READ`
+
+请将示例路径中的 `TASK_DEMO_001` 换成对应任务 ID。数据集为 `MLP_SETTLEMENT_HISTORY`。
+
+```bash
+curl -sS -i "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/settlements/export-tasks/TASK_DEMO_001/download" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```

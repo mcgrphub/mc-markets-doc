@@ -57,6 +57,7 @@ Referenced from [`AGENTS.md`](AGENTS.md) — do not duplicate these tables inlin
 | External Chinese | English title | slug | service |
 | --- | --- | --- | --- |
 | 金库账户 | Vault account | `vault-account` | account |
+| 金库记录导出 | Vault record exports | `vault-exports` | account |
 | 理财账户 | Finance account | `finance-account` | account |
 | 交易 | Trading | `trading` | account |
 | 币种 | Currency | `currency` | account |
