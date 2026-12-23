@@ -193,7 +193,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 
 `POST /openapi/v1/mc-trade/trade/orders/close` — permission `TRADE`.
 
-Contract accounts in STRICT mode require `clientRequestId`. The same rules apply when a contract request supplies the ID explicitly. Send `position` and `volumeExt` as positive JSON int64 values. Spot accounts ignore `clientRequestId`.
+For contract accounts, `clientRequestId` is optional. Reuse the same ID when retrying the same close request. An explicit `null`, a non-string value or an invalid format causes a parameter error. Spot accounts ignore the ID. If a duplicate request is reported, refresh your positions and orders to check the outcome.
 
 ### Request body (JSON)
 
@@ -204,8 +204,8 @@ Contract accounts in STRICT mode require `clientRequestId`. The same rules apply
 | volumeExt | integer | Yes | Volume scaled to position-volume precision; send 100000000 for 1 lot |
 | price | number | No | Order price; defaults to 0 if omitted; 0 = market, any other value = limit |
 | type | integer | Yes | Order type: 0 OP_BUY market buy; 1 OP_SELL market sell; 2 OP_BUY_LIMIT buy limit; 3 OP_SELL_LIMIT sell limit; 4 OP_BUY_STOP buy stop; 5 OP_SELL_STOP sell stop; 6 OP_BUY_STOP_LIMIT buy stop-limit; 7 OP_SELL_STOP_LIMIT sell stop-limit; 8 OP_CLOSE_BY close by an opposite position in hedging mode |
-| position | integer | No | Position ID. Required for numbered contract requests. Defaults to 0 for legacy requests. |
-| clientRequestId | string | No | Contract request ID, 8 to 64 characters, starting with an ASCII letter or digit. Later characters may also include underscores and hyphens. |
+| position | integer | No | Position ID. Defaults to 0 when omitted. |
+| clientRequestId | string | No | Lowercase UUID format, for example `550e8400-e29b-41d4-a716-446655440000`. |
 | forceClose | integer | No | Set to `1` to close the entire position. |
 | typeFill | integer | Yes | Fill policy: 0 Fill or Kill requires a full fill or cancels the order; 1 Immediate or Cancel permits a partial fill and cancels the remainder; 2 Return puts the remainder back in the queue for supported exchange execution orders; 3 Book or Cancel places the order in the book only and cancels it if it would execute immediately |
 | typeTime | integer | No | Time policy, default 0: 0 good till canceled; 1 valid for the day; 2 valid until a specified time; 3 valid until 00:00 on a specified date or the nearest trading time |
@@ -214,6 +214,7 @@ Contract accounts in STRICT mode require `clientRequestId`. The same rules apply
 | priceSL | number | No | Stop-loss |
 | priceTP | number | No | Take-profit price |
 | frontMarketPrice | number | No | Optional reference market price; must not be negative; Minimum: 0 |
+| userSlippageLimit | number | No | Applies only to market closes or sales. Must be at least 0 and must not exceed the configured maximum slippage for the symbol. |
 
 ### Response `data` fields
 
@@ -243,6 +244,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
   "price": 0,
   "type": 1,
   "position": 123456789,
+  "clientRequestId": "550e8400-e29b-41d4-a716-446655440000",
   "typeFill": 1,
   "typeTime": 0
 }' 
