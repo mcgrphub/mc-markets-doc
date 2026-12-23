@@ -1,0 +1,193 @@
+---
+title: "Vault record exports"
+sidebarTitle: "Vault record exports"
+description: "Create CSV exports by record type, check progress and download your own vault records."
+---
+
+Deposits, withdrawals and settlements have separate task lists. Create an export, then check the list for that record type. When `downloadAvailable` is `true`, download the file using its `taskId`. [Synchronous exports](/api-reference/account/vault-account) remain available.
+
+All requests require `READ`. Follow the [authentication guide](/authentication) to sign the full gateway path, query and request body. Use a fresh `X-Nonce` for every request.
+
+## Endpoints
+
+| Method | Path | Permission | Purpose |
+| --- | --- | --- | --- |
+| POST | `/openapi/v1/mc-account/mlp/deposits/export-tasks` | READ | Create a deposit export |
+| GET | `/openapi/v1/mc-account/mlp/deposits/export-tasks` | READ | List deposit exports |
+| GET | `/openapi/v1/mc-account/mlp/deposits/export-tasks/{taskId}/download` | READ | Download the deposit CSV |
+| POST | `/openapi/v1/mc-account/mlp/withdrawals/export-tasks` | READ | Create a withdrawal export |
+| GET | `/openapi/v1/mc-account/mlp/withdrawals/export-tasks` | READ | List withdrawal exports |
+| GET | `/openapi/v1/mc-account/mlp/withdrawals/export-tasks/{taskId}/download` | READ | Download the withdrawal CSV |
+| POST | `/openapi/v1/mc-account/mlp/settlements/export-tasks` | READ | Create a settlement export |
+| GET | `/openapi/v1/mc-account/mlp/settlements/export-tasks` | READ | List settlement exports |
+| GET | `/openapi/v1/mc-account/mlp/settlements/export-tasks/{taskId}/download` | READ | Download the settlement CSV |
+
+## Create request
+
+Send JSON. Duplicate keys, unknown fields and incorrect types are rejected. Omit a time bound or send `null` to leave it open. Records are available from `1793206800000` onward. Deposits and withdrawals sort by creation time, settlements by settlement cutoff.
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| clientRequestId | string | Yes | 1–64 characters after trimming, without control characters. Reuse for identical retries. Use a new ID when changing filters. |
+| symbolId | string | No | Configured symbol ID. Omit or send null for all symbols. Blank strings are invalid. |
+| fromMs | integer | No | Inclusive start in UTC epoch milliseconds. |
+| toMs | integer | No | Inclusive end, at or after the start. Both times must be JSON integers from 0 to 9007199254740991. |
+| orderDirection | string | No | ASC or DESC. Defaults to DESC when omitted. Cannot be null. |
+
+## Tasks and pagination
+
+HTTP 202 returns the current task in `data`. HTTP 200 list responses use the same structure for each entry in `data.items`.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| taskId | string | Use this ID unchanged for downloads. |
+| dataset | string | Determined by the endpoint path, as shown below. |
+| status | string | QUEUED, RUNNING, SUCCEEDED, FAILED, EMPTY or OVER_LIMIT. Above 10,000 rows, narrow the range and submit again. No partial file is produced. |
+| failureReason | string or null | RESTART, GENERATION, UPLOAD or TIMEOUT for FAILED tasks only. |
+| createdAt / updatedAt / expiresAt | integer | Creation, last update and expiry in UTC epoch milliseconds. |
+| rowCount | integer or null | 1–10,000 on success, 0 for EMPTY, otherwise null. |
+| fileName | string or null | File name on success. |
+| downloadAvailable | boolean | Current availability. Authorization is checked again on download. |
+
+Tasks sort by creation time and task ID, both descending. Only `pageSize` (1–100, default 20) and `cursor` (the 43-character token returned by the service) are accepted. Do not repeat parameters or send empty values. Omit the cursor on the first page. `snapshotAt` is the first-page snapshot in UTC milliseconds. When `hasMore=true`, send `nextCursor` with the same account, record type and `pageSize`. The last page returns a null cursor. `pollAfterMs` is 5000 while tasks are active, otherwise null. Refresh the first page to check progress.
+
+## Downloads and errors
+
+Pass a `taskId` (1–64 characters) for the same record type in the path. HTTP 302 returns a temporary file URL in `Location` with no body. Fetch it separately without forwarding API authentication headers.
+
+Errors return JSON. 400 `EXPORT_INVALID_FILTER` indicates invalid filters, ID or cursor. 404 `EXPORT_TASK_UNAVAILABLE` means the task or file is unavailable. 409 `EXPORT_TASK_NOT_READY` means the task has not succeeded. 429 `EXPORT_ACTIVE_LIMIT_EXCEEDED` indicates too many active exports. 503 `EXPORT_BUSY` indicates a busy service.
+
+## Create a deposit export
+
+`POST /openapi/v1/mc-account/mlp/deposits/export-tasks` — Permission `READ`
+
+Send the create body described above. The response contains the current task for `MLP_DEPOSIT_HISTORY`.
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/deposits/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Content-Type: application/json" \
+  -d '{"clientRequestId":"vault-deposit-001","orderDirection":"DESC"}'
+```
+
+## List deposit exports
+
+`GET /openapi/v1/mc-account/mlp/deposits/export-tasks` — Permission `READ`
+
+Use pageSize and cursor to paginate tasks for `MLP_DEPOSIT_HISTORY`.
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/deposits/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "pageSize=20"
+```
+
+## Download the deposit CSV
+
+`GET /openapi/v1/mc-account/mlp/deposits/export-tasks/{taskId}/download` — Permission `READ`
+
+Replace TASK_DEMO_001 with a task ID from `MLP_DEPOSIT_HISTORY`.
+
+```bash
+curl -sS -i "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/deposits/export-tasks/TASK_DEMO_001/download" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+## Create a withdrawal export
+
+`POST /openapi/v1/mc-account/mlp/withdrawals/export-tasks` — Permission `READ`
+
+Send the create body described above. The response contains the current task for `MLP_WITHDRAWAL_HISTORY`.
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/withdrawals/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Content-Type: application/json" \
+  -d '{"clientRequestId":"vault-withdrawal-001","orderDirection":"DESC"}'
+```
+
+## List withdrawal exports
+
+`GET /openapi/v1/mc-account/mlp/withdrawals/export-tasks` — Permission `READ`
+
+Use pageSize and cursor to paginate tasks for `MLP_WITHDRAWAL_HISTORY`.
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/withdrawals/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "pageSize=20"
+```
+
+## Download the withdrawal CSV
+
+`GET /openapi/v1/mc-account/mlp/withdrawals/export-tasks/{taskId}/download` — Permission `READ`
+
+Replace TASK_DEMO_001 with a task ID from `MLP_WITHDRAWAL_HISTORY`.
+
+```bash
+curl -sS -i "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/withdrawals/export-tasks/TASK_DEMO_001/download" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```
+
+## Create a settlement export
+
+`POST /openapi/v1/mc-account/mlp/settlements/export-tasks` — Permission `READ`
+
+Send the create body described above. The response contains the current task for `MLP_SETTLEMENT_HISTORY`.
+
+```bash
+curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/settlements/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  -H "Content-Type: application/json" \
+  -d '{"clientRequestId":"vault-settlement-001","orderDirection":"DESC"}'
+```
+
+## List settlement exports
+
+`GET /openapi/v1/mc-account/mlp/settlements/export-tasks` — Permission `READ`
+
+Use pageSize and cursor to paginate tasks for `MLP_SETTLEMENT_HISTORY`.
+
+```bash
+curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/settlements/export-tasks" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "pageSize=20"
+```
+
+## Download the settlement CSV
+
+`GET /openapi/v1/mc-account/mlp/settlements/export-tasks/{taskId}/download` — Permission `READ`
+
+Replace TASK_DEMO_001 with a task ID from `MLP_SETTLEMENT_HISTORY`.
+
+```bash
+curl -sS -i "https://gateway.mcconnects.com/openapi/v1/mc-account/mlp/settlements/export-tasks/TASK_DEMO_001/download" \
+  -H "X-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Signature: YOUR_SIGNATURE" \
+  -H "X-Timestamp: YOUR_TIMESTAMP" \
+  -H "X-Nonce: YOUR_NONCE"
+```

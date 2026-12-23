@@ -43581,6 +43581,2091 @@
         ],
         "x-openapi-permission": "READ"
       }
+    },
+    "/openapi/v1/mc-account/mlp/deposits/export-tasks": {
+      "post": {
+        "summary": "创建存款导出任务",
+        "description": "仅导出本人的记录。拒绝未知字段、重复字段及类型不匹配的值。",
+        "operationId": "createVaultDepositExportTask",
+        "tags": [
+          "金库记录导出"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "已受理，返回当前任务。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "taskId": {
+                          "type": "string"
+                        },
+                        "dataset": {
+                          "type": "string",
+                          "enum": [
+                            "MLP_DEPOSIT_HISTORY"
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "QUEUED",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "EMPTY",
+                            "OVER_LIMIT"
+                          ]
+                        },
+                        "failureReason": {
+                          "type": "string",
+                          "nullable": true,
+                          "enum": [
+                            "RESTART",
+                            "GENERATION",
+                            "UPLOAD",
+                            "TIMEOUT",
+                            null
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "updatedAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "expiresAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "rowCount": {
+                          "type": "integer",
+                          "nullable": true,
+                          "minimum": 0,
+                          "maximum": 10000
+                        },
+                        "fileName": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "downloadAvailable": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "taskId",
+                        "dataset",
+                        "status",
+                        "failureReason",
+                        "createdAt",
+                        "updatedAt",
+                        "expiresAt",
+                        "rowCount",
+                        "fileName",
+                        "downloadAvailable"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EXPORT_INVALID_FILTER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "EXPORT_ACTIVE_LIMIT_EXCEEDED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "EXPORT_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "clientRequestId"
+                ],
+                "properties": {
+                  "clientRequestId": {
+                    "type": "string",
+                    "description": "去除首尾空白后为 1 至 64 个字符，不含控制字符。同一次重试复用原编号。"
+                  },
+                  "symbolId": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "已配置的品种 ID，省略或 null 表示全部，不接受空白字符串。"
+                  },
+                  "fromMs": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "nullable": true,
+                    "description": "开始时间（含），UTC 毫秒，最早可见时间为 1793206800000。"
+                  },
+                  "toMs": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "nullable": true,
+                    "description": "结束时间（含），UTC 毫秒，不得早于起点。"
+                  },
+                  "orderDirection": {
+                    "type": "string",
+                    "enum": [
+                      "ASC",
+                      "DESC"
+                    ],
+                    "default": "DESC"
+                  }
+                }
+              },
+              "example": {
+                "clientRequestId": "vault-deposit-001",
+                "orderDirection": "DESC"
+              }
+            }
+          }
+        },
+        "x-main-source": {
+          "repository": "mc-account",
+          "sha": "e5e0c106372e1e2742740f0bf27739b1c35f5c9a",
+          "file": "mc-account-service/src/main/java/com/mc/account/service/web/openapi/MlpRecordExportController.java",
+          "line": 29
+        },
+        "x-openapi-permission": "READ"
+      },
+      "get": {
+        "summary": "查询存款导出任务",
+        "description": "只接受 pageSize 与 cursor，每个参数最多传一次。翻页时保持 pageSize 不变。",
+        "operationId": "listVaultDepositExportTasks",
+        "tags": [
+          "金库记录导出"
+        ],
+        "parameters": [
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 43,
+              "maxLength": 43,
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "按创建时间及任务 ID 降序返回。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "taskId": {
+                                "type": "string"
+                              },
+                              "dataset": {
+                                "type": "string",
+                                "enum": [
+                                  "MLP_DEPOSIT_HISTORY"
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "QUEUED",
+                                  "RUNNING",
+                                  "SUCCEEDED",
+                                  "FAILED",
+                                  "EMPTY",
+                                  "OVER_LIMIT"
+                                ]
+                              },
+                              "failureReason": {
+                                "type": "string",
+                                "nullable": true,
+                                "enum": [
+                                  "RESTART",
+                                  "GENERATION",
+                                  "UPLOAD",
+                                  "TIMEOUT",
+                                  null
+                                ]
+                              },
+                              "createdAt": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "updatedAt": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "expiresAt": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "rowCount": {
+                                "type": "integer",
+                                "nullable": true,
+                                "minimum": 0,
+                                "maximum": 10000
+                              },
+                              "fileName": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "downloadAvailable": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "taskId",
+                              "dataset",
+                              "status",
+                              "failureReason",
+                              "createdAt",
+                              "updatedAt",
+                              "expiresAt",
+                              "rowCount",
+                              "fileName",
+                              "downloadAvailable"
+                            ]
+                          }
+                        },
+                        "pageSize": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        },
+                        "snapshotAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "hasMore": {
+                          "type": "boolean"
+                        },
+                        "nextCursor": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "pollAfterMs": {
+                          "type": "integer",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "pageSize",
+                        "snapshotAt",
+                        "hasMore",
+                        "nextCursor",
+                        "pollAfterMs"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EXPORT_INVALID_FILTER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "EXPORT_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-main-source": {
+          "repository": "mc-account",
+          "sha": "e5e0c106372e1e2742740f0bf27739b1c35f5c9a",
+          "file": "mc-account-service/src/main/java/com/mc/account/service/web/openapi/MlpRecordExportController.java",
+          "line": 50
+        },
+        "x-openapi-permission": "READ"
+      }
+    },
+    "/openapi/v1/mc-account/mlp/deposits/export-tasks/{taskId}/download": {
+      "get": {
+        "summary": "下载存款 CSV",
+        "description": "仅可下载同类任务的可用文件，不向临时地址转发签名头。",
+        "operationId": "downloadVaultDepositExportFile",
+        "tags": [
+          "金库记录导出"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "无响应体。通过 Location 获取临时下载地址。",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EXPORT_INVALID_FILTER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "EXPORT_TASK_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "EXPORT_TASK_NOT_READY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "EXPORT_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-main-source": {
+          "repository": "mc-account",
+          "sha": "e5e0c106372e1e2742740f0bf27739b1c35f5c9a",
+          "file": "mc-account-service/src/main/java/com/mc/account/service/web/openapi/MlpRecordExportController.java",
+          "line": 71
+        },
+        "x-openapi-permission": "READ"
+      }
+    },
+    "/openapi/v1/mc-account/mlp/withdrawals/export-tasks": {
+      "post": {
+        "summary": "创建提款导出任务",
+        "description": "仅导出本人的记录。拒绝未知字段、重复字段及类型不匹配的值。",
+        "operationId": "createVaultWithdrawalExportTask",
+        "tags": [
+          "金库记录导出"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "已受理，返回当前任务。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "taskId": {
+                          "type": "string"
+                        },
+                        "dataset": {
+                          "type": "string",
+                          "enum": [
+                            "MLP_WITHDRAWAL_HISTORY"
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "QUEUED",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "EMPTY",
+                            "OVER_LIMIT"
+                          ]
+                        },
+                        "failureReason": {
+                          "type": "string",
+                          "nullable": true,
+                          "enum": [
+                            "RESTART",
+                            "GENERATION",
+                            "UPLOAD",
+                            "TIMEOUT",
+                            null
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "updatedAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "expiresAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "rowCount": {
+                          "type": "integer",
+                          "nullable": true,
+                          "minimum": 0,
+                          "maximum": 10000
+                        },
+                        "fileName": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "downloadAvailable": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "taskId",
+                        "dataset",
+                        "status",
+                        "failureReason",
+                        "createdAt",
+                        "updatedAt",
+                        "expiresAt",
+                        "rowCount",
+                        "fileName",
+                        "downloadAvailable"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EXPORT_INVALID_FILTER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "EXPORT_ACTIVE_LIMIT_EXCEEDED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "EXPORT_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "clientRequestId"
+                ],
+                "properties": {
+                  "clientRequestId": {
+                    "type": "string",
+                    "description": "去除首尾空白后为 1 至 64 个字符，不含控制字符。同一次重试复用原编号。"
+                  },
+                  "symbolId": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "已配置的品种 ID，省略或 null 表示全部，不接受空白字符串。"
+                  },
+                  "fromMs": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "nullable": true,
+                    "description": "开始时间（含），UTC 毫秒，最早可见时间为 1793206800000。"
+                  },
+                  "toMs": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "nullable": true,
+                    "description": "结束时间（含），UTC 毫秒，不得早于起点。"
+                  },
+                  "orderDirection": {
+                    "type": "string",
+                    "enum": [
+                      "ASC",
+                      "DESC"
+                    ],
+                    "default": "DESC"
+                  }
+                }
+              },
+              "example": {
+                "clientRequestId": "vault-withdrawal-001",
+                "orderDirection": "DESC"
+              }
+            }
+          }
+        },
+        "x-main-source": {
+          "repository": "mc-account",
+          "sha": "e5e0c106372e1e2742740f0bf27739b1c35f5c9a",
+          "file": "mc-account-service/src/main/java/com/mc/account/service/web/openapi/MlpRecordExportController.java",
+          "line": 36
+        },
+        "x-openapi-permission": "READ"
+      },
+      "get": {
+        "summary": "查询提款导出任务",
+        "description": "只接受 pageSize 与 cursor，每个参数最多传一次。翻页时保持 pageSize 不变。",
+        "operationId": "listVaultWithdrawalExportTasks",
+        "tags": [
+          "金库记录导出"
+        ],
+        "parameters": [
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 43,
+              "maxLength": 43,
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "按创建时间及任务 ID 降序返回。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "taskId": {
+                                "type": "string"
+                              },
+                              "dataset": {
+                                "type": "string",
+                                "enum": [
+                                  "MLP_WITHDRAWAL_HISTORY"
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "QUEUED",
+                                  "RUNNING",
+                                  "SUCCEEDED",
+                                  "FAILED",
+                                  "EMPTY",
+                                  "OVER_LIMIT"
+                                ]
+                              },
+                              "failureReason": {
+                                "type": "string",
+                                "nullable": true,
+                                "enum": [
+                                  "RESTART",
+                                  "GENERATION",
+                                  "UPLOAD",
+                                  "TIMEOUT",
+                                  null
+                                ]
+                              },
+                              "createdAt": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "updatedAt": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "expiresAt": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "rowCount": {
+                                "type": "integer",
+                                "nullable": true,
+                                "minimum": 0,
+                                "maximum": 10000
+                              },
+                              "fileName": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "downloadAvailable": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "taskId",
+                              "dataset",
+                              "status",
+                              "failureReason",
+                              "createdAt",
+                              "updatedAt",
+                              "expiresAt",
+                              "rowCount",
+                              "fileName",
+                              "downloadAvailable"
+                            ]
+                          }
+                        },
+                        "pageSize": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        },
+                        "snapshotAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "hasMore": {
+                          "type": "boolean"
+                        },
+                        "nextCursor": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "pollAfterMs": {
+                          "type": "integer",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "pageSize",
+                        "snapshotAt",
+                        "hasMore",
+                        "nextCursor",
+                        "pollAfterMs"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EXPORT_INVALID_FILTER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "EXPORT_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-main-source": {
+          "repository": "mc-account",
+          "sha": "e5e0c106372e1e2742740f0bf27739b1c35f5c9a",
+          "file": "mc-account-service/src/main/java/com/mc/account/service/web/openapi/MlpRecordExportController.java",
+          "line": 57
+        },
+        "x-openapi-permission": "READ"
+      }
+    },
+    "/openapi/v1/mc-account/mlp/withdrawals/export-tasks/{taskId}/download": {
+      "get": {
+        "summary": "下载提款 CSV",
+        "description": "仅可下载同类任务的可用文件，不向临时地址转发签名头。",
+        "operationId": "downloadVaultWithdrawalExportFile",
+        "tags": [
+          "金库记录导出"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "无响应体。通过 Location 获取临时下载地址。",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EXPORT_INVALID_FILTER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "EXPORT_TASK_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "EXPORT_TASK_NOT_READY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "EXPORT_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-main-source": {
+          "repository": "mc-account",
+          "sha": "e5e0c106372e1e2742740f0bf27739b1c35f5c9a",
+          "file": "mc-account-service/src/main/java/com/mc/account/service/web/openapi/MlpRecordExportController.java",
+          "line": 78
+        },
+        "x-openapi-permission": "READ"
+      }
+    },
+    "/openapi/v1/mc-account/mlp/settlements/export-tasks": {
+      "post": {
+        "summary": "创建收益结算导出任务",
+        "description": "仅导出本人的记录。拒绝未知字段、重复字段及类型不匹配的值。",
+        "operationId": "createVaultSettlementExportTask",
+        "tags": [
+          "金库记录导出"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "已受理，返回当前任务。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "taskId": {
+                          "type": "string"
+                        },
+                        "dataset": {
+                          "type": "string",
+                          "enum": [
+                            "MLP_SETTLEMENT_HISTORY"
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "QUEUED",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "EMPTY",
+                            "OVER_LIMIT"
+                          ]
+                        },
+                        "failureReason": {
+                          "type": "string",
+                          "nullable": true,
+                          "enum": [
+                            "RESTART",
+                            "GENERATION",
+                            "UPLOAD",
+                            "TIMEOUT",
+                            null
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "updatedAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "expiresAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "rowCount": {
+                          "type": "integer",
+                          "nullable": true,
+                          "minimum": 0,
+                          "maximum": 10000
+                        },
+                        "fileName": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "downloadAvailable": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "taskId",
+                        "dataset",
+                        "status",
+                        "failureReason",
+                        "createdAt",
+                        "updatedAt",
+                        "expiresAt",
+                        "rowCount",
+                        "fileName",
+                        "downloadAvailable"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EXPORT_INVALID_FILTER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "EXPORT_ACTIVE_LIMIT_EXCEEDED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "EXPORT_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "clientRequestId"
+                ],
+                "properties": {
+                  "clientRequestId": {
+                    "type": "string",
+                    "description": "去除首尾空白后为 1 至 64 个字符，不含控制字符。同一次重试复用原编号。"
+                  },
+                  "symbolId": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "已配置的品种 ID，省略或 null 表示全部，不接受空白字符串。"
+                  },
+                  "fromMs": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "nullable": true,
+                    "description": "开始时间（含），UTC 毫秒，最早可见时间为 1793206800000。"
+                  },
+                  "toMs": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "nullable": true,
+                    "description": "结束时间（含），UTC 毫秒，不得早于起点。"
+                  },
+                  "orderDirection": {
+                    "type": "string",
+                    "enum": [
+                      "ASC",
+                      "DESC"
+                    ],
+                    "default": "DESC"
+                  }
+                }
+              },
+              "example": {
+                "clientRequestId": "vault-settlement-001",
+                "orderDirection": "DESC"
+              }
+            }
+          }
+        },
+        "x-main-source": {
+          "repository": "mc-account",
+          "sha": "e5e0c106372e1e2742740f0bf27739b1c35f5c9a",
+          "file": "mc-account-service/src/main/java/com/mc/account/service/web/openapi/MlpRecordExportController.java",
+          "line": 43
+        },
+        "x-openapi-permission": "READ"
+      },
+      "get": {
+        "summary": "查询收益结算导出任务",
+        "description": "只接受 pageSize 与 cursor，每个参数最多传一次。翻页时保持 pageSize 不变。",
+        "operationId": "listVaultSettlementExportTasks",
+        "tags": [
+          "金库记录导出"
+        ],
+        "parameters": [
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 43,
+              "maxLength": 43,
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "按创建时间及任务 ID 降序返回。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "taskId": {
+                                "type": "string"
+                              },
+                              "dataset": {
+                                "type": "string",
+                                "enum": [
+                                  "MLP_SETTLEMENT_HISTORY"
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "QUEUED",
+                                  "RUNNING",
+                                  "SUCCEEDED",
+                                  "FAILED",
+                                  "EMPTY",
+                                  "OVER_LIMIT"
+                                ]
+                              },
+                              "failureReason": {
+                                "type": "string",
+                                "nullable": true,
+                                "enum": [
+                                  "RESTART",
+                                  "GENERATION",
+                                  "UPLOAD",
+                                  "TIMEOUT",
+                                  null
+                                ]
+                              },
+                              "createdAt": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "updatedAt": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "expiresAt": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "rowCount": {
+                                "type": "integer",
+                                "nullable": true,
+                                "minimum": 0,
+                                "maximum": 10000
+                              },
+                              "fileName": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "downloadAvailable": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "taskId",
+                              "dataset",
+                              "status",
+                              "failureReason",
+                              "createdAt",
+                              "updatedAt",
+                              "expiresAt",
+                              "rowCount",
+                              "fileName",
+                              "downloadAvailable"
+                            ]
+                          }
+                        },
+                        "pageSize": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        },
+                        "snapshotAt": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "hasMore": {
+                          "type": "boolean"
+                        },
+                        "nextCursor": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "pollAfterMs": {
+                          "type": "integer",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "pageSize",
+                        "snapshotAt",
+                        "hasMore",
+                        "nextCursor",
+                        "pollAfterMs"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EXPORT_INVALID_FILTER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "EXPORT_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-main-source": {
+          "repository": "mc-account",
+          "sha": "e5e0c106372e1e2742740f0bf27739b1c35f5c9a",
+          "file": "mc-account-service/src/main/java/com/mc/account/service/web/openapi/MlpRecordExportController.java",
+          "line": 64
+        },
+        "x-openapi-permission": "READ"
+      }
+    },
+    "/openapi/v1/mc-account/mlp/settlements/export-tasks/{taskId}/download": {
+      "get": {
+        "summary": "下载收益结算 CSV",
+        "description": "仅可下载同类任务的可用文件，不向临时地址转发签名头。",
+        "operationId": "downloadVaultSettlementExportFile",
+        "tags": [
+          "金库记录导出"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "无响应体。通过 Location 获取临时下载地址。",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EXPORT_INVALID_FILTER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "EXPORT_TASK_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "EXPORT_TASK_NOT_READY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "EXPORT_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "codeKey": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "McAccessKey": [],
+            "McSignature": [],
+            "McTimestamp": [],
+            "McNonce": []
+          }
+        ],
+        "x-main-source": {
+          "repository": "mc-account",
+          "sha": "e5e0c106372e1e2742740f0bf27739b1c35f5c9a",
+          "file": "mc-account-service/src/main/java/com/mc/account/service/web/openapi/MlpRecordExportController.java",
+          "line": 85
+        },
+        "x-openapi-permission": "READ"
+      }
     }
   },
   "components": {
@@ -56136,6 +58221,9 @@
     },
     {
       "name": "金库账户"
+    },
+    {
+      "name": "金库记录导出"
     }
   ]
 }
