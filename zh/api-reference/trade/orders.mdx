@@ -230,7 +230,7 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/orders/his
 | taskId | string | 任务的不透明唯一标识 |
 | dataset | string | 任务数据集; 可选值：`DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | 创建时冻结的规范语言码 |
-| sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT`; 可为空 |
+| sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`; 可为空 |
 | retryOfTaskId | string | 当前列表重试关联的原任务；非重试为空; 可为空 |
 | retryContext | object | 仅安全完整且授权有效的 FAILED 任务提供重试条件; 可为空 |
 | status | string | 任务状态; 可选值：`QUEUED`, `RUNNING`, `SUCCEEDED`, `EMPTY`, `OVER_LIMIT`, `FAILED` |
@@ -298,7 +298,7 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/orders/histor
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | clientRequestId | string | 是 | 客户端幂等请求标识，去除首尾空白后为 1 到 64 个可打印字符; 最短长度: 0; 最长长度: 64 |
-| sourceView | string | 否 | 来源列表：SPOT、CONTRACT、PORTFOLIO、VAULT；旧调用可不传; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT`; 可为空 |
+| sourceView | string | 否 | 来源列表：SPOT、CONTRACT、PORTFOLIO；旧调用可不传; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`; 可为空 |
 | type | string | 是 | 账户数据类型：SPOT、CONTRACT 或 SPOT_CONTRACT; 可选值：`SPOT`, `CONTRACT`, `SPOT_CONTRACT` |
 | from | integer | 是 | 查询开始时间，Unix 秒，UTC epoch |
 | to | integer | 是 | 查询结束时间，Unix 秒，UTC epoch；必须不早于 from |
@@ -317,7 +317,7 @@ HTTP `202 Accepted`; 任务异步生成。
 | taskId | string | 任务的不透明唯一标识 |
 | dataset | string | 任务数据集; 可选值：`DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | 创建时冻结的规范语言码 |
-| sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT`; 可为空 |
+| sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`; 可为空 |
 | retryOfTaskId | string | 当前列表重试关联的原任务；非重试为空; 可为空 |
 | retryContext | object | 仅安全完整且授权有效的 FAILED 任务提供重试条件; 可为空 |
 | status | string | 任务状态; 可选值：`QUEUED`, `RUNNING`, `SUCCEEDED`, `EMPTY`, `OVER_LIMIT`, `FAILED` |
@@ -367,11 +367,10 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
-| `type` | query | string | 否 | 本人账户类型。传入金库时使用金库合约账户。 |
+| `type` | query | string | 否 | 本人账户类型。 |
 | `symbol` | query | string | 否 | 品种，最多 64 字符。 |
 | `direction` | query | string | 否 | 订单方向，默认 ALL。 |
 | `timeZone` | query | string | 否 | IANA 时区，默认 UTC。 |
-| `vaultId` | query | string | 否 | 当前由你管理的金库 ID。省略时使用本人账户。 |
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/orders/history/export" \

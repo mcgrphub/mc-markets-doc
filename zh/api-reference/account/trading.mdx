@@ -22,7 +22,7 @@ description: "交易相关 OpenAPI 接口。"
 </Note>
 
 <Info>
-  交易记录筛选枚举：`transactionMethod` 可取 `CHAIN_TX`、`USER_TRANSFER`、`OTHER`；`transactionType` 可取 `RECHARGE`、`WITHDRAWAL`、`TRANSFER_IN`、`TRANSFER_OUT`、`EXCHANGE`、`SAFEBOX_TRANSFER_IN`、`SAFEBOX_TRANSFER_OUT`、`ROLLBACK`、`ADJUSTMENT_ADD`、`ADJUSTMENT_REDUCE`、`MLP_DEPOSIT`、`MLP_WITHDRAWAL`、`TRANSFER_TRADE_TO_SPOT`、`TRANSFER_SPOT_TO_TRADE`、`EARN_DEPOSIT`、`EARN_WITHDRAWAL`、`PROMO_REWARD_IN`、`PROMO_REWARD_OUT`。
+  交易记录筛选枚举：`transactionMethod` 可取 `CHAIN_TX`、`USER_TRANSFER`、`OTHER`；`transactionType` 可取 `RECHARGE`、`WITHDRAWAL`、`TRANSFER_IN`、`TRANSFER_OUT`、`EXCHANGE`、`SAFEBOX_TRANSFER_IN`、`SAFEBOX_TRANSFER_OUT`、`ROLLBACK`、`ADJUSTMENT_ADD`、`ADJUSTMENT_REDUCE`、`TRANSFER_TRADE_TO_SPOT`、`TRANSFER_SPOT_TO_TRADE`、`PROMO_REWARD_IN`、`PROMO_REWARD_OUT`。
 </Info>
 
 ---
@@ -49,7 +49,7 @@ description: "交易相关 OpenAPI 接口。"
 | network | string | 链上网络协议 |
 | exchangeSymbolId | string | 兑换后币种 ID |
 | exchangeSymbol | string | 兑换后币种名称；闪兑时为兑入币种 |
-| transactionType | string | 交易类型; 可选值：`NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT`, `TRANSFER_SPOT_TO_USER_VAULT`, `TRANSFER_SPOT_TO_FUND_USER_VAULT_SUBSCRIBE`, `TRANSFER_FUND_TO_USER_VAULT`, `TRANSFER_USER_VAULT_TO_SPOT` |
+| transactionType | string | 交易类型; 可选值：`NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT` |
 | status | string | 交易状态：SUCCESS / FAIL / PENDING; 可选值：`SUCCESS`, `FAIL`, `PENDING` |
 | amount | string | 交易金额 |
 | amountStr | string | 交易金额字符串 |
@@ -72,8 +72,8 @@ description: "交易相关 OpenAPI 接口。"
 | rateDisplay | string | 汇率展示值 |
 | txHash | string | 链上交易哈希 |
 | feeSymbol | string | 手续费计价币种 |
-| sourceAccountType | string | 来源账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
-| targetAccountType | string | 目标账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
+| sourceAccountType | string | 来源账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
+| targetAccountType | string | 目标账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
 | sourceAccountId | string | 来源账户 ID |
 | targetAccountId | string | 目标账户 ID |
 | sourceWalletAddress | string | 来源链上钱包地址 |
@@ -113,7 +113,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | trackingId | string | 否 | 用于跟踪请求的唯一标识 |
 | symbolId | integer | 否 | 按币种 ID 筛选 |
 | exchangeSymbolId | integer | 否 | 按兑换后币种 ID 筛选 |
-| transactionType | string | 否 | 交易类型枚举; 可选值：`NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT`, `TRANSFER_SPOT_TO_USER_VAULT`, `TRANSFER_SPOT_TO_FUND_USER_VAULT_SUBSCRIBE`, `TRANSFER_FUND_TO_USER_VAULT`, `TRANSFER_USER_VAULT_TO_SPOT` |
+| transactionType | string | 否 | 交易类型枚举; 可选值：`NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT` |
 | transactionTypes | array | 否 | 仅 transactionType==null 时生效 |
 | status | string | 否 | 按交易状态筛选：SUCCESS / FAIL / PENDING; 可选值：`SUCCESS`, `FAIL`, `PENDING` |
 | statuses | array | 否 | 仅 status==null 时生效 |
@@ -147,7 +147,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | network | string | 链上网络协议 |
 | exchangeSymbolId | string | 兑换后币种 ID |
 | exchangeSymbol | string | 兑换后币种名称；闪兑时为兑入币种 |
-| transactionType | string | 交易类型; 可选值：`NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT`, `TRANSFER_SPOT_TO_USER_VAULT`, `TRANSFER_SPOT_TO_FUND_USER_VAULT_SUBSCRIBE`, `TRANSFER_FUND_TO_USER_VAULT`, `TRANSFER_USER_VAULT_TO_SPOT` |
+| transactionType | string | 交易类型; 可选值：`NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT` |
 | status | string | 交易状态：SUCCESS / FAIL / PENDING; 可选值：`SUCCESS`, `FAIL`, `PENDING` |
 | amount | string | 交易金额 |
 | amountStr | string | 交易金额字符串 |
@@ -170,8 +170,8 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | rateDisplay | string | 汇率展示值 |
 | txHash | string | 链上交易哈希 |
 | feeSymbol | string | 手续费计价币种 |
-| sourceAccountType | string | 来源账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
-| targetAccountType | string | 目标账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
+| sourceAccountType | string | 来源账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
+| targetAccountType | string | 目标账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
 | sourceAccountId | string | 来源账户 ID |
 | targetAccountId | string | 目标账户 ID |
 | sourceWalletAddress | string | 来源链上钱包地址 |
@@ -256,7 +256,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | trackingId | string | 否 | 用于跟踪请求的唯一标识 |
 | symbolId | integer | 否 | 按币种 ID 筛选 |
 | exchangeSymbolId | integer | 否 | 按兑换后币种 ID 筛选 |
-| transactionType | string | 否 | 交易类型枚举; 可选值：`NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT`, `TRANSFER_SPOT_TO_USER_VAULT`, `TRANSFER_SPOT_TO_FUND_USER_VAULT_SUBSCRIBE`, `TRANSFER_FUND_TO_USER_VAULT`, `TRANSFER_USER_VAULT_TO_SPOT` |
+| transactionType | string | 否 | 交易类型枚举; 可选值：`NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT` |
 | transactionTypes | array | 否 | 仅 transactionType==null 时生效 |
 | status | string | 否 | 按交易状态筛选：SUCCESS / FAIL / PENDING; 可选值：`SUCCESS`, `FAIL`, `PENDING` |
 | statuses | array | 否 | 仅 status==null 时生效 |
@@ -290,7 +290,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | network | string | 链上网络协议 |
 | exchangeSymbolId | string | 兑换后币种 ID |
 | exchangeSymbol | string | 兑换后币种名称；闪兑时为兑入币种 |
-| transactionType | string | 交易类型; 可选值：`NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT`, `TRANSFER_SPOT_TO_USER_VAULT`, `TRANSFER_SPOT_TO_FUND_USER_VAULT_SUBSCRIBE`, `TRANSFER_FUND_TO_USER_VAULT`, `TRANSFER_USER_VAULT_TO_SPOT` |
+| transactionType | string | 交易类型; 可选值：`NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT` |
 | status | string | 交易状态：SUCCESS / FAIL / PENDING; 可选值：`SUCCESS`, `FAIL`, `PENDING` |
 | amount | string | 交易金额 |
 | amountStr | string | 交易金额字符串 |
@@ -313,8 +313,8 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | rateDisplay | string | 汇率展示值 |
 | txHash | string | 链上交易哈希 |
 | feeSymbol | string | 手续费计价币种 |
-| sourceAccountType | string | 来源账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
-| targetAccountType | string | 目标账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
+| sourceAccountType | string | 来源账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
+| targetAccountType | string | 目标账户类型; 可选值：`FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
 | sourceAccountId | string | 来源账户 ID |
 | targetAccountId | string | 目标账户 ID |
 | sourceWalletAddress | string | 来源链上钱包地址 |

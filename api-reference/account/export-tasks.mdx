@@ -19,7 +19,7 @@ description: "Public API endpoints verified against the backend main contract."
 Sign requests with AK/SK as described in [Authentication](/authentication). See [Base URL](/api-reference/base-url) for the gateway host.
 </Note>
 
-Creation accepts four datasets. Use `SWAP_HISTORY` with `SWAP`; `BALANCE` with `SPOT`, `CONTRACT`, or `PORTFOLIO`; and `FUND_FLOW` or `DEPOSIT_WITHDRAW` with `PORTFOLIO`. `VAULT` is not supported for these personal-asset exports. `filters` must be an object and cannot contain identity or pagination fields; balance exports support `hideSmallBalance`, while other datasets use their own filter allowlists. Retries must reuse the original frozen conditions.
+Creation accepts four datasets. Use `SWAP_HISTORY` with `SWAP`; `BALANCE` with `SPOT`, `CONTRACT`, or `PORTFOLIO`; and `FUND_FLOW` or `DEPOSIT_WITHDRAW` with `PORTFOLIO`. `filters` must be an object and cannot contain identity or pagination fields; balance exports support `hideSmallBalance`, while other datasets use their own filter allowlists. Retries must reuse the original frozen conditions.
 
 ---
 
@@ -32,7 +32,7 @@ Creation accepts four datasets. Use `SWAP_HISTORY` with `SWAP`; `BALANCE` with `
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | dataset | string | Yes | Required account-service dataset; one of the five supported datasets; Allowed values: `FUNDING_FEE_HISTORY`, `SWAP_HISTORY`, `BALANCE`, `FUND_FLOW`, `DEPOSIT_WITHDRAW` |
-| sourceView | string | Yes | Required source corresponding to the dataset; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | Yes | Required source corresponding to the dataset; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | pageSize | integer | No | Page size; default 20, from 1 to 100 |
 | cursor | string | No | Optional non-empty signed cursor, at most 2048 characters |
 
@@ -52,7 +52,7 @@ Creation accepts four datasets. Use `SWAP_HISTORY` with `SWAP`; `BALANCE` with `
 | Field | Type | Description |
 | --- | --- | --- |
 | taskId | string | Task ID |
-| sourceView | string | Original source: SWAP, SPOT, CONTRACT, or PORTFOLIO; null for legacy tasks with an unknown source; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | Original source: SWAP, SPOT, CONTRACT, or PORTFOLIO; null for legacy tasks with an unknown source; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | retryOfTaskId | string | Original failed task ID associated with this task; null for funding fee and ordinary task creation |
 | retryContext | object | Original frozen conditions for retry; explicitly null when retry is unavailable |
 | dataset | string | FUNDING_FEE_HISTORY, SWAP_HISTORY, BALANCE, FUND_FLOW, or DEPOSIT_WITHDRAW; Allowed values: `FUNDING_FEE_HISTORY`, `SWAP_HISTORY`, `BALANCE`, `FUND_FLOW`, `DEPOSIT_WITHDRAW` |
@@ -121,7 +121,7 @@ HTTP `202 Accepted`; The task is generated asynchronously.
 | Field | Type | Description |
 | --- | --- | --- |
 | taskId | string | Task ID |
-| sourceView | string | Original source: SWAP, SPOT, CONTRACT, or PORTFOLIO; null for legacy tasks with an unknown source; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | Original source: SWAP, SPOT, CONTRACT, or PORTFOLIO; null for legacy tasks with an unknown source; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | retryOfTaskId | string | Original failed task ID associated with this task; null for funding fee and ordinary task creation |
 | retryContext | object | Original frozen conditions for retry; explicitly null when retry is unavailable |
 | dataset | string | FUNDING_FEE_HISTORY, SWAP_HISTORY, BALANCE, FUND_FLOW, or DEPOSIT_WITHDRAW; Allowed values: `FUNDING_FEE_HISTORY`, `SWAP_HISTORY`, `BALANCE`, `FUND_FLOW`, `DEPOSIT_WITHDRAW` |
@@ -183,7 +183,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/export-ta
 | Field | Type | Description |
 | --- | --- | --- |
 | taskId | string | Task ID |
-| sourceView | string | Original source: SWAP, SPOT, CONTRACT, or PORTFOLIO; null for legacy tasks with an unknown source; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | Original source: SWAP, SPOT, CONTRACT, or PORTFOLIO; null for legacy tasks with an unknown source; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | retryOfTaskId | string | Original failed task ID associated with this task; null for funding fee and ordinary task creation |
 | retryContext | object | Original frozen conditions for retry; explicitly null when retry is unavailable |
 | dataset | string | FUNDING_FEE_HISTORY, SWAP_HISTORY, BALANCE, FUND_FLOW, or DEPOSIT_WITHDRAW; Allowed values: `FUNDING_FEE_HISTORY`, `SWAP_HISTORY`, `BALANCE`, `FUND_FLOW`, `DEPOSIT_WITHDRAW` |

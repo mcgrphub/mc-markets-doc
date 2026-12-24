@@ -37,16 +37,15 @@ curl -sS -X GET "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-se
 
 `POST /openapi/v1/mc-trade/trade/rfq-quotes` · `TRADE`
 
-Reuse the original `Idempotency-Key` when retrying the same request. Supply `vaultId` for a vault account and omit it for personal accounts. Take-profit and stop-loss prices are available for contract accounts. Use `previousQuoteId` to requote the same order intent.
+Reuse the original `Idempotency-Key` when retrying the same request. Take-profit and stop-loss prices are available for contract accounts. Use `previousQuoteId` to requote the same order intent.
 
 ### Request parameters
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `Idempotency-Key` | header | string | Yes | 1 to 128 printable ASCII characters. Reuse for retries of the same request. |
-| `accountKind` | body | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `PERSONAL_CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | body | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `PERSONAL_CONTRACT` |
 | `login` | body | string | Yes | Execution account login. |
-| `vaultId` | body | string | No | Required for vault contracts. Omit for personal accounts. |
 | `symbol` | body | string | Yes | Exact trading symbol. |
 | `side` | body | string | Yes | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
 | `volumeExt` | body | string | Yes | Positive integer string in lots scaled by 100,000,000. |
@@ -164,8 +163,7 @@ curl -sS -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq
 | --- | --- | --- |
 | `quoteId` | string | Quote Id |
 | `accountKind` | string | Account type for this execution. |
-| `login` | string | Trading account login. In the vault overview this is null until an account is assigned. |
-| `vaultId` | string / null | Public vault identifier. Personal accounts have no vault identifier. |
+| `login` | string | Trading account login. |
 | `symbol` | string | Symbol |
 | `side` | string | `BUY`, `SELL` |
 | `volumeExt` | string | Volume Ext |

@@ -15,7 +15,6 @@ The intervals below are client-side starting recommendations, not backend SLAs o
 | What to detect | Endpoint | Suggested starting interval |
 | --- | --- | --- |
 | New transaction records | `POST /openapi/v1/mc-account/transaction/transaction/record/page` | 30–60 seconds |
-| Finance account changes | `GET /openapi/v1/mc-account/finance/account/overview` | 60 seconds |
 | Spot position changes | `GET /openapi/v1/mc-account/fund/account/spot-account/positions?spotId=...` | 60–300 seconds |
 | Funding-fee records | `GET /openapi/v1/mc-account/funding-fee-record/page/v2` | 300 seconds |
 | USD exchange-rate updates | `GET /openapi/v1/mc-account/exchange-rate/query/usd` | 60–300 seconds |

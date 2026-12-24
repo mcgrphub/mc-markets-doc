@@ -21,15 +21,14 @@ Sign requests as described in [Authentication](/authentication) and use the [pro
 
 `GET /openapi/v1/mc-trade/twap/settings` · `READ`
 
-Use the complete trading account ID. Supply `vaultId` for a vault contract account.
+Use the complete trading account ID.
 
 ### Request parameters
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | Yes | Complete trading account ID. |
-| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
 
 Response `data`: `TwapSettingsView`.
 
@@ -55,9 +54,8 @@ Supply the planned duration in `plannedDurationMinutes`. The server calculates t
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | Yes | Complete trading account ID. |
-| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
 | `symbol` | query | string | Yes | Exact trading symbol. |
 | `side` | query | string | Yes | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
 | `totalQuantity` | query | string | Yes | Positive decimal string in asset units. |
@@ -95,9 +93,8 @@ Send the preview’s `previewToken` and a `clientRequestId` for the creation int
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `accountKind` | body | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | body | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | body | string | Yes | Complete trading account ID. |
-| `vaultId` | body | string | No | Required for vault contracts. Omit for personal accounts. |
 | `symbol` | body | string | Yes | Exact trading symbol. |
 | `side` | body | string | Yes | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
 | `totalQuantity` | body | string | Yes | Positive decimal string in asset units. |
@@ -133,9 +130,8 @@ With `clientRequestId`, look up just that creation request and omit list filters
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | Yes | Complete trading account ID. |
-| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
 | `clientRequestId` | query | string | No | Creation request ID, 1 to 64 characters. |
 | `state` | query | string | No | state `CURRENT`, `HISTORY` |
 | `symbol` | query | string | No | Exact trading symbol. |
@@ -188,9 +184,8 @@ Returns a page of batches and the parent strategy from the same read snapshot.
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `strategyId` | path | string | Yes | TWAP parent strategy identifier. |
-| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | Yes | Complete trading account ID. |
-| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
 | `current` | query | integer | No | Page number. Defaults to 1. |
 | `size` | query | integer | No | Page size from 1 to 100. Defaults to 20. |
 
@@ -218,9 +213,8 @@ Returns recorded fills. Time filters use inclusive UTC millisecond bounds. Omit 
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | Yes | Complete trading account ID. |
-| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
 | `strategyId` | query | string | No | TWAP parent strategy identifier. |
 | `symbol` | query | string | No | Exact trading symbol. |
 | `side` | query | string | No | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
@@ -255,9 +249,8 @@ Stops scheduling future batches and records outstanding cancellation requests. I
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `strategyId` | path | string | Yes | TWAP parent strategy identifier. |
-| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | Yes | Complete trading account ID. |
-| `vaultId` | query | string | No | Required for vault contracts. Omit for personal accounts. |
 
 Response `data`: `CancelView`.
 
@@ -313,7 +306,6 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
 | `strategyId` | string | Strategy Id |
 | `accountKind` | string | Account type for this execution. |
 | `accountId` | string | Full trading account ID, with its original formatting. |
-| `vaultId` | string / null | Public vault identifier. Personal accounts have no vault identifier. |
 | `symbol` | string | Symbol |
 | `side` | string | Side |
 | `totalQuantity` | string | Total Quantity |
@@ -429,7 +421,6 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
 | `strategyId` | string | Strategy Id |
 | `accountKind` | string | Account type for this execution. |
 | `accountId` | string | Full trading account ID, with its original formatting. |
-| `vaultId` | string / null | Public vault identifier. Personal accounts have no vault identifier. |
 | `symbol` | string | Symbol |
 | `side` | string | Side |
 | `totalQuantity` | string | Total Quantity |

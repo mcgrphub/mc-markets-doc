@@ -37,16 +37,15 @@ curl -sS -X GET "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq-se
 
 `POST /openapi/v1/mc-trade/trade/rfq-quotes` · `TRADE`
 
-提交相同请求时复用原 `Idempotency-Key`。金库账户必须传 `vaultId`，个人账户不得传入。仅合约可传止盈止损。`previousQuoteId` 用于对同一订单意图重新报价。
+提交相同请求时复用原 `Idempotency-Key`。仅合约可传止盈止损。`previousQuoteId` 用于对同一订单意图重新报价。
 
 ### 请求参数
 
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
 | `Idempotency-Key` | header | string | 是 | 1 至 128 位可打印 ASCII。重试同一意图时使用原值。 |
-| `accountKind` | body | string | 是 | SPOT/PERSONAL_CONTRACT/VAULT_CONTRACT `SPOT`, `PERSONAL_CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | body | string | 是 | SPOT/PERSONAL_CONTRACT `SPOT`, `PERSONAL_CONTRACT` |
 | `login` | body | string | 是 | 待核对执行账户 |
-| `vaultId` | body | string | 否 | 仅金库必填；其他账户禁止出现 |
 | `symbol` | body | string | 是 | 精确可交易品种 |
 | `side` | body | string | 是 | BUY或SELL；现货SELL为减持 `BUY`, `SELL` |
 | `volumeExt` | body | string | 是 | 正uint64整数文本，1e8手数 |
@@ -163,9 +162,8 @@ curl -sS -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/rfq
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `quoteId` | string | Java持久报价ID，非原生订单ID |
-| `accountKind` | string | SPOT现货/PERSONAL_CONTRACT个人合约/VAULT_CONTRACT金库合约。`SPOT`, `PERSONAL_CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | string | SPOT现货/PERSONAL_CONTRACT个人合约。`SPOT`, `PERSONAL_CONTRACT` |
 | `login` | string | 已绑定执行账户 |
-| `vaultId` | string / null | 非金库为null |
 | `symbol` | string | 精确品种标识 |
 | `side` | string | BUY买入/SELL卖出；现货SELL为减持。`BUY`, `SELL` |
 | `volumeExt` | string | 完整1e8手数整数文本 |

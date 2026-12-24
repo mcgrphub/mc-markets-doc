@@ -15,11 +15,8 @@ Referenced from [`AGENTS.md`](AGENTS.md) — do not duplicate these tables inlin
 | Access Key / Secret Key（AK/SK） | Access Key / Secret Key (AK/SK) | Not API token / Bearer (except warnings) |
 | `X-Nonce` | `X-Nonce` | New per request; **UUID v4** or ≥32 hex (`0-9a-fA-F`); replay-scoped per Access Key (~11 min default); must match string to sign exactly |
 | API 网关 | API Gateway | |
-| 资金账户 | Fund account | Not finance account |
-| 理财账户 | Finance account | Prefer over Spec en “Wealth Management Account” |
-| 加息券 | Interest coupon | Use for coupon-related Finance fields; keep `coupon*` identifiers unchanged |
+| 资金账户 | Fund account | Fund balances |
 | 券面年化 | Nominal annual rate | Used for `couponNominalAnnualRate`; retain the percent unit from the schema |
-| 金库账户 | Vault account | Reader-facing name for Spec tag MLP账户 / path segment `mlp`; keep `MLP_*` enums untranslated |
 | 闪兑 | Flash conversion | |
 | 储备金证明（PoR） | Proof of Reserves (PoR) | |
 | 币种 | Symbol / Currency | Prefer consistency with endpoint pages; Spec tag en uses Currency |
@@ -27,16 +24,12 @@ Referenced from [`AGENTS.md`](AGENTS.md) — do not duplicate these tables inlin
 | 遍历 | iterate / iterate through | Not 遗历; use when translating pagination “iterate” |
 | 行情 | Market data | Sidebar API Reference group (not Spec service name) |
 | 交易 | Trading | Sidebar API Reference group; also used as page/tag label |
-| 理财 | Finance | Sidebar API Reference group (covers Finance / Vault / Fund accounts) |
 
 ## Table 2 — Spec internal → external
 
 | Spec tag (internal) | External Chinese | English | Status |
 | --- | --- | --- | --- |
 | 业务前端-交易 | 交易 | Trading | example / when seen |
-| 金库账户 | 金库账户 | Vault account | confirmed (current Spec tag; path segment still `mlp`; keep `MLP_*` enums untranslated) |
-| MLP账户 | 金库账户 | Vault account | historical Spec tag; do not use in reader copy |
-| 理财账户 | 理财账户 | Finance account | confirmed |
 | 交易 | 交易 | Trading | confirmed (use Trading; risk Spec used “Trading”, account/trade used “Trade” — standardize on **Trading** for the tag label) |
 | 币种 | 币种 | Currency | confirmed |
 | 资金账户 | 资金账户 | Fund account | confirmed |
@@ -56,9 +49,6 @@ Referenced from [`AGENTS.md`](AGENTS.md) — do not duplicate these tables inlin
 
 | External Chinese | English title | slug | service |
 | --- | --- | --- | --- |
-| 金库账户 | Vault account | `vault-account` | account |
-| 金库记录导出 | Vault record exports | `vault-exports` | account |
-| 理财账户 | Finance account | `finance-account` | account |
 | 交易 | Trading | `trading` | account |
 | 币种 | Currency | `currency` | account |
 | 资金账户 | Fund account | `fund-account` | account |
@@ -81,7 +71,6 @@ Referenced from [`AGENTS.md`](AGENTS.md) — do not duplicate these tables inlin
 
 | Spec tag | 对外中文 | English | slug | service |
 | --- | --- | --- | --- | --- |
-| 用户金库 | 用户金库 | User vault | `user-vault` | account |
 | 司法管辖区门禁 | 地区访问检查 | Jurisdiction checks | `jurisdiction` | account |
 | negative-balance-controller | 负结余账户 | Negative balance accounts | `negative-balance` | account |
 | funding-fee-export-controller | 资金费导出 | Funding fee export | `funding-fee-export` | account |

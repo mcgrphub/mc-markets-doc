@@ -110,13 +110,9 @@
                 ]
               },
               {
-                "group": "Finance",
+                "group": "Funds",
                 "pages": [
-                  "api-reference/account/finance-account",
-                  "api-reference/account/vault-account",
-                  "api-reference/account/vault-exports",
-                  "api-reference/account/fund-account",
-                  "api-reference/account/user-vault"
+                  "api-reference/account/fund-account"
                 ]
               }
             ]
@@ -212,13 +208,9 @@
                 ]
               },
               {
-                "group": "理财",
+                "group": "资金",
                 "pages": [
-                  "zh/api-reference/account/finance-account",
-                  "zh/api-reference/account/vault-account",
-                  "zh/api-reference/account/vault-exports",
-                  "zh/api-reference/account/fund-account",
-                  "zh/api-reference/account/user-vault"
+                  "zh/api-reference/account/fund-account"
                 ]
               }
             ]

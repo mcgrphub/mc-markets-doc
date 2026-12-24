@@ -35,7 +35,7 @@ This creation endpoint only exports funding fee history and uses `FUNDING_FEE_HI
 | Field | Type | Description |
 | --- | --- | --- |
 | taskId | string | Task ID |
-| sourceView | string | Original source: SWAP, SPOT, CONTRACT, or PORTFOLIO; null for legacy tasks with an unknown source; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | Original source: SWAP, SPOT, CONTRACT, or PORTFOLIO; null for legacy tasks with an unknown source; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | retryOfTaskId | string | Original failed task ID associated with this task; null for funding fee and ordinary task creation |
 | retryContext | object | Original frozen conditions for retry; explicitly null when retry is unavailable |
 | dataset | string | FUNDING_FEE_HISTORY, SWAP_HISTORY, BALANCE, FUND_FLOW, or DEPOSIT_WITHDRAW; Allowed values: `FUNDING_FEE_HISTORY`, `SWAP_HISTORY`, `BALANCE`, `FUND_FLOW`, `DEPOSIT_WITHDRAW` |
@@ -108,7 +108,7 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-account/funding-fee-recor
 | from | integer | Yes |  |
 | to | integer | Yes |  |
 | sort | string | Yes | Allowed values: `DEAL_TIME_DESC` |
-| sourceView | string | No | Optional source: SPOT, CONTRACT, or PORTFOLIO; null preserves the legacy unknown-source behavior; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | No | Optional source: SPOT, CONTRACT, or PORTFOLIO; null preserves the legacy unknown-source behavior; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | language | string | No |  |
 | timeZone | string | Yes |  |
 
@@ -119,7 +119,7 @@ HTTP `202 Accepted`; The task is generated asynchronously.
 | Field | Type | Description |
 | --- | --- | --- |
 | taskId | string | Task ID |
-| sourceView | string | Original source: SWAP, SPOT, CONTRACT, or PORTFOLIO; null for legacy tasks with an unknown source; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | Original source: SWAP, SPOT, CONTRACT, or PORTFOLIO; null for legacy tasks with an unknown source; Allowed values: `SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | retryOfTaskId | string | Original failed task ID associated with this task; null for funding fee and ordinary task creation |
 | retryContext | object | Original frozen conditions for retry; explicitly null when retry is unavailable |
 | dataset | string | FUNDING_FEE_HISTORY, SWAP_HISTORY, BALANCE, FUND_FLOW, or DEPOSIT_WITHDRAW; Allowed values: `FUNDING_FEE_HISTORY`, `SWAP_HISTORY`, `BALANCE`, `FUND_FLOW`, `DEPOSIT_WITHDRAW` |
@@ -171,7 +171,6 @@ Returns a UTF-8 English CSV named `funding-fee-history.csv`. Includes up to the 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `timeZone` | query | string | No | IANA time zone. Defaults to UTC. |
-| `vaultId` | query | string | No | ID of the vault you currently manage. Omit to use your own account. |
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/funding-fee-record/history/export" \
