@@ -30,7 +30,7 @@ description: "导出历史公开接口。"
 | --- | --- | --- | --- |
 | pageSize | integer | 否 | 每页条数，最大 100 |
 | dataset | string | 否 | 隔离查询的数据集，必须和 sourceView 同时提供; 可选值：`DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
-| sourceView | string | 否 | 隔离查询的来源：SPOT、CONTRACT、PORTFOLIO; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | 否 | 隔离查询的来源：SPOT、CONTRACT、PORTFOLIO; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO` |
 | cursor | string | 否 | 服务端签名的不可变快照游标; 最长长度: 2048 |
 
 ### 响应 `data` 字段
@@ -51,7 +51,7 @@ description: "导出历史公开接口。"
 | taskId | string | 任务的不透明唯一标识 |
 | dataset | string | 任务数据集; 可选值：`DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | 创建时冻结的规范语言码 |
-| sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT`; 可为空 |
+| sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`; 可为空 |
 | retryOfTaskId | string | 当前列表重试关联的原任务；非重试为空; 可为空 |
 | retryContext | object | 仅安全完整且授权有效的 FAILED 任务提供重试条件; 可为空 |
 | status | string | 任务状态; 可选值：`QUEUED`, `RUNNING`, `SUCCEEDED`, `EMPTY`, `OVER_LIMIT`, `FAILED` |
@@ -98,7 +98,7 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-trade/export-tasks" \
 | --- | --- | --- | --- |
 | clientRequestId | string | 是 | trim 后 1 至 64 个可打印字符的幂等标识 |
 | dataset | string | 是 | POSITION_CURRENT 仓位、ORDER_CURRENT 当前委托; 可选值：`POSITION_CURRENT`, `ORDER_CURRENT` |
-| sourceView | string | 是 | SPOT、CONTRACT、PORTFOLIO、VAULT；仓位不允许 SPOT; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | 是 | SPOT、CONTRACT、PORTFOLIO；仓位不允许 SPOT; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO` |
 | filters | object | 是 | 仓位：login、symbol、positionType、direction；当前委托：accounts 或旧 login、symbol、direction |
 | sort | object | 否 | 可空的白名单排序 |
 | language | string | 否 | 共享目录规范化语言标签，可空 |
@@ -122,7 +122,7 @@ HTTP `202 Accepted`; 任务异步生成。
 | taskId | string | 任务的不透明唯一标识 |
 | dataset | string | 任务数据集; 可选值：`DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | 创建时冻结的规范语言码 |
-| sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT`; 可为空 |
+| sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`; 可为空 |
 | retryOfTaskId | string | 当前列表重试关联的原任务；非重试为空; 可为空 |
 | retryContext | object | 仅安全完整且授权有效的 FAILED 任务提供重试条件; 可为空 |
 | status | string | 任务状态; 可选值：`QUEUED`, `RUNNING`, `SUCCEEDED`, `EMPTY`, `OVER_LIMIT`, `FAILED` |
@@ -185,7 +185,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/export-task
 | taskId | string | 任务的不透明唯一标识 |
 | dataset | string | 任务数据集; 可选值：`DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | 创建时冻结的规范语言码 |
-| sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT`; 可为空 |
+| sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`; 可为空 |
 | retryOfTaskId | string | 当前列表重试关联的原任务；非重试为空; 可为空 |
 | retryContext | object | 仅安全完整且授权有效的 FAILED 任务提供重试条件; 可为空 |
 | status | string | 任务状态; 可选值：`QUEUED`, `RUNNING`, `SUCCEEDED`, `EMPTY`, `OVER_LIMIT`, `FAILED` |
@@ -244,43 +244,4 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-trade/export-tasks/TASK_D
 
 ## 查询 TWAP 导出历史
 
-向 `GET /openapi/v1/mc-trade/export-tasks` 传入 `source=TWAP`、`accountKind` 和 `accountId`。金库合约同时传 `vaultId`。分页支持 `pageSize`（默认 20，最大 100）和 `cursor`。续页使用相同的账户范围和页大小。
-
-## 下载金库当前仓位
-
-`GET /openapi/v1/mc-trade/trade/positions/current/export` · `READ`
-
-返回 UTF-8 英文 CSV，文件名为 `positions.csv`。
-
-| 参数 | 位置 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- | --- |
-| `vaultId` | query | string | 是 | 当前由你管理的金库 ID。 |
-
-```bash
-curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/positions/current/export" \
-  -H "X-Access-Key: YOUR_ACCESS_KEY" \
-  -H "X-Signature: YOUR_SIGNATURE" \
-  -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "vaultId=VAULT_ID"
-```
-
-## 下载金库当前委托
-
-`GET /openapi/v1/mc-trade/trade/orders/current/export` · `READ`
-
-返回 UTF-8 英文 CSV，文件名为 `current-orders.csv`。
-
-| 参数 | 位置 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- | --- |
-| `vaultId` | query | string | 是 | 当前由你管理的金库 ID。 |
-| `timeZone` | query | string | 否 | IANA 时区，默认 UTC。 |
-
-```bash
-curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/orders/current/export" \
-  -H "X-Access-Key: YOUR_ACCESS_KEY" \
-  -H "X-Signature: YOUR_SIGNATURE" \
-  -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "vaultId=VAULT_ID"
-```
+向 `GET /openapi/v1/mc-trade/export-tasks` 传入 `source=TWAP`、`accountKind` 和 `accountId`。分页支持 `pageSize`（默认 20，最大 100）和 `cursor`。续页使用相同的账户范围和页大小。

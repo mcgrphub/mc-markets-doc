@@ -37,12 +37,14 @@ Annotation definition (for validation only): `com.mc.account.api.openapi.annotat
 
 When Chinese Specs under `openapi/` are updated (or the maintainer confirms they were):
 
+Before importing, compare the latest mc-markets main with the previous publication. Check redirects, feature flags, navigation and retirement tests. Apply confirmed product exclusions to both existing and new operations, including shared modes, before comparing backend candidates with published content. Record the evidence. A backend route or a residual client call alone cannot authorize restoration. Run the visibility tests and verify old URLs, search and machine-readable indexes after deployment. A recurring authorization covers confirmed changes within its scope.
+
 1. **Export** — Maintainer overwrites the latest Chinese Spec into `openapi/mc-*.json`.
 2. **Diff and summarize** — Agent compares Specs and writes a **change summary** before any MDX or navigation edits. The summary must include:
    - **Scope** — which Spec files changed
    - **Path list** by service — added / changed / deleted (note method, path, tag, permission, notable param/schema changes)
    - **External mapping** — Spec tag → glossary external name; mark missing entries as 待确认
-   - **Suggested MDX targets** using target paths even if files do not exist yet (for example `zh/api-reference/account/finance-account.mdx` and its English mirror)
+   - **Suggested MDX targets** using target paths even if files do not exist yet (for example `zh/api-reference/account/fund-account.mdx` and its English mirror)
    - **Glossary updates needed** — new terms, tags, slugs
    - **Risks** — breaking changes, permission changes, renames, description-only diffs
 3. **Confirm** — Do **not** edit MDX or `docs.json` navigation until the user confirms the summary.
@@ -51,7 +53,7 @@ When Chinese Specs under `openapi/` are updated (or the maintainer confirms they
 
 ### Target page split
 
-- **Sidebar (reader-facing):** top-level groups are **行情 / Market data**, **交易 / Trading**, **理财 / Finance** — not Spec service names (Account / Trade / Risk / Aggregator).
+- **Sidebar (reader-facing):** top-level groups are **行情 / Market data**, **交易 / Trading**, **资金 / Funds** — not Spec service names (Account / Trade / Risk / Aggregator).
 - Second-level pages: one page per **external** tag (after glossary internal→external mapping).
 - **File paths:** still `zh/api-reference/{service}/{slug}.mdx` ↔ English mirror without `zh/` (service = account / trade / risk / aggregator). Register pages under the correct sidebar group in `docs.json`; do not move files unless the user asks.
 

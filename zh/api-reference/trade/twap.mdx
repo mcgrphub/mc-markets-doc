@@ -21,15 +21,14 @@ sidebarTitle: "TWAP 分时委托"
 
 `GET /openapi/v1/mc-trade/twap/settings` · `READ`
 
-使用完整交易账户编号查询生效配置。只有金库合约需要提供 `vaultId`。
+使用完整交易账户编号查询生效配置。
 
 ### 请求参数
 
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | 是 | Complete trading account ID. |
-| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
 
 响应 `data`：`TwapSettingsView`。
 
@@ -55,9 +54,8 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/settings" \
 
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | 是 | Complete trading account ID. |
-| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
 | `symbol` | query | string | 是 | Exact trading symbol. |
 | `side` | query | string | 是 | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
 | `totalQuantity` | query | string | 是 | Positive decimal string in asset units. |
@@ -95,9 +93,8 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/preview" \
 
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
-| `accountKind` | body | string | 是 | SPOT/CONTRACT/VAULT_CONTRACT `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | body | string | 是 | SPOT/CONTRACT `SPOT`, `CONTRACT` |
 | `accountId` | body | string | 是 | 实际账户完整字符串 |
-| `vaultId` | body | string | 否 | 仅金库必填，个人禁止提供 |
 | `symbol` | body | string | 是 | 品种 |
 | `side` | body | string | 是 | BUY/SELL `BUY`, `SELL` |
 | `totalQuantity` | body | string | 是 | 正十进制字符串代币总量 |
@@ -133,9 +130,8 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strate
 
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | 是 | Complete trading account ID. |
-| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
 | `clientRequestId` | query | string | 否 | Creation request ID, 1 to 64 characters. |
 | `state` | query | string | 否 | state `CURRENT`, `HISTORY` |
 | `symbol` | query | string | 否 | Exact trading symbol. |
@@ -188,9 +184,8 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies"
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
 | `strategyId` | path | string | 是 | TWAP parent strategy identifier. |
-| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | 是 | Complete trading account ID. |
-| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
 | `current` | query | integer | 否 | Page number. Defaults to 1. |
 | `size` | query | integer | 否 | Page size from 1 to 100. Defaults to 20. |
 
@@ -218,9 +213,8 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies/
 
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | 是 | Complete trading account ID. |
-| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
 | `strategyId` | query | string | 否 | TWAP parent strategy identifier. |
 | `symbol` | query | string | 否 | Exact trading symbol. |
 | `side` | query | string | 否 | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
@@ -255,9 +249,8 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/fills" \
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
 | `strategyId` | path | string | 是 | TWAP parent strategy identifier. |
-| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT`, `VAULT_CONTRACT` |
+| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | 是 | Complete trading account ID. |
-| `vaultId` | query | string | 否 | Required for vault contracts. Omit for personal accounts. |
 
 响应 `data`：`CancelView`。
 
@@ -311,9 +304,8 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
 | --- | --- | --- |
 | `clientRequestId` | string | 原创建意图ID |
 | `strategyId` | string | 母策略ID |
-| `accountKind` | string | SPOT/CONTRACT/VAULT_CONTRACT |
+| `accountKind` | string | SPOT/CONTRACT |
 | `accountId` | string | 实际交易账户完整编号 |
-| `vaultId` | string / null | 金库编号，个人为null |
 | `symbol` | string | 品种 |
 | `side` | string | BUY/SELL |
 | `totalQuantity` | string | 计划代币总量 |
@@ -427,9 +419,8 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
 | --- | --- | --- |
 | `clientRequestId` | string | 原创建意图ID |
 | `strategyId` | string | 母策略ID |
-| `accountKind` | string | SPOT/CONTRACT/VAULT_CONTRACT |
+| `accountKind` | string | SPOT/CONTRACT |
 | `accountId` | string | 实际交易账户完整编号 |
-| `vaultId` | string / null | 金库编号，个人为null |
 | `symbol` | string | 品种 |
 | `side` | string | BUY/SELL |
 | `totalQuantity` | string | 计划代币总量 |

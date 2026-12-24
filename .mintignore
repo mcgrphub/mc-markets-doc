@@ -5,3 +5,12 @@
 # Draft content
 drafts/
 *.draft.mdx
+
+# Maintenance files and archived translations
+docs/
+scripts/
+tests/
+AGENTS.md
+.atlas-analysis.json
+openapi/en/
+glossary.zh-en.md

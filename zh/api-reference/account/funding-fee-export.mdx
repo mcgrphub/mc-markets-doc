@@ -35,7 +35,7 @@ description: "资金费导出公开接口。"
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | taskId | string | 任务 ID |
-| sourceView | string | 原来源 SWAP、SPOT、CONTRACT、PORTFOLIO；旧未知来源为空; 可选值：`SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | 原来源 SWAP、SPOT、CONTRACT、PORTFOLIO；旧未知来源为空; 可选值：`SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | retryOfTaskId | string | 本任务关联的原失败项 ID，资金费及普通创建为空 |
 | retryContext | object | 可重试的原冻结条件；不满足重试条件时明确为 null |
 | dataset | string | FUNDING_FEE_HISTORY、SWAP_HISTORY、BALANCE、FUND_FLOW 或 DEPOSIT_WITHDRAW; 可选值：`FUNDING_FEE_HISTORY`, `SWAP_HISTORY`, `BALANCE`, `FUND_FLOW`, `DEPOSIT_WITHDRAW` |
@@ -108,7 +108,7 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-account/funding-fee-recor
 | from | integer | 是 |  |
 | to | integer | 是 |  |
 | sort | string | 是 | 可选值：`DEAL_TIME_DESC` |
-| sourceView | string | 否 | 可选来源 SPOT、CONTRACT、PORTFOLIO；null 保留旧调用的未知来源语义; 可选值：`SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | 否 | 可选来源 SPOT、CONTRACT、PORTFOLIO；null 保留旧调用的未知来源语义; 可选值：`SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | language | string | 否 |  |
 | timeZone | string | 是 |  |
 
@@ -119,7 +119,7 @@ HTTP `202 Accepted`; 任务异步生成。
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | taskId | string | 任务 ID |
-| sourceView | string | 原来源 SWAP、SPOT、CONTRACT、PORTFOLIO；旧未知来源为空; 可选值：`SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | 原来源 SWAP、SPOT、CONTRACT、PORTFOLIO；旧未知来源为空; 可选值：`SWAP`, `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | retryOfTaskId | string | 本任务关联的原失败项 ID，资金费及普通创建为空 |
 | retryContext | object | 可重试的原冻结条件；不满足重试条件时明确为 null |
 | dataset | string | FUNDING_FEE_HISTORY、SWAP_HISTORY、BALANCE、FUND_FLOW 或 DEPOSIT_WITHDRAW; 可选值：`FUNDING_FEE_HISTORY`, `SWAP_HISTORY`, `BALANCE`, `FUND_FLOW`, `DEPOSIT_WITHDRAW` |
@@ -171,7 +171,6 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/funding-f
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
 | `timeZone` | query | string | 否 | IANA 时区，默认 UTC。 |
-| `vaultId` | query | string | 否 | 当前由你管理的金库 ID。省略时使用本人账户。 |
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/funding-fee-record/history/export" \

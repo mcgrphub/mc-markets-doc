@@ -22,7 +22,7 @@ Paths in this group use the `/openapi/v1/mc-account/` prefix.
 </Note>
 
 <Info>
-  Transaction filter enums: `transactionMethod` accepts `CHAIN_TX`, `USER_TRANSFER`, or `OTHER`. `transactionType` accepts `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `SAFEBOX_TRANSFER_OUT`, `ROLLBACK`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, or `PROMO_REWARD_OUT`.
+  Transaction filter enums: `transactionMethod` accepts `CHAIN_TX`, `USER_TRANSFER`, or `OTHER`. `transactionType` accepts `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `SAFEBOX_TRANSFER_OUT`, `ROLLBACK`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, or `PROMO_REWARD_OUT`.
 </Info>
 
 ---
@@ -49,7 +49,7 @@ Paths in this group use the `/openapi/v1/mc-account/` prefix.
 | network | string | Network Protocol |
 | exchangeSymbolId | string | Target Currency ID |
 | exchangeSymbol | string | Target Currency Name / To |
-| transactionType | string | Transaction type; Allowed values: `NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT`, `TRANSFER_SPOT_TO_USER_VAULT`, `TRANSFER_SPOT_TO_FUND_USER_VAULT_SUBSCRIBE`, `TRANSFER_FUND_TO_USER_VAULT`, `TRANSFER_USER_VAULT_TO_SPOT` |
+| transactionType | string | Transaction type; Allowed values: `NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT` |
 | status | string | Trade Status; Allowed values: `SUCCESS`, `FAIL`, `PENDING` |
 | amount | string | Transaction Amount |
 | amountStr | string | Transaction Amount String |
@@ -72,8 +72,8 @@ Paths in this group use the `/openapi/v1/mc-account/` prefix.
 | rateDisplay | string | Exchange rate display value |
 | txHash | string | On-chain transaction hash |
 | feeSymbol | string | Fee Currency |
-| sourceAccountType | string | Source account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
-| targetAccountType | string | Target account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
+| sourceAccountType | string | Source account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
+| targetAccountType | string | Target account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
 | sourceAccountId | string | Source Account ID |
 | targetAccountId | string | Target Account ID |
 | sourceWalletAddress | string | Source Wallet Address |
@@ -113,7 +113,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | trackingId | string | No | Unique request tracking ID |
 | symbolId | integer | No | Filter by currency ID |
 | exchangeSymbolId | integer | No | Filter by destination currency ID |
-| transactionType | string | No | Transaction type enum; Allowed values: `NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT`, `TRANSFER_SPOT_TO_USER_VAULT`, `TRANSFER_SPOT_TO_FUND_USER_VAULT_SUBSCRIBE`, `TRANSFER_FUND_TO_USER_VAULT`, `TRANSFER_USER_VAULT_TO_SPOT` |
+| transactionType | string | No | Transaction type enum; Allowed values: `NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT` |
 | transactionTypes | array | No | Applies only when transactionType==null |
 | status | string | No | Filter by status: SUCCESS / FAIL / PENDING; Allowed values: `SUCCESS`, `FAIL`, `PENDING` |
 | statuses | array | No | Applies only when status==null |
@@ -147,7 +147,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | network | string | Network Protocol |
 | exchangeSymbolId | string | Target Currency ID |
 | exchangeSymbol | string | Target Currency Name / To |
-| transactionType | string | Transaction type; Allowed values: `NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT`, `TRANSFER_SPOT_TO_USER_VAULT`, `TRANSFER_SPOT_TO_FUND_USER_VAULT_SUBSCRIBE`, `TRANSFER_FUND_TO_USER_VAULT`, `TRANSFER_USER_VAULT_TO_SPOT` |
+| transactionType | string | Transaction type; Allowed values: `NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT` |
 | status | string | Trade Status; Allowed values: `SUCCESS`, `FAIL`, `PENDING` |
 | amount | string | Transaction Amount |
 | amountStr | string | Transaction Amount String |
@@ -170,8 +170,8 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | rateDisplay | string | Exchange rate display value |
 | txHash | string | On-chain transaction hash |
 | feeSymbol | string | Fee Currency |
-| sourceAccountType | string | Source account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
-| targetAccountType | string | Target account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
+| sourceAccountType | string | Source account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
+| targetAccountType | string | Target account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
 | sourceAccountId | string | Source Account ID |
 | targetAccountId | string | Target Account ID |
 | sourceWalletAddress | string | Source Wallet Address |
@@ -256,7 +256,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | trackingId | string | No | Unique request tracking ID |
 | symbolId | integer | No | Filter by currency ID |
 | exchangeSymbolId | integer | No | Filter by destination currency ID |
-| transactionType | string | No | Transaction type enum; Allowed values: `NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT`, `TRANSFER_SPOT_TO_USER_VAULT`, `TRANSFER_SPOT_TO_FUND_USER_VAULT_SUBSCRIBE`, `TRANSFER_FUND_TO_USER_VAULT`, `TRANSFER_USER_VAULT_TO_SPOT` |
+| transactionType | string | No | Transaction type enum; Allowed values: `NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT` |
 | transactionTypes | array | No | Applies only when transactionType==null |
 | status | string | No | Filter by status: SUCCESS / FAIL / PENDING; Allowed values: `SUCCESS`, `FAIL`, `PENDING` |
 | statuses | array | No | Applies only when status==null |
@@ -290,7 +290,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | network | string | Network Protocol |
 | exchangeSymbolId | string | Target Currency ID |
 | exchangeSymbol | string | Target Currency Name / To |
-| transactionType | string | Transaction type; Allowed values: `NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `MLP_DEPOSIT`, `MLP_WITHDRAWAL`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `EARN_DEPOSIT`, `EARN_WITHDRAWAL`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT`, `TRANSFER_SPOT_TO_USER_VAULT`, `TRANSFER_SPOT_TO_FUND_USER_VAULT_SUBSCRIBE`, `TRANSFER_FUND_TO_USER_VAULT`, `TRANSFER_USER_VAULT_TO_SPOT` |
+| transactionType | string | Transaction type; Allowed values: `NEGATIVE_BALANCE_INTEREST`, `RECHARGE`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`, `EXCHANGE`, `SAFEBOX_TRANSFER_IN`, `ROLLBACK`, `SAFEBOX_TRANSFER_OUT`, `ADJUSTMENT_ADD`, `ADJUSTMENT_REDUCE`, `TRANSFER_TRADE_TO_SPOT`, `TRANSFER_SPOT_TO_TRADE`, `PROMO_REWARD_IN`, `PROMO_REWARD_OUT` |
 | status | string | Trade Status; Allowed values: `SUCCESS`, `FAIL`, `PENDING` |
 | amount | string | Transaction Amount |
 | amountStr | string | Transaction Amount String |
@@ -313,8 +313,8 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | rateDisplay | string | Exchange rate display value |
 | txHash | string | On-chain transaction hash |
 | feeSymbol | string | Fee Currency |
-| sourceAccountType | string | Source account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
-| targetAccountType | string | Target account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `MLP_ACCOUNT`, `SPOT_ACCOUNT`, `EARN_ACCOUNT`, `USER_VAULT_CONTRACT_ACCOUNT` |
+| sourceAccountType | string | Source account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
+| targetAccountType | string | Target account type; Allowed values: `FUND_ACCOUNT`, `TRADING_ACCOUNT`, `SAFE_BOX`, `EXTERNAL_ACCOUNT`, `SPOT_ACCOUNT` |
 | sourceAccountId | string | Source Account ID |
 | targetAccountId | string | Target Account ID |
 | sourceWalletAddress | string | Source Wallet Address |

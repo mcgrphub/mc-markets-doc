@@ -12,15 +12,20 @@ SPEC.loader.exec_module(sync)
 
 
 class SyncResponseFieldsTest(unittest.TestCase):
-    def test_finance_holding_keeps_its_record_item_schema(self):
-        specs = sync.load_specs("zh")
-        spec, data = sync.find_data_schema(
-            specs,
-            "GET",
-            "/openapi/v1/mc-account/finance/account/positions/holding",
-        )
-
-        self.assertIsNotNone(spec)
+    def test_paged_response_keeps_its_record_item_schema(self):
+        path = "/example"
+        schema = {"type": "object", "properties": {
+            "records": {"type": "array", "items": {"type": "object", "properties": {
+                "positionId": {"type": "string"},
+                "productCode": {"type": "string"},
+                "couponId": {"type": "string"},
+                "pauseRedeem": {"type": "boolean"},
+            }}}
+        }}
+        response = {"type": "object", "properties": {"data": schema}}
+        ok = {"content": {"application/json": {"schema": response}}}
+        fixture = {"paths": {path: {"get": {"responses": {"200": ok}}}}}
+        spec, data = sync.find_data_schema([fixture], "GET", path)
         self.assertIsNotNone(data)
         rendered = sync.render_response_block(spec, data, "zh")
 
@@ -37,13 +42,15 @@ class SyncResponseFieldsTest(unittest.TestCase):
         self.assertEqual(zh_specs, en_specs)
 
     def test_string_enum_values_are_rendered_with_field_copy(self):
-        specs = sync.load_specs("zh")
-        spec, data = sync.find_data_schema(
-            specs,
-            "GET",
-            "/openapi/v1/mc-account/finance/products/catalog",
-        )
-
+        path = "/example"
+        schema = {"type": "object", "properties": {
+            "productType": {"type": "string", "enum": ["CURRENT", "FIXED"], "description": "类型"}
+        }}
+        response = {"type": "object", "properties": {"data": schema}}
+        ok = {"content": {"application/json": {"schema": response}}}
+        fixture = {"paths": {path: {"get": {"responses": {"200": ok}}}}}
+        spec, data = sync.find_data_schema([fixture], "GET", path)
+        self.assertIsNotNone(data)
         rendered = sync.render_response_block(spec, data, "zh")
 
         self.assertIn("`CURRENT`", rendered)

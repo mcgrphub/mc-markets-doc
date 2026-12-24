@@ -15,7 +15,6 @@ description: "使用当前 MC OpenAPI 接口和 AK/SK v2 签名轮询交易、�
 | 你想检测 | 接口 | 建议起始频率 |
 | --- | --- | --- |
 | 新交易记录 | `POST /openapi/v1/mc-account/transaction/transaction/record/page` | 30–60 秒 |
-| 理财账户变化 | `GET /openapi/v1/mc-account/finance/account/overview` | 60 秒 |
 | 现货持仓变化 | `GET /openapi/v1/mc-account/fund/account/spot-account/positions?spotId=...` | 60–300 秒 |
 | 资金费记录 | `GET /openapi/v1/mc-account/funding-fee-record/page/v2` | 300 秒 |
 | USD 汇率更新 | `GET /openapi/v1/mc-account/exchange-rate/query/usd` | 60–300 秒 |

@@ -330,11 +330,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -349,26 +344,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -479,21 +454,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -1129,11 +1093,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -1148,26 +1107,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -1278,21 +1217,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -1695,11 +1623,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -1714,26 +1637,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -1844,21 +1747,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -2619,11 +2511,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -2638,26 +2525,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -2768,21 +2635,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -3578,11 +3434,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -3597,26 +3448,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -3727,21 +3558,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -4417,11 +4237,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -4436,26 +4251,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -4566,21 +4361,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -5078,11 +4862,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -5097,26 +4876,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -5227,21 +4986,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -5744,11 +5492,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -5763,26 +5506,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -5893,21 +5616,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -6388,11 +6100,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -6407,26 +6114,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -6537,21 +6224,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -6987,11 +6663,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -7006,26 +6677,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -7136,21 +6787,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -7558,11 +7198,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -7577,26 +7212,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -7707,21 +7322,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -9218,11 +8822,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -9237,26 +8836,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -9367,21 +8946,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -9786,11 +9354,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -9805,26 +9368,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -9935,21 +9478,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -10494,11 +10026,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -10513,26 +10040,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -10643,21 +10150,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -11297,11 +10793,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -11316,26 +10807,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -11446,21 +10917,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -11606,12 +11066,11 @@
                       },
                       "sourceView": {
                         "type": "string",
-                        "description": "来源列表：SPOT、CONTRACT、PORTFOLIO、VAULT；旧调用可不传",
+                        "description": "来源列表：SPOT、CONTRACT、PORTFOLIO；旧调用可不传",
                         "enum": [
                           "SPOT",
                           "CONTRACT",
-                          "PORTFOLIO",
-                          "VAULT"
+                          "PORTFOLIO"
                         ],
                         "nullable": true
                       },
@@ -11709,16 +11168,11 @@
                         "type": "string",
                         "enum": [
                           "SPOT",
-                          "CONTRACT",
-                          "VAULT_CONTRACT"
+                          "CONTRACT"
                         ]
                       },
                       "accountId": {
                         "type": "string"
-                      },
-                      "vaultId": {
-                        "type": "string",
-                        "description": "仅金库合约必传，个人账户不传。"
                       },
                       "clientRequestId": {
                         "type": "string",
@@ -12068,11 +11522,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -12087,26 +11536,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -12217,21 +11646,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -12311,8 +11729,7 @@
                           "enum": [
                             "SPOT",
                             "CONTRACT",
-                            "PORTFOLIO",
-                            "VAULT"
+                            "PORTFOLIO"
                           ],
                           "nullable": true
                         },
@@ -12464,8 +11881,7 @@
               "type": "string",
               "enum": [
                 "SPOT",
-                "CONTRACT",
-                "VAULT_CONTRACT"
+                "CONTRACT"
               ]
             }
           },
@@ -12475,15 +11891,6 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "vaultId",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "仅金库合约必传，个人账户不传。"
             }
           }
         ],
@@ -12741,11 +12148,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -12760,26 +12162,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -12890,21 +12272,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -12984,8 +12355,7 @@
                           "enum": [
                             "SPOT",
                             "CONTRACT",
-                            "PORTFOLIO",
-                            "VAULT"
+                            "PORTFOLIO"
                           ],
                           "nullable": true
                         },
@@ -13167,8 +12537,7 @@
               "type": "string",
               "enum": [
                 "SPOT",
-                "CONTRACT",
-                "VAULT_CONTRACT"
+                "CONTRACT"
               ]
             }
           },
@@ -13178,15 +12547,6 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "vaultId",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "仅金库合约必传，个人账户不传。"
             }
           }
         ],
@@ -13306,8 +12666,7 @@
               "enum": [
                 "SPOT",
                 "CONTRACT",
-                "PORTFOLIO",
-                "VAULT"
+                "PORTFOLIO"
               ],
               "description": "隔离查询的来源：SPOT、CONTRACT、PORTFOLIO"
             }
@@ -13342,8 +12701,7 @@
               "type": "string",
               "enum": [
                 "SPOT",
-                "CONTRACT",
-                "VAULT_CONTRACT"
+                "CONTRACT"
               ]
             }
           },
@@ -13353,15 +12711,6 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "vaultId",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "仅金库合约必传，个人账户不传。"
             }
           }
         ],
@@ -13619,11 +12968,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -13638,26 +12982,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -13768,21 +13092,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -13869,8 +13182,7 @@
                                 "enum": [
                                   "SPOT",
                                   "CONTRACT",
-                                  "PORTFOLIO",
-                                  "VAULT"
+                                  "PORTFOLIO"
                                 ],
                                 "nullable": true
                               },
@@ -14068,12 +13380,11 @@
                   },
                   "sourceView": {
                     "type": "string",
-                    "description": "SPOT、CONTRACT、PORTFOLIO、VAULT；仓位不允许 SPOT",
+                    "description": "SPOT、CONTRACT、PORTFOLIO；仓位不允许 SPOT",
                     "enum": [
                       "SPOT",
                       "CONTRACT",
-                      "PORTFOLIO",
-                      "VAULT"
+                      "PORTFOLIO"
                     ]
                   },
                   "filters": {
@@ -14412,11 +13723,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -14431,26 +13737,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -14561,21 +13847,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -14655,8 +13930,7 @@
                           "enum": [
                             "SPOT",
                             "CONTRACT",
-                            "PORTFOLIO",
-                            "VAULT"
+                            "PORTFOLIO"
                           ],
                           "nullable": true
                         },
@@ -15044,11 +14318,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -15063,26 +14332,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -15193,21 +14442,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -15287,8 +14525,7 @@
                           "enum": [
                             "SPOT",
                             "CONTRACT",
-                            "PORTFOLIO",
-                            "VAULT"
+                            "PORTFOLIO"
                           ],
                           "nullable": true
                         },
@@ -15544,12 +14781,11 @@
                   },
                   "sourceView": {
                     "type": "string",
-                    "description": "来源列表：SPOT、CONTRACT、PORTFOLIO、VAULT；旧调用可不传",
+                    "description": "来源列表：SPOT、CONTRACT、PORTFOLIO；旧调用可不传",
                     "enum": [
                       "SPOT",
                       "CONTRACT",
-                      "PORTFOLIO",
-                      "VAULT"
+                      "PORTFOLIO"
                     ],
                     "nullable": true
                   },
@@ -15900,11 +15136,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -15919,26 +15150,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -16049,21 +15260,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -16143,8 +15343,7 @@
                           "enum": [
                             "SPOT",
                             "CONTRACT",
-                            "PORTFOLIO",
-                            "VAULT"
+                            "PORTFOLIO"
                           ],
                           "nullable": true
                         },
@@ -16532,11 +15731,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -16551,26 +15745,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -16681,21 +15855,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -16775,8 +15938,7 @@
                           "enum": [
                             "SPOT",
                             "CONTRACT",
-                            "PORTFOLIO",
-                            "VAULT"
+                            "PORTFOLIO"
                           ],
                           "nullable": true
                         },
@@ -17305,11 +16467,6 @@
                         "USER_WALLET_CONFIG_DELETE_FAILED",
                         "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
                         "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-                        "MLP_CONFIG_NOT_FOUND",
-                        "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-                        "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-                        "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-                        "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
                         "TICKET_NOT_EXIST",
                         "TICKET_PENDING_EXISTS",
                         "TICKET_CLOSED_CANNOT_SEND",
@@ -17324,26 +16481,6 @@
                         "POINTS_INDICATOR_NOT_ALLOWED_FOR_LEVEL",
                         "POINTS_BUSINESS_LINE_REQUIRED",
                         "POINTS_RANK_PERIOD_INVALID",
-                        "USER_VAULT_NOT_FOUND",
-                        "USER_VAULT_STATUS_INVALID",
-                        "USER_VAULT_NOT_OWNER",
-                        "USER_VAULT_NAV_NOT_PUBLISHED",
-                        "USER_VAULT_CONTRACT_POOL_INSUFFICIENT",
-                        "USER_VAULT_TRANSFER_TO_PERSONAL_FORBIDDEN",
-                        "USER_VAULT_FROZEN",
-                        "USER_VAULT_ALREADY_EXISTS",
-                        "USER_VAULT_SEED_INVALID",
-                        "USER_VAULT_SEED_TRANSFER_FAILED",
-                        "USER_VAULT_FEE_INVALID",
-                        "USER_VAULT_HOLDING_INSUFFICIENT",
-                        "USER_VAULT_AUM_CAP_EXCEEDED",
-                        "USER_VAULT_OPEN_POSITION_EXISTS",
-                        "USER_VAULT_SUBSCRIBE_EXCEEDS_POOL_CAP",
-                        "USER_VAULT_MANAGER_DILUTION_TOO_LOW",
-                        "USER_VAULT_MANAGER_REDEEM_FORBIDDEN",
-                        "USER_VAULT_MANAGER_SUBSCRIBE_FORBIDDEN",
-                        "USER_VAULT_CAPITAL_INJECTION_FAILED",
-                        "FINANCE_COUPON_QUOTE_UNAVAILABLE",
                         "ORDER_OPERATION_FAILED",
                         "ORDER_SELL_NOT_SUPPORTED",
                         "TP_SL_NOT_SUPPORTED",
@@ -17454,21 +16591,10 @@
                         "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
                         "PROMOTION_POOL_SUMMARY_FROZEN",
                         "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-                        "PROMOTION_WEALTH_PRODUCT_INVALID",
                         "PROMOTION_RELEASE_SYMBOL_INVALID",
                         "PROMOTION_TRADE_SYMBOL_INVALID",
-                        "PROMOTION_INTEREST_COUPON_NOT_USABLE",
-                        "PROMOTION_INTEREST_COUPON_ALREADY_BOUND",
                         "PROMOTION_SCHEME_BUDGET_RESERVED_CONFLICT",
                         "PROMOTION_SCHEME_BUDGET_BELOW_COMMITTED",
-                        "REWARD_VAULT_PARAM_ERROR",
-                        "REWARD_VAULT_IDEMPOTENCY_KEY_REQUIRED",
-                        "REWARD_VAULT_POCKET_INVALID",
-                        "REWARD_VAULT_REWARD_IN_USE",
-                        "REWARD_VAULT_PERIOD_NOT_FOUND",
-                        "REWARD_VAULT_CLAIM_NOT_AVAILABLE",
-                        "REWARD_VAULT_PERIOD_SETTLED",
-                        "REWARD_VAULT_ONLINE_CONFLICT",
                         "RISK_CONFIG_API_DEPRECATED",
                         "CONFIG_APPROVAL_NO_CHANGE",
                         "CONFIG_APPROVAL_IN_PROGRESS",
@@ -17860,7 +16986,7 @@
           "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/RfqController.java",
           "line": 37
         },
-        "description": "提交相同请求时复用原 `Idempotency-Key`。金库账户必须传 `vaultId`，个人账户不得传入。仅合约可传止盈止损。`previousQuoteId` 用于对同一订单意图重新报价。",
+        "description": "提交相同请求时复用原 `Idempotency-Key`。仅合约可传止盈止损。`previousQuoteId` 用于对同一订单意图重新报价。",
         "security": [
           {
             "McAccessKey": [],
@@ -18264,8 +17390,7 @@
               "type": "string",
               "enum": [
                 "SPOT",
-                "CONTRACT",
-                "VAULT_CONTRACT"
+                "CONTRACT"
               ]
             }
           },
@@ -18273,14 +17398,6 @@
             "name": "accountId",
             "in": "query",
             "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "vaultId",
-            "in": "query",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -18332,7 +17449,7 @@
           "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/TwapController.java",
           "line": 36
         },
-        "description": "使用完整交易账户编号查询生效配置。只有金库合约需要提供 `vaultId`。",
+        "description": "使用完整交易账户编号查询生效配置。",
         "security": [
           {
             "McAccessKey": [],
@@ -18357,8 +17474,7 @@
               "type": "string",
               "enum": [
                 "SPOT",
-                "CONTRACT",
-                "VAULT_CONTRACT"
+                "CONTRACT"
               ]
             }
           },
@@ -18366,14 +17482,6 @@
             "name": "accountId",
             "in": "query",
             "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "vaultId",
-            "in": "query",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -18591,8 +17699,7 @@
               "type": "string",
               "enum": [
                 "SPOT",
-                "CONTRACT",
-                "VAULT_CONTRACT"
+                "CONTRACT"
               ]
             }
           },
@@ -18600,14 +17707,6 @@
             "name": "accountId",
             "in": "query",
             "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "vaultId",
-            "in": "query",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -18808,8 +17907,7 @@
               "type": "string",
               "enum": [
                 "SPOT",
-                "CONTRACT",
-                "VAULT_CONTRACT"
+                "CONTRACT"
               ]
             }
           },
@@ -18817,14 +17915,6 @@
             "name": "accountId",
             "in": "query",
             "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "vaultId",
-            "in": "query",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -18922,8 +18012,7 @@
               "type": "string",
               "enum": [
                 "SPOT",
-                "CONTRACT",
-                "VAULT_CONTRACT"
+                "CONTRACT"
               ]
             }
           },
@@ -18931,14 +18020,6 @@
             "name": "accountId",
             "in": "query",
             "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "vaultId",
-            "in": "query",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -19104,8 +18185,7 @@
               "type": "string",
               "enum": [
                 "SPOT",
-                "CONTRACT",
-                "VAULT_CONTRACT"
+                "CONTRACT"
               ]
             }
           },
@@ -19113,14 +18193,6 @@
             "name": "accountId",
             "in": "query",
             "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "vaultId",
-            "in": "query",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -19196,7 +18268,7 @@
             "name": "type",
             "in": "query",
             "required": false,
-            "description": "本人账户类型。传入金库时使用金库合约账户。",
+            "description": "本人账户类型。",
             "schema": {
               "type": "string",
               "default": "SPOT_CONTRACT",
@@ -19225,15 +18297,6 @@
             "schema": {
               "type": "string",
               "default": "UTC"
-            }
-          },
-          {
-            "name": "vaultId",
-            "in": "query",
-            "required": false,
-            "description": "当前由你管理的金库 ID。省略时使用本人账户。",
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -19291,7 +18354,7 @@
             "name": "type",
             "in": "query",
             "required": false,
-            "description": "本人账户类型。传入金库时使用金库合约账户。",
+            "description": "本人账户类型。",
             "schema": {
               "type": "string",
               "default": "SPOT_CONTRACT",
@@ -19336,15 +18399,6 @@
               "type": "string",
               "default": "UTC"
             }
-          },
-          {
-            "name": "vaultId",
-            "in": "query",
-            "required": false,
-            "description": "当前由你管理的金库 ID。省略时使用本人账户。",
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -19353,136 +18407,6 @@
             "headers": {
               "Content-Disposition": {
                 "description": "下载文件名为 order-history.csv。",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "example": "no-store"
-                }
-              }
-            },
-            "content": {
-              "text/csv": {
-                "schema": {
-                  "type": "string",
-                  "format": "binary"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "请求参数无效。"
-          }
-        },
-        "security": [
-          {
-            "McAccessKey": [],
-            "McSignature": [],
-            "McTimestamp": [],
-            "McNonce": []
-          }
-        ],
-        "x-openapi-permission": "READ"
-      }
-    },
-    "/openapi/v1/mc-trade/trade/positions/current/export": {
-      "get": {
-        "summary": "下载金库当前仓位",
-        "operationId": "exportCurrentVaultPositions",
-        "tags": [
-          "导出历史"
-        ],
-        "description": "直接返回英文 CSV。需要当前由你管理的金库 ID。",
-        "parameters": [
-          {
-            "name": "vaultId",
-            "in": "query",
-            "required": true,
-            "description": "当前由你管理的金库 ID。",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "CSV 文件",
-            "headers": {
-              "Content-Disposition": {
-                "description": "下载文件名为 positions.csv。",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "example": "no-store"
-                }
-              }
-            },
-            "content": {
-              "text/csv": {
-                "schema": {
-                  "type": "string",
-                  "format": "binary"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "请求参数无效。"
-          }
-        },
-        "security": [
-          {
-            "McAccessKey": [],
-            "McSignature": [],
-            "McTimestamp": [],
-            "McNonce": []
-          }
-        ],
-        "x-openapi-permission": "READ"
-      }
-    },
-    "/openapi/v1/mc-trade/trade/orders/current/export": {
-      "get": {
-        "summary": "下载金库当前委托",
-        "operationId": "exportCurrentVaultOrders",
-        "tags": [
-          "导出历史"
-        ],
-        "description": "直接返回英文 CSV。需要当前由你管理的金库 ID。",
-        "parameters": [
-          {
-            "name": "vaultId",
-            "in": "query",
-            "required": true,
-            "description": "当前由你管理的金库 ID。",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "timeZone",
-            "in": "query",
-            "required": false,
-            "description": "IANA 时区，默认 UTC。",
-            "schema": {
-              "type": "string",
-              "default": "UTC"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "CSV 文件",
-            "headers": {
-              "Content-Disposition": {
-                "description": "下载文件名为 current-orders.csv。",
                 "schema": {
                   "type": "string"
                 }
@@ -19847,11 +18771,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -19961,7 +18880,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -21223,11 +20141,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -21337,7 +20250,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -23328,11 +22240,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -23442,7 +22349,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -23710,11 +22616,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -23824,7 +22725,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -24460,11 +23360,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -24574,7 +23469,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -25292,11 +24186,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -25406,7 +24295,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -26027,11 +24915,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -26141,7 +25024,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -26694,11 +25576,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -26808,7 +25685,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -27339,11 +26215,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -27453,7 +26324,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -27866,11 +26736,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -27980,7 +26845,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -28303,11 +27167,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -28417,7 +27276,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -28965,11 +27823,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -29079,7 +27932,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -29366,11 +28218,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -29480,7 +28327,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -29767,11 +28613,6 @@
               "USER_WALLET_CONFIG_DELETE_FAILED",
               "BACK_OFFICE_CONFIG_INVALID_SYMBOL",
               "BACK_OFFICE_CHAIN_CONFIG_ALREADY_EXIST",
-              "MLP_CONFIG_NOT_FOUND",
-              "MLP_INTEGRAL_TIER_CONFIG_DUPLICATE",
-              "MLP_INTEGRAL_TIER_CONFIG_EMPTY",
-              "MLP_INTEGRAL_TIER_CONFIG_INVALID",
-              "MLP_INTEGRAL_TIER_CONFIG_FORMAT_ERROR",
               "TICKET_NOT_EXIST",
               "TICKET_PENDING_EXISTS",
               "TICKET_CLOSED_CANNOT_SEND",
@@ -29881,7 +28722,6 @@
               "PROMOTION_SCHEME_INVENTORY_INSUFFICIENT",
               "PROMOTION_POOL_SUMMARY_FROZEN",
               "PROMOTION_DISPATCH_DUPLICATE_PENDING",
-              "PROMOTION_WEALTH_PRODUCT_INVALID",
               "PROMOTION_RELEASE_SYMBOL_INVALID",
               "PROMOTION_TRADE_SYMBOL_INVALID"
             ]
@@ -29985,18 +28825,13 @@
             "type": "string",
             "enum": [
               "SPOT",
-              "PERSONAL_CONTRACT",
-              "VAULT_CONTRACT"
+              "PERSONAL_CONTRACT"
             ],
-            "description": "SPOT/PERSONAL_CONTRACT/VAULT_CONTRACT"
+            "description": "SPOT/PERSONAL_CONTRACT"
           },
           "login": {
             "type": "string",
             "description": "待核对执行账户"
-          },
-          "vaultId": {
-            "type": "string",
-            "description": "仅金库必填；其他账户禁止出现"
           },
           "symbol": {
             "type": "string",
@@ -30052,19 +28887,13 @@
             "type": "string",
             "enum": [
               "SPOT",
-              "PERSONAL_CONTRACT",
-              "VAULT_CONTRACT"
+              "PERSONAL_CONTRACT"
             ],
-            "description": "SPOT现货/PERSONAL_CONTRACT个人合约/VAULT_CONTRACT金库合约"
+            "description": "SPOT现货/PERSONAL_CONTRACT个人合约"
           },
           "login": {
             "type": "string",
             "description": "已绑定执行账户"
-          },
-          "vaultId": {
-            "type": "string",
-            "description": "非金库为null",
-            "nullable": true
           },
           "symbol": {
             "type": "string",
@@ -30183,7 +29012,6 @@
           "quoteId",
           "accountKind",
           "login",
-          "vaultId",
           "symbol",
           "side",
           "volumeExt",
@@ -30402,16 +29230,11 @@
           },
           "accountKind": {
             "type": "string",
-            "description": "SPOT/CONTRACT/VAULT_CONTRACT"
+            "description": "SPOT/CONTRACT"
           },
           "accountId": {
             "type": "string",
             "description": "实际交易账户完整编号"
-          },
-          "vaultId": {
-            "type": "string",
-            "description": "金库编号，个人为null",
-            "nullable": true
           },
           "symbol": {
             "type": "string",
@@ -30543,20 +29366,15 @@
         "properties": {
           "accountKind": {
             "type": "string",
-            "description": "SPOT/CONTRACT/VAULT_CONTRACT",
+            "description": "SPOT/CONTRACT",
             "enum": [
               "SPOT",
-              "CONTRACT",
-              "VAULT_CONTRACT"
+              "CONTRACT"
             ]
           },
           "accountId": {
             "type": "string",
             "description": "实际账户完整字符串"
-          },
-          "vaultId": {
-            "type": "string",
-            "description": "仅金库必填，个人禁止提供"
           },
           "symbol": {
             "type": "string",
@@ -30921,16 +29739,11 @@
           },
           "accountKind": {
             "type": "string",
-            "description": "SPOT/CONTRACT/VAULT_CONTRACT"
+            "description": "SPOT/CONTRACT"
           },
           "accountId": {
             "type": "string",
             "description": "实际交易账户完整编号"
-          },
-          "vaultId": {
-            "type": "string",
-            "description": "金库编号，个人为null",
-            "nullable": true
           },
           "symbol": {
             "type": "string",

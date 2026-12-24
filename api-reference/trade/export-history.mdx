@@ -30,7 +30,7 @@ Sign authenticated requests with AK/SK as described in [Authentication](/authent
 | --- | --- | --- | --- |
 | pageSize | integer | No | Page size; maximum 100 |
 | dataset | string | No | Dataset filter; must be supplied together with sourceView; Allowed values: `DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
-| sourceView | string | No | Source filter: SPOT, CONTRACT, or PORTFOLIO; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | No | Source filter: SPOT, CONTRACT, or PORTFOLIO; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | cursor | string | No | Server-signed cursor for an immutable snapshot; Max length: 2048 |
 
 ### Response `data` fields
@@ -51,7 +51,7 @@ Sign authenticated requests with AK/SK as described in [Authentication](/authent
 | taskId | string | Opaque unique task identifier |
 | dataset | string | Task dataset; Allowed values: `DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | Normalized language code fixed at creation |
-| sourceView | string | Original source: SPOT, CONTRACT, or PORTFOLIO; may be empty for older tasks; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT`; Nullable |
+| sourceView | string | Original source: SPOT, CONTRACT, or PORTFOLIO; may be empty for older tasks; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO`; Nullable |
 | retryOfTaskId | string | Original task associated with this retry; empty for non-retry tasks; Nullable |
 | retryContext | object | Retry conditions are provided only for complete, authorized FAILED tasks that are safe to retry; Nullable |
 | status | string | Task status; Allowed values: `QUEUED`, `RUNNING`, `SUCCEEDED`, `EMPTY`, `OVER_LIMIT`, `FAILED` |
@@ -98,7 +98,7 @@ Current-list creation supports only `POSITION_CURRENT` and `ORDER_CURRENT`, not 
 | --- | --- | --- | --- |
 | clientRequestId | string | Yes | Idempotency identifier with 1 to 64 printable characters after trimming |
 | dataset | string | Yes | POSITION_CURRENT for positions; ORDER_CURRENT for pending orders; Allowed values: `POSITION_CURRENT`, `ORDER_CURRENT` |
-| sourceView | string | Yes | SPOT, CONTRACT, PORTFOLIO, or VAULT; positions do not support SPOT; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT` |
+| sourceView | string | Yes | SPOT, CONTRACT, PORTFOLIO; positions do not support SPOT; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO` |
 | filters | object | Yes | Positions: login, symbol, positionType, direction. Pending orders: accounts or legacy login, symbol, direction |
 | sort | object | No | Optional sorting from the allowed fields |
 | language | string | No | Language tag normalized by the shared CSV catalog; nullable |
@@ -122,7 +122,7 @@ HTTP `202 Accepted`; The task is generated asynchronously.
 | taskId | string | Opaque unique task identifier |
 | dataset | string | Task dataset; Allowed values: `DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | Normalized language code fixed at creation |
-| sourceView | string | Original source: SPOT, CONTRACT, or PORTFOLIO; may be empty for older tasks; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT`; Nullable |
+| sourceView | string | Original source: SPOT, CONTRACT, or PORTFOLIO; may be empty for older tasks; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO`; Nullable |
 | retryOfTaskId | string | Original task associated with this retry; empty for non-retry tasks; Nullable |
 | retryContext | object | Retry conditions are provided only for complete, authorized FAILED tasks that are safe to retry; Nullable |
 | status | string | Task status; Allowed values: `QUEUED`, `RUNNING`, `SUCCEEDED`, `EMPTY`, `OVER_LIMIT`, `FAILED` |
@@ -185,7 +185,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/export-task
 | taskId | string | Opaque unique task identifier |
 | dataset | string | Task dataset; Allowed values: `DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | Normalized language code fixed at creation |
-| sourceView | string | Original source: SPOT, CONTRACT, or PORTFOLIO; may be empty for older tasks; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO`, `VAULT`; Nullable |
+| sourceView | string | Original source: SPOT, CONTRACT, or PORTFOLIO; may be empty for older tasks; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO`; Nullable |
 | retryOfTaskId | string | Original task associated with this retry; empty for non-retry tasks; Nullable |
 | retryContext | object | Retry conditions are provided only for complete, authorized FAILED tasks that are safe to retry; Nullable |
 | status | string | Task status; Allowed values: `QUEUED`, `RUNNING`, `SUCCEEDED`, `EMPTY`, `OVER_LIMIT`, `FAILED` |
@@ -244,43 +244,4 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-trade/export-tasks/TASK_D
 
 ## List TWAP export history
 
-Send `source=TWAP`, `accountKind` and `accountId` to `GET /openapi/v1/mc-trade/export-tasks`. Vault contracts also require `vaultId`. Use `pageSize` (default 20, maximum 100) and `cursor` for pagination. Keep the account scope and page size when fetching the next page.
-
-## Download current vault positions
-
-`GET /openapi/v1/mc-trade/trade/positions/current/export` · `READ`
-
-Returns a UTF-8 English CSV named `positions.csv`.
-
-| Parameter | Location | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `vaultId` | query | string | Yes | ID of the vault you currently manage. |
-
-```bash
-curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/positions/current/export" \
-  -H "X-Access-Key: YOUR_ACCESS_KEY" \
-  -H "X-Signature: YOUR_SIGNATURE" \
-  -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "vaultId=VAULT_ID"
-```
-
-## Download current vault orders
-
-`GET /openapi/v1/mc-trade/trade/orders/current/export` · `READ`
-
-Returns a UTF-8 English CSV named `current-orders.csv`.
-
-| Parameter | Location | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `vaultId` | query | string | Yes | ID of the vault you currently manage. |
-| `timeZone` | query | string | No | IANA time zone. Defaults to UTC. |
-
-```bash
-curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/orders/current/export" \
-  -H "X-Access-Key: YOUR_ACCESS_KEY" \
-  -H "X-Signature: YOUR_SIGNATURE" \
-  -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "vaultId=VAULT_ID"
-```
+Send `source=TWAP`, `accountKind` and `accountId` to `GET /openapi/v1/mc-trade/export-tasks`. Use `pageSize` (default 20, maximum 100) and `cursor` for pagination. Keep the account scope and page size when fetching the next page.

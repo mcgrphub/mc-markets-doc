@@ -202,12 +202,12 @@ x-access-key=AK0000000000000000&x-nonce=00000000-0000-4000-8000-000000000000&x-t
 
 ### Example 2: GET with query
 
-Use the same fictional credentials, timestamp, and nonce as example 3. The URI is `/openapi/v1/mc-account/finance/products/catalog`, and the logical query is `type=CURRENT`:
+Use the same fictional credentials, timestamp, and nonce as example 3. The URI is `/openapi/v1/mc-account/fund/account/spot-account/positions`, and the logical query is `spotId=SPOT-DEMO-001`:
 
 ```text
 GET
-/openapi/v1/mc-account/finance/products/catalog
-type=CURRENT
+/openapi/v1/mc-account/fund/account/spot-account/positions
+spotId=SPOT-DEMO-001
 x-access-key=AK0000000000000000&x-nonce=00000000-0000-4000-8000-000000000000&x-timestamp=1720500000123
 1720500000123
 00000000-0000-4000-8000-000000000000
@@ -217,7 +217,7 @@ x-access-key=AK0000000000000000&x-nonce=00000000-0000-4000-8000-000000000000&x-t
 Signing with `SK0000000000000000000000000000000000000000000` must produce this standard Base64 value:
 
 ```text
-PQSrUTpUsOO5lfGDrf7zCsIiaT2um2tqefV4vIA4CAU=
++HhNDjK9u11NxKi3jLl5yPkPM1BtWalavqjN2aDGrxs=
 ```
 
 ### Example 3: POST path B (with body)
