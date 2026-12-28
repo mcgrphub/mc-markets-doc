@@ -61,7 +61,7 @@ description: "交易相关 OpenAPI 接口。"
 | feeDisplay | string | 手续费展示值 |
 | createTime | string | 交易开始时间 |
 | finishTime | string | 交易完成时间 |
-| failureReason | string | 失败原因说明 |
+| failureReason | string | 失败原因。状态为 PENDING 且划转回执待复核时不展示内部原因。 |
 | errorCode | string | 失败错误码 |
 | errorCodeKey | string | 稳定业务错误键；负结余转出为TRANSFER_OUT_FORBIDDEN_NEGATIVE_BALANCE，其它已知码沿用ExceptionTypeEnum名称，未知码为空 |
 | hourBucketSeconds | string | 负结余利息的计息整点，Unix秒UTC epoch；其它类型为空 |
@@ -159,7 +159,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | feeDisplay | string | 手续费展示值 |
 | createTime | string | 交易开始时间 |
 | finishTime | string | 交易完成时间 |
-| failureReason | string | 失败原因说明 |
+| failureReason | string | 失败原因。状态为 PENDING 且划转回执待复核时不展示内部原因。 |
 | errorCode | string | 失败错误码 |
 | errorCodeKey | string | 稳定业务错误键；负结余转出为TRANSFER_OUT_FORBIDDEN_NEGATIVE_BALANCE，其它已知码沿用ExceptionTypeEnum名称，未知码为空 |
 | hourBucketSeconds | string | 负结余利息的计息整点，Unix秒UTC epoch；其它类型为空 |
@@ -212,6 +212,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | trackingId | string | 否 | 用于跟踪请求的唯一标识 |
+| clientRequestId | string | 否 | 网络重试时复用原编号。同一业务线、用户和操作在 60 秒内拒绝重复编号。省略或留空时跳过检查。重复提交被拒绝不代表首次请求已成功。 |
 | symbol | string | 是 | 如 BTC/USDT |
 | exchangeSymbol | string | 是 | 如 BTC/USDT |
 | amount | number | 是 | 兑换金额/兑换币种的数量; 最小值: 1e-08 |
@@ -232,6 +233,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
   -H "Content-Type: application/json" \
   -d '{
   "trackingId": "exchange-demo-001",
+  "clientRequestId": "exchange-request-001",
   "symbol": "BTC",
   "exchangeSymbol": "USDT",
   "amount": 0.01,
@@ -302,7 +304,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
 | feeDisplay | string | 手续费展示值 |
 | createTime | string | 交易开始时间 |
 | finishTime | string | 交易完成时间 |
-| failureReason | string | 失败原因说明 |
+| failureReason | string | 失败原因。状态为 PENDING 且划转回执待复核时不展示内部原因。 |
 | errorCode | string | 失败错误码 |
 | errorCodeKey | string | 稳定业务错误键；负结余转出为TRANSFER_OUT_FORBIDDEN_NEGATIVE_BALANCE，其它已知码沿用ExceptionTypeEnum名称，未知码为空 |
 | hourBucketSeconds | string | 负结余利息的计息整点，Unix秒UTC epoch；其它类型为空 |

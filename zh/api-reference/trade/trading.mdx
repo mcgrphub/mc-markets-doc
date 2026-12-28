@@ -258,7 +258,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 
 不存在的 `symbol` 可能不出现在响应数组中；如果返回占位项，其 `mt5` 和 `risk` 为 `null`。客户端必须同时兼容这两种情况，并将其都视为未找到配置。
 
-`risk.openAllowed` 和 `risk.closeAllowed` 返回批准配置中的值。品种下架后仍保留这些值，不能用它们单独判断订单是否会被接受。
+`risk.commonOpenAllowed` 和 `risk.commonCloseAllowed` 表示共用配置。服务开启 RFQ 且该品种满足询价条件时，`risk.openAllowed` 和 `risk.closeAllowed` 均为 true。不能单凭这两个值判断订单是否会被接受。服务关闭 RFQ 时，从 `rfqSupported` 到 `protectionDeviationPercent` 的六个 RFQ 字段均为 null。
 
 ### 查询 / 路径参数
 
@@ -447,8 +447,16 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 | id | string | 配置ID |
 | symbol | string | 交易品种标识 |
 | version | integer | 配置版本 |
-| openAllowed | boolean | 批准配置是否允许开仓；品种下架时仍保留配置值。 |
-| closeAllowed | boolean | 批准配置是否允许平仓；品种下架时仍保留配置值。 |
+| openAllowed | boolean | 汇总开仓状态 |
+| closeAllowed | boolean | 汇总平仓状态 |
+| commonOpenAllowed | boolean | 共用开仓批准值 |
+| commonCloseAllowed | boolean | 共用平仓批准值 |
+| rfqSupported | boolean | 是否支持RFQ |
+| rfqOpenRatioPct | number | RFQ开仓比例（百分数） |
+| notionalThresholdUsdc | string | USDC名义金额门槛 |
+| extraFeeRatePercent | string | 额外费率（百分数） |
+| quoteValiditySeconds | integer | 报价有效秒数 |
+| protectionDeviationPercent | string | 保护偏差（百分数） |
 | restrictionVersion | integer (int64) | 非负的开平仓限制版本，独立于配置 `version`。 |
 | restrictionEffectiveAtMs | integer (int64) 或 `null` | 限制生效的 UTC epoch 毫秒时间；初始化且尚无生效事件时为 `null`。 |
 | longAnnualRate | string | 多头年化费率 |

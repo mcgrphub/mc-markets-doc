@@ -29,6 +29,7 @@ Use the complete trading account ID.
 | --- | --- | --- | --- | --- |
 | `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | Yes | Complete trading account ID. |
+| `symbol` | query | string | No | Exact symbol, for example `BTCUSDC`. Omit to read the legacy settings. |
 
 Response `data`: `TwapSettingsView`.
 
@@ -41,7 +42,8 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/settings" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE" \
   --data-urlencode "accountKind=SPOT" \
-  --data-urlencode "accountId=10000001"
+  --data-urlencode "accountId=10000001" \
+  --data-urlencode "symbol=BTCUSDC"
 ```
 
 ## Preview a TWAP plan
@@ -124,14 +126,14 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strate
 
 `GET /openapi/v1/mc-trade/twap/strategies` · `READ`
 
-With `clientRequestId`, look up just that creation request and omit list filters. The outcome is `NOT_FOUND`, `PROCESSING`, `CREATED` or `REJECTED`. Without the ID, supply `state` to receive a paginated list. Use `status`, `from` and `to` with `HISTORY`.
+With `clientRequestId`, look up just that creation request and omit list filters. The outcome is `NOT_FOUND`, `PROCESSING`, `CREATED` or `REJECTED`. Without the ID, supply `state` to receive a paginated list. Use `status`, `from` and `to` with `HISTORY`. Lists combine linked spot and contract accounts. Set `positionType` to return contract results only.
 
 ### Request parameters
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
-| `accountId` | query | string | Yes | Complete trading account ID. |
+| `accountKind` | query | string | No | Required with `clientRequestId`. Omit for lists. `SPOT`, `CONTRACT` |
+| `accountId` | query | string | No | Required with `clientRequestId`. Omit for lists. |
 | `clientRequestId` | query | string | No | Creation request ID, 1 to 64 characters. |
 | `state` | query | string | No | state `CURRENT`, `HISTORY` |
 | `symbol` | query | string | No | Exact trading symbol. |
@@ -155,8 +157,6 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies"
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "accountKind=SPOT" \
-  --data-urlencode "accountId=10000001" \
   --data-urlencode "state=CURRENT"
 ```
 
@@ -177,15 +177,15 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies"
 
 `GET /openapi/v1/mc-trade/twap/strategies/{strategyId}/batches` · `READ`
 
-Returns a page of batches and the parent strategy from the same read snapshot.
+Returns a page of batches and the parent strategy from the same read snapshot. Access is checked against the strategy’s own account.
 
 ### Request parameters
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `strategyId` | path | string | Yes | TWAP parent strategy identifier. |
-| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
-| `accountId` | query | string | Yes | Complete trading account ID. |
+| `accountKind` | query | string | No | Optional for personal accounts. Validated for format only. It does not filter results. `SPOT`, `CONTRACT` |
+| `accountId` | query | string | No | Optional for personal accounts. Validated for format only. It does not filter results. |
 | `current` | query | integer | No | Page number. Defaults to 1. |
 | `size` | query | integer | No | Page size from 1 to 100. Defaults to 20. |
 
@@ -198,23 +198,21 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies/
   -H "X-Access-Key: YOUR_ACCESS_KEY" \
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "accountKind=SPOT" \
-  --data-urlencode "accountId=10000001"
+  -H "X-Nonce: YOUR_NONCE"
 ```
 
 ## List TWAP fills
 
 `GET /openapi/v1/mc-trade/twap/fills` · `READ`
 
-Returns recorded fills. Time filters use inclusive UTC millisecond bounds. Omit `positionType` for spot accounts.
+Returns fills across linked spot and contract accounts. Time bounds are inclusive UTC milliseconds. Set `positionType` to return contract fills only.
 
 ### Request parameters
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
-| `accountId` | query | string | Yes | Complete trading account ID. |
+| `accountKind` | query | string | No | Optional for personal accounts. Validated for format only. It does not filter results. `SPOT`, `CONTRACT` |
+| `accountId` | query | string | No | Optional for personal accounts. Validated for format only. It does not filter results. |
 | `strategyId` | query | string | No | TWAP parent strategy identifier. |
 | `symbol` | query | string | No | Exact trading symbol. |
 | `side` | query | string | No | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
@@ -233,15 +231,13 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/fills" \
   -H "X-Access-Key: YOUR_ACCESS_KEY" \
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "accountKind=SPOT" \
-  --data-urlencode "accountId=10000001"
+  -H "X-Nonce: YOUR_NONCE"
 ```
 
 ## Stop a TWAP strategy
 
 `DELETE /openapi/v1/mc-trade/twap/strategies/{strategyId}` · `TRADE`
-
+ Access is checked against the strategy’s own account.
 Stops scheduling future batches and records outstanding cancellation requests. If `cancellationPending=true`, continue checking the strategy and its batches.
 
 ### Request parameters
@@ -249,8 +245,8 @@ Stops scheduling future batches and records outstanding cancellation requests. I
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `strategyId` | path | string | Yes | TWAP parent strategy identifier. |
-| `accountKind` | query | string | Yes | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
-| `accountId` | query | string | Yes | Complete trading account ID. |
+| `accountKind` | query | string | No | Optional for personal accounts. Validated for format only. It does not filter results. `SPOT`, `CONTRACT` |
+| `accountId` | query | string | No | Optional for personal accounts. Validated for format only. It does not filter results. |
 
 Response `data`: `CancelView`.
 
@@ -261,9 +257,7 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
   -H "X-Access-Key: YOUR_ACCESS_KEY" \
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "accountKind=SPOT" \
-  --data-urlencode "accountId=10000001"
+  -H "X-Nonce: YOUR_NONCE"
 ```
 
 ### `BatchPage`
@@ -363,6 +357,8 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
 
 | Field | Type | Description |
 | --- | --- | --- |
+| `accountId` | string | Full ID of the execution account. |
+| `accountKind` | string | Type of the execution account. |
 | `strategyId` | string | Strategy Id |
 | `orderId` | string | Order identifier from the execution venue. |
 | `dealId` | string | Fill identifier from the execution venue. |
@@ -387,7 +383,7 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
 | --- | --- | --- |
 | `previewToken` | string | Server-issued token for the previewed plan. |
 | `settings` | `TwapSettingsView` | Settings in force for the account or captured with the quote. |
-| `batchCount` | integer | Batch Count |
+| `batchCount` | integer | Divide the planned duration in seconds by the interval in seconds, round down and add one. |
 | `intervalSeconds` | integer | Interval between batches, in seconds. |
 | `firstOffsetSeconds` | integer | First Offset Seconds |
 | `plannedDurationSeconds` | integer | Total scheduled duration in seconds. |
@@ -458,7 +454,7 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
 | `maxRunningDurationMinutes` | integer / null | Longest allowed planned duration in minutes. |
 | `orderIntervalSeconds` | integer / null | Interval between child orders, in seconds. |
 | `initialized` | boolean | Initialized |
-| `version` | string | Version |
+| `version` | string | Opaque settings version. A symbol query returns a composite version. |
 | `firstExecutionMode` | string / null | First Execution Mode |
 | `contractSymbolScope` | string / null | Contract Symbol Scope |
 | `contractSymbols` | array of string / null | Contract Symbols |

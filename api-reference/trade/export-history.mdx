@@ -244,4 +244,4 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-trade/export-tasks/TASK_D
 
 ## List TWAP export history
 
-Send `source=TWAP`, `accountKind` and `accountId` to `GET /openapi/v1/mc-trade/export-tasks`. Use `pageSize` (default 20, maximum 100) and `cursor` for pagination. Keep the account scope and page size when fetching the next page.
+Send `source=TWAP` to `GET /openapi/v1/mc-trade/export-tasks`. Use `pageSize` (default 20, maximum 100) and `cursor` for pagination. Keep the account scope and page size when fetching the next page. Personal exports cover linked spot and contract accounts. Omit `accountKind` and `accountId` for creation, lookup, history and download.

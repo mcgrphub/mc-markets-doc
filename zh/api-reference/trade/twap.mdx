@@ -29,6 +29,7 @@ sidebarTitle: "TWAP 分时委托"
 | --- | --- | --- | --- | --- |
 | `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
 | `accountId` | query | string | 是 | Complete trading account ID. |
+| `symbol` | query | string | 否 | 精确品种，如 `BTCUSDC`。省略时读取历史配置。 |
 
 响应 `data`：`TwapSettingsView`。
 
@@ -41,7 +42,8 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/settings" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE" \
   --data-urlencode "accountKind=SPOT" \
-  --data-urlencode "accountId=10000001"
+  --data-urlencode "accountId=10000001" \
+  --data-urlencode "symbol=BTCUSDC"
 ```
 
 ## 预览 TWAP 计划
@@ -124,14 +126,14 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strate
 
 `GET /openapi/v1/mc-trade/twap/strategies` · `READ`
 
-传 `clientRequestId` 时仅查询该原创建意图，不可混入列表条件，返回 `NOT_FOUND`、`PROCESSING`、`CREATED` 或 `REJECTED`。省略编号时须传 `state`，返回分页列表。`status`、`from`、`to` 仅用于 `HISTORY`。
+传 `clientRequestId` 时仅查询该原创建意图，不可混入列表条件，返回 `NOT_FOUND`、`PROCESSING`、`CREATED` 或 `REJECTED`。省略编号时须传 `state`，返回分页列表。`status`、`from`、`to` 仅用于 `HISTORY`。 列表合并已绑定的个人现货和合约账户。指定 `positionType` 时只返回合约记录。
 
 ### 请求参数
 
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
-| `accountId` | query | string | 是 | Complete trading account ID. |
+| `accountKind` | query | string | 否 | 按 `clientRequestId` 查询时必填，列表可省略。 `SPOT`, `CONTRACT` |
+| `accountId` | query | string | 否 | 按 `clientRequestId` 查询时必填，列表可省略。 |
 | `clientRequestId` | query | string | 否 | Creation request ID, 1 to 64 characters. |
 | `state` | query | string | 否 | state `CURRENT`, `HISTORY` |
 | `symbol` | query | string | 否 | Exact trading symbol. |
@@ -155,8 +157,6 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies"
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "accountKind=SPOT" \
-  --data-urlencode "accountId=10000001" \
   --data-urlencode "state=CURRENT"
 ```
 
@@ -177,15 +177,15 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies"
 
 `GET /openapi/v1/mc-trade/twap/strategies/{strategyId}/batches` · `READ`
 
-返回同一读取时点的批次分页和母策略统计。
+返回同一读取时点的批次分页和母策略统计。 按策略所属账户鉴权。
 
 ### 请求参数
 
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
 | `strategyId` | path | string | 是 | TWAP parent strategy identifier. |
-| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
-| `accountId` | query | string | 是 | Complete trading account ID. |
+| `accountKind` | query | string | 否 | 个人账户可省略。仅校验格式，不参与筛选。 `SPOT`, `CONTRACT` |
+| `accountId` | query | string | 否 | 个人账户可省略。仅校验格式，不参与筛选。 |
 | `current` | query | integer | 否 | Page number. Defaults to 1. |
 | `size` | query | integer | 否 | Page size from 1 to 100. Defaults to 20. |
 
@@ -198,23 +198,21 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/strategies/
   -H "X-Access-Key: YOUR_ACCESS_KEY" \
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "accountKind=SPOT" \
-  --data-urlencode "accountId=10000001"
+  -H "X-Nonce: YOUR_NONCE"
 ```
 
 ## 查询 TWAP 成交
 
 `GET /openapi/v1/mc-trade/twap/fills` · `READ`
 
-分页查询已经归集的真实成交。时间筛选使用 UTC 毫秒闭区间，现货账户不接受 `positionType`。
+合并查询个人现货和合约成交。时间筛选使用 UTC 毫秒闭区间。指定 `positionType` 时只返回合约成交。
 
 ### 请求参数
 
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
-| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
-| `accountId` | query | string | 是 | Complete trading account ID. |
+| `accountKind` | query | string | 否 | 个人账户可省略。仅校验格式，不参与筛选。 `SPOT`, `CONTRACT` |
+| `accountId` | query | string | 否 | 个人账户可省略。仅校验格式，不参与筛选。 |
 | `strategyId` | query | string | 否 | TWAP parent strategy identifier. |
 | `symbol` | query | string | 否 | Exact trading symbol. |
 | `side` | query | string | 否 | Order side. A spot SELL reduces the holding. `BUY`, `SELL` |
@@ -233,15 +231,13 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/fills" \
   -H "X-Access-Key: YOUR_ACCESS_KEY" \
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "accountKind=SPOT" \
-  --data-urlencode "accountId=10000001"
+  -H "X-Nonce: YOUR_NONCE"
 ```
 
 ## 停止 TWAP 策略
 
 `DELETE /openapi/v1/mc-trade/twap/strategies/{strategyId}` · `TRADE`
-
+ 按策略所属账户鉴权。
 停止未来批次调度，并记录仍在处理的取消请求。若 `cancellationPending=true`，可继续查询母策略和批次。
 
 ### 请求参数
@@ -249,8 +245,8 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/fills" \
 | 参数 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
 | `strategyId` | path | string | 是 | TWAP parent strategy identifier. |
-| `accountKind` | query | string | 是 | Trading account type. Supply the exact value for the selected account. `SPOT`, `CONTRACT` |
-| `accountId` | query | string | 是 | Complete trading account ID. |
+| `accountKind` | query | string | 否 | 个人账户可省略。仅校验格式，不参与筛选。 `SPOT`, `CONTRACT` |
+| `accountId` | query | string | 否 | 个人账户可省略。仅校验格式，不参与筛选。 |
 
 响应 `data`：`CancelView`。
 
@@ -261,9 +257,7 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
   -H "X-Access-Key: YOUR_ACCESS_KEY" \
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "accountKind=SPOT" \
-  --data-urlencode "accountId=10000001"
+  -H "X-Nonce: YOUR_NONCE"
 ```
 
 ### `BatchPage`
@@ -363,6 +357,8 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
+| `accountId` | string | 实际成交账户完整编号。 |
+| `accountKind` | string | 实际成交账户类型。 |
 | `strategyId` | string | 母策略ID |
 | `orderId` | string | 真实订单号 |
 | `dealId` | string | 真实成交号 |
@@ -387,7 +383,7 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
 | --- | --- | --- |
 | `previewToken` | string | 服务端计划签名，不承载授权 |
 | `settings` | `TwapSettingsView` | 当前账户配置C |
-| `batchCount` | integer | 计划笔数=2×分钟+1 |
+| `batchCount` | integer | 计划总秒数除以发单间隔秒数，向下取整后加一。 |
 | `intervalSeconds` | integer | 发单间隔秒 |
 | `firstOffsetSeconds` | integer | 首笔相对创建时点偏移秒 |
 | `plannedDurationSeconds` | integer | 计划执行总跨度（秒）= plannedDurationMinutes×60 |
@@ -458,7 +454,7 @@ curl -sS -G -X DELETE "https://gateway.mcconnects.com/openapi/v1/mc-trade/twap/s
 | `maxRunningDurationMinutes` | integer / null | 计划执行时长上限（分钟）；约束下单 plannedDurationMinutes，未初始化可为null |
 | `orderIntervalSeconds` | integer / null | 子单发单间隔（秒），只读；未初始化可为null |
 | `initialized` | boolean | 所有有效配置及后台属性是否齐备 |
-| `version` | string | TWAP配置版本的完整十进制字符串 |
+| `version` | string | 配置版本为不透明字符串。按品种查询时返回组合版本。 |
 | `firstExecutionMode` | string / null | IMMEDIATE立即首笔，AFTER_INTERVAL等待一个间隔 |
 | `contractSymbolScope` | string / null | ALL全部合约品种，SPECIFIED指定合约品种 |
 | `contractSymbols` | array of string / null | 指定合约品种；SPECIFIED时非空，未初始化可为null |
