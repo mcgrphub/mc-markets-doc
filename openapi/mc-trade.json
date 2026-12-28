@@ -6925,7 +6925,7 @@
       "get": {
         "summary": "交易品种静态配置",
         "deprecated": false,
-        "description": "查询交易品种静态配置",
+        "description": "查询交易品种静态配置 `risk.commonOpenAllowed` 和 `risk.commonCloseAllowed` 表示共用配置。服务开启 RFQ 且该品种满足询价条件时，`risk.openAllowed` 和 `risk.closeAllowed` 均为 true。不能单凭这两个值判断订单是否会被接受。服务关闭 RFQ 时，从 `rfqSupported` 到 `protectionDeviationPercent` 的六个 RFQ 字段均为 null。",
         "operationId": "staticConfigBySymbol",
         "tags": [
           "交易"
@@ -8097,11 +8097,11 @@
                               },
                               "openAllowed": {
                                 "type": "boolean",
-                                "description": "批准配置是否允许开仓；品种下架时仍保留配置值。"
+                                "description": "汇总开仓状态"
                               },
                               "closeAllowed": {
                                 "type": "boolean",
-                                "description": "批准配置是否允许平仓；品种下架时仍保留配置值。"
+                                "description": "汇总平仓状态"
                               },
                               "restrictionVersion": {
                                 "type": "integer",
@@ -8445,6 +8445,46 @@
                                     "description": "优惠费率"
                                   }
                                 }
+                              },
+                              "commonOpenAllowed": {
+                                "type": "boolean",
+                                "nullable": true,
+                                "description": "共用开仓批准值"
+                              },
+                              "commonCloseAllowed": {
+                                "type": "boolean",
+                                "nullable": true,
+                                "description": "共用平仓批准值"
+                              },
+                              "rfqSupported": {
+                                "type": "boolean",
+                                "nullable": true,
+                                "description": "是否支持RFQ"
+                              },
+                              "rfqOpenRatioPct": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "RFQ开仓比例（百分数）"
+                              },
+                              "notionalThresholdUsdc": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "USDC名义金额门槛"
+                              },
+                              "extraFeeRatePercent": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "额外费率（百分数）"
+                              },
+                              "quoteValiditySeconds": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "报价有效秒数"
+                              },
+                              "protectionDeviationPercent": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "保护偏差（百分数）"
                               }
                             },
                             "required": [
@@ -11043,7 +11083,7 @@
       "post": {
         "summary": "创建成交历史 CSV 导出任务",
         "deprecated": false,
-        "description": "。TWAP 模式传 source=TWAP，日期使用可省略或为 null 的 UTC 毫秒闭区间，不允许传入旧 from/to 字段。",
+        "description": "TWAP 模式传 source=TWAP，日期使用可省略或为 null 的 UTC 毫秒闭区间，不允许传入旧 from/to 字段。指定 positionType 时只导出合约成交。个人账户可省略 accountKind 和 accountId，范围包含已绑定的现货和合约账户。",
         "operationId": "create_1",
         "tags": [
           "成交历史 CSV 导出"
@@ -11151,8 +11191,6 @@
                     "type": "object",
                     "required": [
                       "source",
-                      "accountKind",
-                      "accountId",
                       "clientRequestId",
                       "sort",
                       "timeZone"
@@ -11169,10 +11207,12 @@
                         "enum": [
                           "SPOT",
                           "CONTRACT"
-                        ]
+                        ],
+                        "description": "个人账户可省略。仅校验格式，不参与筛选。"
                       },
                       "accountId": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "个人账户可省略。仅校验格式，不参与筛选。"
                       },
                       "clientRequestId": {
                         "type": "string",
@@ -11844,7 +11884,7 @@
       "get": {
         "summary": "查询成交历史 CSV 导出任务",
         "deprecated": false,
-        "description": "。读取 TWAP 任务须沿用创建时相同的完整账户范围，可传 source=TWAP。",
+        "description": "读取 TWAP 任务可传 source=TWAP，按任务归属校验。个人账户可省略 accountKind 和 accountId，范围包含已绑定的现货和合约账户。",
         "operationId": "get_1",
         "tags": [
           "成交历史 CSV 导出"
@@ -12500,7 +12540,7 @@
       "get": {
         "summary": "下载成交历史 CSV",
         "deprecated": false,
-        "description": "。读取 TWAP 任务须沿用创建时相同的完整账户范围，可传 source=TWAP。",
+        "description": "读取 TWAP 任务可传 source=TWAP，按任务归属校验。个人账户可省略 accountKind 和 accountId，范围包含已绑定的现货和合约账户。",
         "operationId": "download_1",
         "tags": [
           "成交历史 CSV 导出"
@@ -12621,7 +12661,7 @@
       "get": {
         "summary": "查询当前用户三类 CSV 导出历史",
         "deprecated": false,
-        "description": "。TWAP 导出历史需传 source=TWAP 和完整账户范围，仅接受账户参数、pageSize、cursor。",
+        "description": "查询 TWAP 历史须传 source=TWAP，支持 pageSize 和 cursor。个人账户可省略 accountKind 和 accountId，范围包含已绑定的现货和合约账户。",
         "operationId": "page",
         "tags": [
           "统一导出历史"
@@ -17401,6 +17441,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "精确品种，如 `BTCUSDC`。省略时读取历史配置。"
           }
         ],
         "responses": {
@@ -17694,22 +17743,24 @@
           {
             "name": "accountKind",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "enum": [
                 "SPOT",
                 "CONTRACT"
               ]
-            }
+            },
+            "description": "按 `clientRequestId` 查询时必填，列表可省略。"
           },
           {
             "name": "accountId",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "按 `clientRequestId` 查询时必填，列表可省略。"
           },
           {
             "name": "clientRequestId",
@@ -17874,7 +17925,7 @@
           "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/TwapController.java",
           "line": 64
         },
-        "description": "传 `clientRequestId` 时仅查询该原创建意图，不可混入列表条件，返回 `NOT_FOUND`、`PROCESSING`、`CREATED` 或 `REJECTED`。省略编号时须传 `state`，返回分页列表。`status`、`from`、`to` 仅用于 `HISTORY`。",
+        "description": "传 `clientRequestId` 时仅查询该原创建意图，不可混入列表条件，返回 `NOT_FOUND`、`PROCESSING`、`CREATED` 或 `REJECTED`。省略编号时须传 `state`，返回分页列表。`status`、`from`、`to` 仅用于 `HISTORY`。列表合并已绑定的个人现货和合约账户。指定 `positionType` 时只返回合约记录。",
         "security": [
           {
             "McAccessKey": [],
@@ -17902,22 +17953,24 @@
           {
             "name": "accountKind",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "enum": [
                 "SPOT",
                 "CONTRACT"
               ]
-            }
+            },
+            "description": "个人账户可省略。仅校验格式，不参与筛选。"
           },
           {
             "name": "accountId",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "个人账户可省略。仅校验格式，不参与筛选。"
           },
           {
             "name": "current",
@@ -18007,22 +18060,24 @@
           {
             "name": "accountKind",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "enum": [
                 "SPOT",
                 "CONTRACT"
               ]
-            }
+            },
+            "description": "个人账户可省略。仅校验格式，不参与筛选。"
           },
           {
             "name": "accountId",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "个人账户可省略。仅校验格式，不参与筛选。"
           },
           {
             "name": "strategyId",
@@ -18152,7 +18207,7 @@
           "file": "mc-trade-service/src/main/java/com/mc/trade/service/web/openapi/TwapController.java",
           "line": 88
         },
-        "description": "分页查询已经归集的真实成交。时间筛选使用 UTC 毫秒闭区间，现货账户不接受 `positionType`。",
+        "description": "合并查询个人现货和合约成交。时间筛选使用 UTC 毫秒闭区间。指定 `positionType` 时只返回合约成交。",
         "security": [
           {
             "McAccessKey": [],
@@ -18180,22 +18235,24 @@
           {
             "name": "accountKind",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "enum": [
                 "SPOT",
                 "CONTRACT"
               ]
-            }
+            },
+            "description": "个人账户可省略。仅校验格式，不参与筛选。"
           },
           {
             "name": "accountId",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "个人账户可省略。仅校验格式，不参与筛选。"
           }
         ],
         "responses": {
@@ -21092,11 +21149,11 @@
               },
               "openAllowed": {
                 "type": "boolean",
-                "description": "批准配置是否允许开仓；品种下架时仍保留配置值。"
+                "description": "汇总开仓状态"
               },
               "closeAllowed": {
                 "type": "boolean",
-                "description": "批准配置是否允许平仓；品种下架时仍保留配置值。"
+                "description": "汇总平仓状态"
               },
               "restrictionVersion": {
                 "type": "integer",
@@ -21438,6 +21495,46 @@
                     "description": "优惠费率"
                   }
                 }
+              },
+              "commonOpenAllowed": {
+                "type": "boolean",
+                "nullable": true,
+                "description": "共用开仓批准值"
+              },
+              "commonCloseAllowed": {
+                "type": "boolean",
+                "nullable": true,
+                "description": "共用平仓批准值"
+              },
+              "rfqSupported": {
+                "type": "boolean",
+                "nullable": true,
+                "description": "是否支持RFQ"
+              },
+              "rfqOpenRatioPct": {
+                "type": "number",
+                "nullable": true,
+                "description": "RFQ开仓比例（百分数）"
+              },
+              "notionalThresholdUsdc": {
+                "type": "string",
+                "nullable": true,
+                "description": "USDC名义金额门槛"
+              },
+              "extraFeeRatePercent": {
+                "type": "string",
+                "nullable": true,
+                "description": "额外费率（百分数）"
+              },
+              "quoteValiditySeconds": {
+                "type": "integer",
+                "nullable": true,
+                "description": "报价有效秒数"
+              },
+              "protectionDeviationPercent": {
+                "type": "string",
+                "nullable": true,
+                "description": "保护偏差（百分数）"
               }
             },
             "required": [
@@ -21482,11 +21579,11 @@
           },
           "openAllowed": {
             "type": "boolean",
-            "description": "批准配置是否允许开仓；品种下架时仍保留配置值。"
+            "description": "汇总开仓状态"
           },
           "closeAllowed": {
             "type": "boolean",
-            "description": "批准配置是否允许平仓；品种下架时仍保留配置值。"
+            "description": "汇总平仓状态"
           },
           "restrictionVersion": {
             "type": "integer",
@@ -21828,6 +21925,46 @@
                 "description": "优惠费率"
               }
             }
+          },
+          "commonOpenAllowed": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "共用开仓批准值"
+          },
+          "commonCloseAllowed": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "共用平仓批准值"
+          },
+          "rfqSupported": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "是否支持RFQ"
+          },
+          "rfqOpenRatioPct": {
+            "type": "number",
+            "nullable": true,
+            "description": "RFQ开仓比例（百分数）"
+          },
+          "notionalThresholdUsdc": {
+            "type": "string",
+            "nullable": true,
+            "description": "USDC名义金额门槛"
+          },
+          "extraFeeRatePercent": {
+            "type": "string",
+            "nullable": true,
+            "description": "额外费率（百分数）"
+          },
+          "quoteValiditySeconds": {
+            "type": "integer",
+            "nullable": true,
+            "description": "报价有效秒数"
+          },
+          "protectionDeviationPercent": {
+            "type": "string",
+            "nullable": true,
+            "description": "保护偏差（百分数）"
           }
         },
         "required": [
@@ -29111,7 +29248,7 @@
           },
           "version": {
             "type": "string",
-            "description": "TWAP配置版本的完整十进制字符串"
+            "description": "配置版本为不透明字符串。按品种查询时返回组合版本。"
           },
           "firstExecutionMode": {
             "type": "string",
@@ -29150,7 +29287,7 @@
           },
           "batchCount": {
             "type": "integer",
-            "description": "计划笔数=2×分钟+1"
+            "description": "计划总秒数除以发单间隔秒数，向下取整后加一。"
           },
           "intervalSeconds": {
             "type": "integer",
@@ -29723,6 +29860,14 @@
           "executingCount": {
             "type": "integer",
             "description": "同一asOf母策略执行中笔数"
+          },
+          "accountId": {
+            "type": "string",
+            "description": "实际成交账户完整编号"
+          },
+          "accountKind": {
+            "type": "string",
+            "description": "实际成交账户类型"
           }
         }
       },

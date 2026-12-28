@@ -5954,6 +5954,10 @@
                     "title": "询价会话ID",
                     "type": "string",
                     "description": "询价会话 ID，来自闪兑汇率查询接口"
+                  },
+                  "clientRequestId": {
+                    "type": "string",
+                    "description": "网络重试时复用原编号。同一业务线、用户和操作在 60 秒内拒绝重复编号。省略或留空时跳过检查。重复提交被拒绝不代表首次请求已成功。"
                   }
                 },
                 "required": [
@@ -7204,7 +7208,7 @@
                               "failureReason": {
                                 "title": "失败原因",
                                 "type": "string",
-                                "description": "失败原因说明"
+                                "description": "失败原因。状态为 PENDING 且划转回执待复核时不展示内部原因。"
                               },
                               "errorCode": {
                                 "title": "失败错误码",
@@ -8181,7 +8185,7 @@
                               "failureReason": {
                                 "title": "失败原因",
                                 "type": "string",
-                                "description": "失败原因说明"
+                                "description": "失败原因。状态为 PENDING 且划转回执待复核时不展示内部原因。"
                               },
                               "errorCode": {
                                 "title": "失败错误码",
@@ -8997,7 +9001,7 @@
                         "failureReason": {
                           "title": "失败原因",
                           "type": "string",
-                          "description": "失败原因说明"
+                          "description": "失败原因。状态为 PENDING 且划转回执待复核时不展示内部原因。"
                         },
                         "errorCode": {
                           "title": "失败错误码",
@@ -18175,7 +18179,7 @@
           "failureReason": {
             "title": "失败原因",
             "type": "string",
-            "description": "失败原因说明"
+            "description": "失败原因。状态为 PENDING 且划转回执待复核时不展示内部原因。"
           },
           "errorCode": {
             "title": "失败错误码",

@@ -244,4 +244,4 @@ curl -sS "https://gateway.mcconnects.com/openapi/v1/mc-trade/export-tasks/TASK_D
 
 ## 查询 TWAP 导出历史
 
-向 `GET /openapi/v1/mc-trade/export-tasks` 传入 `source=TWAP`、`accountKind` 和 `accountId`。分页支持 `pageSize`（默认 20，最大 100）和 `cursor`。续页使用相同的账户范围和页大小。
+向 `GET /openapi/v1/mc-trade/export-tasks` 传入 `source=TWAP`。分页支持 `pageSize`（默认 20，最大 100）和 `cursor`。续页使用相同的账户范围和页大小。 个人导出范围包含已绑定的现货和合约账户。创建、查询、查看历史及下载均可省略 `accountKind` 和 `accountId`。

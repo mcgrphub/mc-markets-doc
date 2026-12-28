@@ -258,7 +258,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/order
 
 An unknown symbol may be omitted from the response array. If a placeholder item is returned, its `mt5` and `risk` are `null`. Handle both cases as configuration not found.
 
-`risk.openAllowed` and `risk.closeAllowed` are the values stored in the approved configuration. They remain available after delisting and do not by themselves determine whether an order will be accepted.
+`risk.commonOpenAllowed` and `risk.commonCloseAllowed` show the common settings. When RFQ is enabled and available for the symbol, both `risk.openAllowed` and `risk.closeAllowed` are true. These flags alone do not guarantee order acceptance. When RFQ is disabled at the service level, the six RFQ fields from `rfqSupported` through `protectionDeviationPercent` are null.
 
 ### Query / path parameters
 
@@ -447,8 +447,16 @@ An unknown symbol may be omitted from the response array. If a placeholder item 
 | id | string | Configuration ID |
 | symbol | string | Trading Symbol Identifier |
 | version | integer | Configuration Version |
-| openAllowed | boolean | Whether the approved configuration allows opening positions. The stored value is retained when the symbol is delisted. |
-| closeAllowed | boolean | Whether the approved configuration allows closing positions. The stored value is retained when the symbol is delisted. |
+| openAllowed | boolean | Combined opening status |
+| closeAllowed | boolean | Combined closing status |
+| commonOpenAllowed | boolean | Approved common opening setting |
+| commonCloseAllowed | boolean | Approved common closing setting |
+| rfqSupported | boolean | Whether the symbol supports RFQ |
+| rfqOpenRatioPct | number | RFQ opening ratio in percent |
+| notionalThresholdUsdc | string | Notional threshold in USDC |
+| extraFeeRatePercent | string | Extra fee rate in percent |
+| quoteValiditySeconds | integer | Quote lifetime in seconds |
+| protectionDeviationPercent | string | Protection deviation in percent |
 | restrictionVersion | integer (int64) | Non-negative restriction version, independent of the configuration `version`. |
 | restrictionEffectiveAtMs | integer (int64) or `null` | UTC epoch milliseconds when the restriction became effective. Returns `null` if no restriction event has taken effect since initialization. |
 | longAnnualRate | string | Long Annualized Rate |
