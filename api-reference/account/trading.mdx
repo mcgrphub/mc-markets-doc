@@ -11,7 +11,6 @@ Paths in this group use the `/openapi/v1/mc-account/` prefix.
 | Method | Path | Permission | Description |
 | --- | --- | --- | --- |
 | POST | /openapi/v1/mc-account/transaction/transaction/record/page | READ | Paginate transaction records |
-| POST | /openapi/v1/mc-account/transaction/exchange/v2 | TRADE | Flash conversion (quote-supported) |
 | POST | /openapi/v1/mc-account/transaction/account/record/page | READ | Paginate fund account ledger records |
 | GET | `/openapi/v1/mc-account/transaction/user-transfer/recipients/{recipientUid}/validation` | READ | Validate a transfer recipient |
 | POST | `/openapi/v1/mc-account/transaction/transaction/record/transactionId/{id}` | READ | Get transaction record by transaction ID |
@@ -196,48 +195,6 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
   -d '{
   "current": 1,
   "size": 20
-}' 
-```
-
----
-
-## Flash conversion (quote-supported)
-
-`POST /openapi/v1/mc-account/transaction/exchange/v2` — permission `TRADE`.
-
-Complete a flash conversion. First call [Query flash conversion exchange rate](/api-reference/account/exchange-rate#query-flash-conversion-exchange-rate) to get a valid `quoteSessionId`.
-
-### Request body (JSON)
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| trackingId | string | No | Unique request tracking ID |
-| clientRequestId | string | No | Reuse the same ID on network retries. For the same user, business line and operation, duplicate IDs are rejected for 60 seconds. Omit it or leave it blank to skip this check. A rejection does not confirm the original result. |
-| symbol | string | Yes | e.g. BTC/USDT |
-| exchangeSymbol | string | Yes | e.g. BTC/USDT |
-| amount | number | Yes | Exchange amount / quantity of the exchange symbol; Minimum: 1e-08 |
-| quoteSessionId | string | Yes | Quote session ID from the flash conversion rate quote |
-
-### Response `data` fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| data | string | `data` is a scalar of this type |
-
-```bash
-curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transaction/exchange/v2" \
-  -H "X-Access-Key: YOUR_ACCESS_KEY" \
-  -H "X-Signature: YOUR_SIGNATURE" \
-  -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  -H "Content-Type: application/json" \
-  -d '{
-  "trackingId": "exchange-demo-001",
-  "clientRequestId": "exchange-request-001",
-  "symbol": "BTC",
-  "exchangeSymbol": "USDT",
-  "amount": 0.01,
-  "quoteSessionId": "QUOTE_DEMO_001"
 }' 
 ```
 

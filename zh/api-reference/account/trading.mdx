@@ -11,7 +11,6 @@ description: "交易相关 OpenAPI 接口。"
 | 方法 | 路径 | 权限 | 描述 |
 | --- | --- | --- | --- |
 | POST | /openapi/v1/mc-account/transaction/transaction/record/page | READ | 分页查询交易记录 |
-| POST | /openapi/v1/mc-account/transaction/exchange/v2 | TRADE | 闪兑（支持询价） |
 | POST | /openapi/v1/mc-account/transaction/account/record/page | READ | 分页查询资金流水记录 |
 | GET | `/openapi/v1/mc-account/transaction/user-transfer/recipients/{recipientUid}/validation` | READ | 校验转账收款用户 |
 | POST | `/openapi/v1/mc-account/transaction/transaction/record/transactionId/{id}` | READ | 按交易 ID 查询交易记录详情 |
@@ -196,48 +195,6 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transacti
   -d '{
   "current": 1,
   "size": 20
-}' 
-```
-
----
-
-## 闪兑（支持询价）
-
-`POST /openapi/v1/mc-account/transaction/exchange/v2` — 权限 `TRADE`。
-
-完成闪兑兑换。需先调用[闪兑汇率查询](/zh/api-reference/account/exchange-rate#闪兑汇率查询)获取有效的 `quoteSessionId`。
-
-### 请求体（JSON）
-
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| trackingId | string | 否 | 用于跟踪请求的唯一标识 |
-| clientRequestId | string | 否 | 网络重试时复用原编号。同一业务线、用户和操作在 60 秒内拒绝重复编号。省略或留空时跳过检查。重复提交被拒绝不代表首次请求已成功。 |
-| symbol | string | 是 | 如 BTC/USDT |
-| exchangeSymbol | string | 是 | 如 BTC/USDT |
-| amount | number | 是 | 兑换金额/兑换币种的数量; 最小值: 1e-08 |
-| quoteSessionId | string | 是 | 询价会话 ID，来自闪兑汇率查询接口 |
-
-### 响应 `data` 字段
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| data | string | `data` 为该类型标量 |
-
-```bash
-curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-account/transaction/exchange/v2" \
-  -H "X-Access-Key: YOUR_ACCESS_KEY" \
-  -H "X-Signature: YOUR_SIGNATURE" \
-  -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  -H "Content-Type: application/json" \
-  -d '{
-  "trackingId": "exchange-demo-001",
-  "clientRequestId": "exchange-request-001",
-  "symbol": "BTC",
-  "exchangeSymbol": "USDT",
-  "amount": 0.01,
-  "quoteSessionId": "QUOTE_DEMO_001"
 }' 
 ```
 

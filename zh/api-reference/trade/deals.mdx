@@ -175,6 +175,9 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/deals/hist
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | taskId | string | 任务的不透明唯一标识 |
+| source | string | TWAP 成交导出返回 TWAP，普通任务省略。 |
+| accountKind | string | 仅单账户 TWAP 任务返回，取值为 SPOT 或 CONTRACT。 |
+| accountId | string | 单账户 TWAP 任务创建时的账户编号。合并任务和普通任务省略。 |
 | dataset | string | 任务数据集; 可选值：`DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | 创建时冻结的规范语言码 |
 | sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`; 可为空 |
@@ -261,6 +264,9 @@ HTTP `202 Accepted`; 任务异步生成。
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | taskId | string | 任务的不透明唯一标识 |
+| source | string | TWAP 成交导出返回 TWAP，普通任务省略。 |
+| accountKind | string | 仅单账户 TWAP 任务返回，取值为 SPOT 或 CONTRACT。 |
+| accountId | string | 单账户 TWAP 任务创建时的账户编号。合并任务和普通任务省略。 |
 | dataset | string | 任务数据集; 可选值：`DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | 创建时冻结的规范语言码 |
 | sourceView | string | 原来源 SPOT、CONTRACT、PORTFOLIO；旧任务可能为空; 可选值：`SPOT`, `CONTRACT`, `PORTFOLIO`; 可为空 |
@@ -307,7 +313,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/deals
 
 ## TWAP 成交 CSV 导出
 
-创建时传 `source=TWAP`、`clientRequestId`、`sort=DEAL_TIME_DESC` 和 IANA `timeZone`。查询或下载时使用创建任务的同一账户范围。 个人导出范围包含已绑定的现货和合约账户。创建、查询、查看历史及下载均可省略 `accountKind` 和 `accountId`。
+创建时传 `source=TWAP`、`clientRequestId`、`sort=DEAL_TIME_DESC` 和 IANA `timeZone`。查询或下载时使用创建任务的同一账户范围。 个人导出范围包含已绑定的现货和合约账户。兼容参数 `accountKind` 和 `accountId` 仅校验格式，不用于筛选。创建、查询、查看历史及下载均可省略 `accountKind` 和 `accountId`。
 
 `fromMs`、`toMs` 使用 UTC 毫秒闭区间，可以省略或传 null。TWAP 模式不接受普通成交导出的 `from`、`to`。可用筛选为 `strategyId`、`symbol`、`side` 和 `positionType`，指定 `positionType` 时仅导出合约成交。
 

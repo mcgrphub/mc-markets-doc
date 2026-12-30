@@ -175,6 +175,9 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/deals/hist
 | Field | Type | Description |
 | --- | --- | --- |
 | taskId | string | Opaque unique task identifier |
+| source | string | TWAP for TWAP fill exports. Omitted for regular tasks. |
+| accountKind | string | SPOT or CONTRACT for a single-account TWAP task. Omitted for combined or regular tasks. |
+| accountId | string | Account ID captured when creating a single-account TWAP task. Omitted for combined or regular tasks. |
 | dataset | string | Task dataset; Allowed values: `DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | Normalized language code fixed at creation |
 | sourceView | string | Original source: SPOT, CONTRACT, or PORTFOLIO; may be empty for older tasks; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO`; Nullable |
@@ -261,6 +264,9 @@ HTTP `202 Accepted`; The task is generated asynchronously.
 | Field | Type | Description |
 | --- | --- | --- |
 | taskId | string | Opaque unique task identifier |
+| source | string | TWAP for TWAP fill exports. Omitted for regular tasks. |
+| accountKind | string | SPOT or CONTRACT for a single-account TWAP task. Omitted for combined or regular tasks. |
+| accountId | string | Account ID captured when creating a single-account TWAP task. Omitted for combined or regular tasks. |
 | dataset | string | Task dataset; Allowed values: `DEAL_HISTORY`, `ORDER_HISTORY`, `FUNDING_FEE_HISTORY`, `POSITION_CURRENT`, `ORDER_CURRENT` |
 | language | string | Normalized language code fixed at creation |
 | sourceView | string | Original source: SPOT, CONTRACT, or PORTFOLIO; may be empty for older tasks; Allowed values: `SPOT`, `CONTRACT`, `PORTFOLIO`; Nullable |
@@ -307,7 +313,7 @@ curl -sS -X POST "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/deals
 
 ## TWAP fill CSV export
 
-To create the task, send `source=TWAP`, `clientRequestId`, `sort=DEAL_TIME_DESC` and an IANA `timeZone`. Use the same account scope when reading or downloading the task. Personal exports cover linked spot and contract accounts. Omit `accountKind` and `accountId` for creation, lookup, history and download.
+To create the task, send `source=TWAP`, `clientRequestId`, `sort=DEAL_TIME_DESC` and an IANA `timeZone`. Use the same account scope when reading or downloading the task. Personal exports cover linked spot and contract accounts. Omit `accountKind` and `accountId` for creation, lookup, history and download. For personal accounts, the optional legacy parameters `accountKind` and `accountId` are checked for format only and do not filter results.
 
 `fromMs` and `toMs` are inclusive UTC millisecond bounds. You can omit them or send null. Omit the ordinary export fields `from` and `to` in TWAP mode. Optional filters include `strategyId`, `symbol`, `side` and `positionType`. Set `positionType` to export contract fills only.
 

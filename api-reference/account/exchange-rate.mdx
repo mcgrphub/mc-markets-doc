@@ -12,7 +12,6 @@ Paths in this group use the `/openapi/v1/mc-account/` prefix.
 | --- | --- | --- | --- |
 | GET | /openapi/v1/mc-account/exchange-rate/query/usd | READ | Query USD exchange rate |
 | GET | `/openapi/v1/mc-account/exchange-rate/query/{symbolType}/{baseCurrency}/{targetCurrency}` | READ | Query exchange rates |
-| GET | `/openapi/v1/mc-account/exchange-rate/convert-rate/{from}/{to}` | READ | Get currency conversion rate |
 
 <Note>
   The interactive Playground is disabled. Sign requests with AK/SK as described in [Authentication](/authentication). See [Base URL](/api-reference/base-url) for the gateway host.
@@ -72,75 +71,4 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/exchange-rate/
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE"
-```
-
----
-
-## Query flash conversion exchange rate
-
-`GET /openapi/v1/mc-account/exchange-rate/convert-rate/{from}/{to}` — permission `READ`.
-
-For USDT to BTC, set `from` to USDT and `to` to BTC.
-
-### Query / path parameters
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| from | string | Yes | Source symbol / symbol to convert from |
-| to | string | Yes | Target symbol / symbol to convert to |
-| fromAmount | number | No | User-entered amount of the source symbol (`from`); used to estimate fees and expected receipt |
-
-### Response `data` fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| exchangeRate | string | Exchange Rate |
-| timestamp | string | Timestamp |
-| oneFromToQuantity | string | Quantity of [to] currency exchangeable for 1 [from] currency |
-| oneToFromQuantity | string | Quantity of [from] currency exchangeable for 1 [to] currency |
-| bookPriceDotMap | object | Quotes from the exchange rate conversion process - includes multiple conversion steps, key=currency pair (Warning: only available in non-production environments, used for testing exchange rate accuracy) |
-| baseExchangeRate | string | Base exchange rate (before fee deduction / free quota application), used for testing verification |
-| baseExchangeRateDisplay | string | Base exchange rate display value |
-| fromAmount | string | User-input source currency amount (from amount) |
-| fromAmountDisplay | string | User-input source currency amount display value |
-| fromAmountScale | integer | User-input source currency amount display precision |
-| freeQuotaFromAmount | string | Today's remaining free quota (from amount, used for calculating fee-free tier) |
-| freeQuotaFromAmountDisplay | string | Today's remaining free quota (from amount) display value |
-| feeAmount | string | Actual fee charged (from amount) |
-| feeAmountDisplay | string | Actual fee charged (from amount) display value |
-| feeAmountScale | integer | Actual fee charged (from amount) display precision |
-| netFromAmount | string | Net amount actually used in exchange (from amount) = fromAmount - feeAmount |
-| netFromAmountDisplay | string | Net amount actually used in exchange (from amount) display value |
-| toAmount | string | Expected amount. For USDC, UDC or USC, round down to the account currency precision, capped at 8 decimal places. For other currencies, round down to 8 decimal places. |
-| toAmountDisplay | string | Amount formatted for the target currency, for display only. |
-| toAmountScale | integer | Number of decimal places used to display the target currency. |
-| convertFeePercent | string | Flash exchange fee percentage (deducted from the source amount) |
-| dailyFreeConvertFeeQuotaUsd | string | Daily free flash exchange fee quota (USDC equivalent, accumulated per user, reset at UTC+8 daily cutover) |
-| dailyRemainingFreeConvertFeeQuotaUsd | string | Today's remaining free flash exchange fee quota (USDC equivalent, accumulated per user, reset at UTC+8 daily cutover) |
-| dailyRemainingFreeConvertFeeQuotaUsdDisplay | string | Today's remaining free flash exchange fee quota (USDC equivalent) display value |
-| expireTimestamp | string | Quote expiry timestamp, in milliseconds |
-| quoteSessionId | string | Quote Session ID |
-
-`bookPriceDotMap` fields:
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `<key>` | object | Quotes from the exchange rate conversion process - includes multiple conversion steps, key=currency pair (Warning: only available in non-production environments, used for testing exchange rate accuracy) |
-
-`bookPriceDotMap.<key>` map value fields:
-
-| Field | Type | Description |
-| --- | --- | --- |
-| buyPrice | number | Bid Price |
-| sellPrice | number | Ask Price |
-| midPrice | number | Mid Price |
-| timestamp | integer | Timestamp |
-
-```bash
-curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/exchange-rate/convert-rate/BTC/USDT" \
-  -H "X-Access-Key: YOUR_ACCESS_KEY" \
-  -H "X-Signature: YOUR_SIGNATURE" \
-  -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "fromAmount=1.23"
 ```

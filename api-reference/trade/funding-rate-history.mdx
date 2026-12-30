@@ -28,6 +28,8 @@ Sign requests with AK/SK as described in [Authentication](/authentication). See 
 | symbol | string | Yes | Exact symbol identifier; queried without changing case |
 | fromTimestamp | integer | Yes | Inclusive start in Unix milliseconds (UTC), from 0 to 9007199254740991 |
 | toTimestamp | integer | Yes | Inclusive end in Unix milliseconds (UTC); the interval must not exceed 604800000 milliseconds |
+| rateView | string | No | Defaults to RAW for the original rate. Use DIRECTIONAL for long and short financing rates. Values are case-sensitive. Empty or repeated values are invalid. |
+| businessLineId | integer | No | Normally omitted. The gateway determines the business line. If supplied, the value must occur once and match the current business line. |
 
 ### Response `data` fields
 
@@ -35,8 +37,16 @@ Sign requests with AK/SK as described in [Authentication](/authentication). See 
 | --- | --- | --- |
 | points | array | Complete settlement points in strictly increasing time order; [] when there is no history |
 | currentRate | string | Latest original decimal rate text, without multiplication by 100 or truncation |
-| nextSettlementAtTimestamp | string | Next settlement time in Unix milliseconds (UTC); null only when the source record is missing; Nullable |
+| nextSettlementAtTimestamp | integer | Next settlement time in Unix milliseconds (UTC); null only when the source record is missing; Nullable |
 | payerDirection | string | LONG_PAYS_SHORT for a positive rate, SHORT_PAYS_LONG for a negative rate, and NEUTRAL for zero; Allowed values: `LONG_PAYS_SHORT`, `SHORT_PAYS_LONG`, `NEUTRAL` |
+| businessLineId | integer | Business line ID verified by the gateway. |
+| rateView | string | Returned view, RAW or DIRECTIONAL. |
+| longFinancingRate | string | Hourly long financing rate as exact decimal text, without multiplying by 100. |
+| shortFinancingRate | string | Hourly short financing rate as exact decimal text, without multiplying by 100. |
+| financingRateVersion | integer | Financing rate calculation version, currently 2. |
+| financingConfigRevision | string | Configuration revision used to calculate this snapshot. |
+| financingSnapshotId | string | Financing snapshot ID, identical across views for the same snapshot. |
+| financingSnapshotTimestamp | integer | Latest financing snapshot time in Unix milliseconds (UTC). |
 
 `points[]` items:
 
@@ -44,6 +54,15 @@ Sign requests with AK/SK as described in [Authentication](/authentication). See 
 | --- | --- | --- |
 | settledAtTimestamp | integer | Settlement time in Unix milliseconds (UTC); strictly increasing within the inclusive interval |
 | rate | string | Original decimal rate text, preserving precision |
+| longFinancingRate | string | Hourly long financing rate as exact decimal text, without multiplying by 100. |
+| shortFinancingRate | string | Hourly short financing rate as exact decimal text, without multiplying by 100. |
+| financingRateVersion | integer | Financing rate calculation version, currently 2. |
+| financingConfigRevision | string | Configuration revision used to calculate this snapshot. |
+| financingSnapshotId | string | Financing snapshot ID, identical across views for the same snapshot. |
+
+Use Unix milliseconds (UTC) for both endpoints. The end must be at or after the start. Both views retain the original rate. For older records without a directional snapshot, the financing rates, version, revision and snapshot fields are `null`.
+
+Invalid parameters can return HTTP 200 with business code `303`. An unavailable rate query returns HTTP 503 with `TRADE_QUERY_UNAVAILABLE`.
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/funding-rates/history" \
@@ -51,7 +70,8 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/funding-ra
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "rateView=DIRECTIONAL" \
   --data-urlencode "symbol=BTCUSDT" \
-  --data-urlencode "fromTimestamp=1" \
-  --data-urlencode "toTimestamp=1"
+  --data-urlencode "fromTimestamp=1791705600000" \
+  --data-urlencode "toTimestamp=1792310400000"
 ```

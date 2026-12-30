@@ -12,7 +12,6 @@ description: "汇率相关 OpenAPI 接口。"
 | --- | --- | --- | --- |
 | GET | /openapi/v1/mc-account/exchange-rate/query/usd | READ | 美元汇率查询 |
 | GET | `/openapi/v1/mc-account/exchange-rate/query/{symbolType}/{baseCurrency}/{targetCurrency}` | READ | 汇率查询 |
-| GET | `/openapi/v1/mc-account/exchange-rate/convert-rate/{from}/{to}` | READ | 查询币种换算汇率 |
 
 <Note>
   Playground 已关闭。请按 [认证](/zh/authentication) 使用 AK/SK 签名后调用。Base URL 见 [基础 URL](/zh/api-reference/base-url)。
@@ -72,75 +71,4 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/exchange-rate/
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE"
-```
-
----
-
-## 闪兑汇率查询
-
-`GET /openapi/v1/mc-account/exchange-rate/convert-rate/{from}/{to}` — 权限 `READ`。
-
-若 USDT 兑 BTC , 则 from 为 USDT, to 为 BTC
-
-### 查询 / 路径参数
-
-| 参数 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| from | string | 是 | 兑出币种/兑换前币种 |
-| to | string | 是 | 兑入币种/兑换后币种 |
-| fromAmount | number | 否 | 用户输入的消耗币种数量（from 数量），用于试算手续费与预计到账 |
-
-### 响应 `data` 字段
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| exchangeRate | string | 汇率 |
-| timestamp | string | 汇率报价时间戳（毫秒） |
-| oneFromToQuantity | string | 1个[from]币可兑换[to]币的数量 |
-| oneToFromQuantity | string | 1 个[to]币可兑换[from]币的数量 |
-| bookPriceDotMap | object | 汇率转换过程的的报价-包含多个汇率转换步骤,key=币对（警告：仅非生产环境有数据，用于测试汇率准确性） |
-| baseExchangeRate | string | 基础汇率（未扣手续费/未应用免费额度前），用于测试验证 |
-| baseExchangeRateDisplay | string | 基础汇率展示值 |
-| fromAmount | string | 用户输入的消耗币种数量（from 数量） |
-| fromAmountDisplay | string | 用户输入的消耗币种数量展示值 |
-| fromAmountScale | integer | 用户输入的消耗币种数量展示精度 |
-| freeQuotaFromAmount | string | 当日剩余免费额度（from 数量，用于计算免手续费区间） |
-| freeQuotaFromAmountDisplay | string | 当日剩余免费额度（from 数量）展示值 |
-| feeAmount | string | 实收手续费（from 数量） |
-| feeAmountDisplay | string | 实收手续费（from 数量）展示值 |
-| feeAmountScale | integer | 实收手续费（from 数量）展示精度 |
-| netFromAmount | string | 实际参与兑换的净额（from 数量）= fromAmount - feeAmount |
-| netFromAmountDisplay | string | 实际参与兑换的净额（from 数量）展示值 |
-| toAmount | string | 预计到账数量。兑入 USDC、UDC 或 USC 时按账户货币精度向下取整，最多 8 位小数。其他币种向下取整至 8 位小数。 |
-| toAmountDisplay | string | 按兑入币种精度格式化的到账数量，仅用于展示 |
-| toAmountScale | integer | 兑入币种的展示小数位数 |
-| convertFeePercent | string | 闪兑手续费百分比(对兑出的数量进行扣减) |
-| dailyFreeConvertFeeQuotaUsd | string | 每日免费闪兑手续费额度（USDC等值，按用户累计，UTC+8日切） |
-| dailyRemainingFreeConvertFeeQuotaUsd | string | 今日剩余免费闪兑手续费额度（USDC等值，按用户累计，UTC+8日切） |
-| dailyRemainingFreeConvertFeeQuotaUsdDisplay | string | 今日剩余免费闪兑手续费额度（USDC等值）展示值 |
-| expireTimestamp | string | 报价过期时间戳, 毫秒级 |
-| quoteSessionId | string | 报价会话ID |
-
-`bookPriceDotMap` 字段：
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| `<key>` | object | 汇率转换过程的的报价-包含多个汇率转换步骤,key=币对（警告：仅非生产环境有数据，用于测试汇率准确性） |
-
-`bookPriceDotMap.<key>` 映射值字段：
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| buyPrice | number | 买价 |
-| sellPrice | number | 卖价 |
-| midPrice | number | 中间价 |
-| timestamp | integer | 时间戳 |
-
-```bash
-curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/exchange-rate/convert-rate/BTC/USDT" \
-  -H "X-Access-Key: YOUR_ACCESS_KEY" \
-  -H "X-Signature: YOUR_SIGNATURE" \
-  -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE" \
-  --data-urlencode "fromAmount=1.23"
 ```
