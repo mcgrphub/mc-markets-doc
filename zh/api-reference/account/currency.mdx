@@ -11,7 +11,6 @@ description: "币种相关 OpenAPI 接口。"
 | 方法 | 路径 | 权限 | 描述 |
 | --- | --- | --- | --- |
 | GET | /openapi/v1/mc-account/symbol/list | READ | 查询币种网络列表 |
-| GET | /openapi/v1/mc-account/symbol/exchange/list | READ | 查询可兑换币种列表 |
 | GET | `/openapi/v1/mc-account/symbol/detail/{id}` | READ | 查询币种详情 |
 
 <Note>
@@ -50,39 +49,6 @@ description: "币种相关 OpenAPI 接口。"
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/symbol/list" \
-  -H "X-Access-Key: YOUR_ACCESS_KEY" \
-  -H "X-Signature: YOUR_SIGNATURE" \
-  -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE"
-```
-
----
-
-## 查询可兑换币种列表
-
-`GET /openapi/v1/mc-account/symbol/exchange/list` — 权限 `READ`。
-
-
-### 响应 `data` 字段
-
-`data` 为对象数组。元素字段见下表。
-
-`data[]` 元素：
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| symbolId | string | 币种ID |
-| symbolType | string | 币种类型; 可选值：`CRYPTO`, `FIAT` |
-| symbol | string | 币种名称 |
-| minTradeUnit | string | 最小动账单位 |
-| pricePrecision | integer | 价格精度 |
-| exchangeRate | string | 汇率 |
-| minExchangeAmount | string | 最小闪兑金额 |
-| exchangeOutStatus | integer | 是否可兑出：0 否，1 是 |
-| exchangeInStatus | integer | 是否可兑入：0 否，1 是 |
-
-```bash
-curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/symbol/exchange/list" \
   -H "X-Access-Key: YOUR_ACCESS_KEY" \
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \

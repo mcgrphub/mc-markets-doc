@@ -28,6 +28,8 @@ description: "按后端 main 公开契约维护的接口。"
 | symbol | string | 是 | 精确品种标识，原值查询，不更改大小写 |
 | fromTimestamp | integer | 是 | UTC epoch 毫秒左闭边界，0 至 9007199254740991 |
 | toTimestamp | integer | 是 | UTC epoch 毫秒右闭边界，跨度不超过604800000 |
+| rateView | string | 否 | 省略时为 RAW（原始费率）。传 DIRECTIONAL 可查询多空方向融资费率。区分大小写，不能传空值或重复传入。 |
+| businessLineId | integer | 否 | 通常省略。业务线由网关确定。如传入，只能传一次且必须与当前业务线一致。 |
 
 ### 响应 `data` 字段
 
@@ -35,8 +37,16 @@ description: "按后端 main 公开契约维护的接口。"
 | --- | --- | --- |
 | points | array | 完整结算点，严格按时间递增；无历史为[] |
 | currentRate | string | 最新原始十进制费率文本，不乘100，不截断 |
-| nextSettlementAtTimestamp | string | 下一结算点 UTC epoch 毫秒，源记录确实缺失时为null; 可为空 |
+| nextSettlementAtTimestamp | integer | 下一结算点 UTC epoch 毫秒，源记录确实缺失时为null; 可为空 |
 | payerDirection | string | LONG_PAYS_SHORT 正费率，SHORT_PAYS_LONG 负费率，NEUTRAL 零费率; 可选值：`LONG_PAYS_SHORT`, `SHORT_PAYS_LONG`, `NEUTRAL` |
+| businessLineId | integer | 网关确认的业务线 ID。 |
+| rateView | string | 本次返回的视图，RAW 或 DIRECTIONAL。 |
+| longFinancingRate | string | 多头每小时融资费率，保留原始小数文本，不乘以 100。 |
+| shortFinancingRate | string | 空头每小时融资费率，保留原始小数文本，不乘以 100。 |
+| financingRateVersion | integer | 融资费率计算版本，当前为 2。 |
+| financingConfigRevision | string | 生成该快照时的配置修订号。 |
+| financingSnapshotId | string | 融资费率快照 ID，同一快照在两种视图中的 ID 相同。 |
+| financingSnapshotTimestamp | integer | 最新融资费率快照的 UTC Unix 毫秒时间戳。 |
 
 `points[]` 元素：
 
@@ -44,6 +54,15 @@ description: "按后端 main 公开契约维护的接口。"
 | --- | --- | --- |
 | settledAtTimestamp | integer | 结算时刻 UTC epoch 毫秒，闭区间内严格递增 |
 | rate | string | 原始精确十进制费率文本，保留精度 |
+| longFinancingRate | string | 多头每小时融资费率，保留原始小数文本，不乘以 100。 |
+| shortFinancingRate | string | 空头每小时融资费率，保留原始小数文本，不乘以 100。 |
+| financingRateVersion | integer | 融资费率计算版本，当前为 2。 |
+| financingConfigRevision | string | 生成该快照时的配置修订号。 |
+| financingSnapshotId | string | 融资费率快照 ID，同一快照在两种视图中的 ID 相同。 |
+
+起止时间均为 UTC 毫秒，结束时间不得早于开始时间。两种视图均保留原始费率。缺少方向快照的旧记录中，融资费率、版本、配置修订号和快照字段为 `null`。
+
+参数无效时可能返回 HTTP 200 和业务码 `303`。费率查询暂不可用时返回 HTTP 503 和 `TRADE_QUERY_UNAVAILABLE`。
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/funding-rates/history" \
@@ -51,7 +70,8 @@ curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-trade/trade/funding-ra
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \
   -H "X-Nonce: YOUR_NONCE" \
+  --data-urlencode "rateView=DIRECTIONAL" \
   --data-urlencode "symbol=BTCUSDT" \
-  --data-urlencode "fromTimestamp=1" \
-  --data-urlencode "toTimestamp=1"
+  --data-urlencode "fromTimestamp=1791705600000" \
+  --data-urlencode "toTimestamp=1792310400000"
 ```

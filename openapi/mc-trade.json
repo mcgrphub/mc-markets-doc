@@ -11850,6 +11850,25 @@
                         "downloadAvailable": {
                           "type": "boolean",
                           "description": "服务端确认对象完整且未过期时为 true"
+                        },
+                        "source": {
+                          "type": "string",
+                          "description": "TWAP 成交导出返回 TWAP，普通任务省略。",
+                          "enum": [
+                            "TWAP"
+                          ]
+                        },
+                        "accountKind": {
+                          "type": "string",
+                          "description": "仅单账户 TWAP 任务返回，取值为 SPOT 或 CONTRACT。",
+                          "enum": [
+                            "SPOT",
+                            "CONTRACT"
+                          ]
+                        },
+                        "accountId": {
+                          "type": "string",
+                          "description": "单账户 TWAP 任务创建时的账户编号。合并任务和普通任务省略。"
                         }
                       }
                     },
@@ -12476,6 +12495,25 @@
                         "downloadAvailable": {
                           "type": "boolean",
                           "description": "服务端确认对象完整且未过期时为 true"
+                        },
+                        "source": {
+                          "type": "string",
+                          "description": "TWAP 成交导出返回 TWAP，普通任务省略。",
+                          "enum": [
+                            "TWAP"
+                          ]
+                        },
+                        "accountKind": {
+                          "type": "string",
+                          "description": "仅单账户 TWAP 任务返回，取值为 SPOT 或 CONTRACT。",
+                          "enum": [
+                            "SPOT",
+                            "CONTRACT"
+                          ]
+                        },
+                        "accountId": {
+                          "type": "string",
+                          "description": "单账户 TWAP 任务创建时的账户编号。合并任务和普通任务省略。"
                         }
                       }
                     },
@@ -13303,6 +13341,25 @@
                               "downloadAvailable": {
                                 "type": "boolean",
                                 "description": "服务端确认对象完整且未过期时为 true"
+                              },
+                              "source": {
+                                "type": "string",
+                                "description": "TWAP 成交导出返回 TWAP，普通任务省略。",
+                                "enum": [
+                                  "TWAP"
+                                ]
+                              },
+                              "accountKind": {
+                                "type": "string",
+                                "description": "仅单账户 TWAP 任务返回，取值为 SPOT 或 CONTRACT。",
+                                "enum": [
+                                  "SPOT",
+                                  "CONTRACT"
+                                ]
+                              },
+                              "accountId": {
+                                "type": "string",
+                                "description": "单账户 TWAP 任务创建时的账户编号。合并任务和普通任务省略。"
                               }
                             }
                           }
@@ -16213,7 +16270,7 @@
       "get": {
         "summary": "查询资金费率结算历史与最新方向",
         "deprecated": false,
-        "description": "",
+        "description": "七日内的闭区间查询。旧记录缺少方向快照时，相关融资字段仍返回 null。参数无效时可返回 HTTP 200 和业务码 303。",
         "operationId": "history",
         "tags": [
           "资金费率"
@@ -16238,7 +16295,10 @@
             "schema": {
               "type": "integer",
               "description": "UTC epoch 毫秒左闭边界，0 至 9007199254740991",
-              "example": "1791705600000"
+              "example": 1791705600000,
+              "format": "int64",
+              "minimum": 0,
+              "maximum": 9007199254740991
             }
           },
           {
@@ -16249,8 +16309,36 @@
             "schema": {
               "type": "integer",
               "description": "UTC epoch 毫秒右闭边界，跨度不超过604800000",
-              "example": "1792310400000"
+              "example": 1792310400000,
+              "format": "int64",
+              "minimum": 0,
+              "maximum": 9007199254740991
             }
+          },
+          {
+            "name": "rateView",
+            "required": false,
+            "description": "省略时为 RAW（原始费率）。传 DIRECTIONAL 可查询多空方向融资费率。区分大小写，不能传空值或重复传入。",
+            "schema": {
+              "type": "string",
+              "default": "RAW",
+              "enum": [
+                "RAW",
+                "DIRECTIONAL"
+              ]
+            },
+            "in": "query"
+          },
+          {
+            "name": "businessLineId",
+            "required": false,
+            "description": "通常省略。业务线由网关确定。如传入，只能传一次且必须与当前业务线一致。",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "in": "query"
           }
         ],
         "responses": {
@@ -16704,6 +16792,32 @@
                               "rate": {
                                 "type": "string",
                                 "description": "原始精确十进制费率文本，保留精度"
+                              },
+                              "longFinancingRate": {
+                                "type": "string",
+                                "description": "多头每小时融资费率，保留原始小数文本，不乘以 100。",
+                                "nullable": true
+                              },
+                              "shortFinancingRate": {
+                                "type": "string",
+                                "description": "空头每小时融资费率，保留原始小数文本，不乘以 100。",
+                                "nullable": true
+                              },
+                              "financingRateVersion": {
+                                "type": "integer",
+                                "description": "融资费率计算版本，当前为 2。",
+                                "format": "int32",
+                                "nullable": true
+                              },
+                              "financingConfigRevision": {
+                                "type": "string",
+                                "description": "生成该快照时的配置修订号。",
+                                "nullable": true
+                              },
+                              "financingSnapshotId": {
+                                "type": "string",
+                                "description": "融资费率快照 ID，同一快照在两种视图中的 ID 相同。",
+                                "nullable": true
                               }
                             }
                           }
@@ -16713,7 +16827,7 @@
                           "description": "最新原始十进制费率文本，不乘100，不截断"
                         },
                         "nextSettlementAtTimestamp": {
-                          "type": "string",
+                          "type": "integer",
                           "description": "下一结算点 UTC epoch 毫秒，源记录确实缺失时为null",
                           "nullable": true,
                           "format": "int64"
@@ -16726,6 +16840,52 @@
                             "SHORT_PAYS_LONG",
                             "NEUTRAL"
                           ]
+                        },
+                        "businessLineId": {
+                          "type": "integer",
+                          "description": "网关确认的业务线 ID。",
+                          "format": "int64",
+                          "minimum": 1
+                        },
+                        "rateView": {
+                          "type": "string",
+                          "description": "本次返回的视图，RAW 或 DIRECTIONAL。",
+                          "enum": [
+                            "RAW",
+                            "DIRECTIONAL"
+                          ]
+                        },
+                        "longFinancingRate": {
+                          "type": "string",
+                          "description": "多头每小时融资费率，保留原始小数文本，不乘以 100。",
+                          "nullable": true
+                        },
+                        "shortFinancingRate": {
+                          "type": "string",
+                          "description": "空头每小时融资费率，保留原始小数文本，不乘以 100。",
+                          "nullable": true
+                        },
+                        "financingRateVersion": {
+                          "type": "integer",
+                          "description": "融资费率计算版本，当前为 2。",
+                          "format": "int32",
+                          "nullable": true
+                        },
+                        "financingConfigRevision": {
+                          "type": "string",
+                          "description": "生成该快照时的配置修订号。",
+                          "nullable": true
+                        },
+                        "financingSnapshotId": {
+                          "type": "string",
+                          "description": "融资费率快照 ID，同一快照在两种视图中的 ID 相同。",
+                          "nullable": true
+                        },
+                        "financingSnapshotTimestamp": {
+                          "type": "integer",
+                          "description": "最新融资费率快照的 UTC Unix 毫秒时间戳。",
+                          "format": "int64",
+                          "nullable": true
                         }
                       }
                     },
@@ -16767,6 +16927,9 @@
               }
             },
             "headers": {}
+          },
+          "503": {
+            "description": "费率查询暂不可用，业务码 503，消息 TRADE_QUERY_UNAVAILABLE。"
           }
         },
         "security": [

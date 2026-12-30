@@ -11,7 +11,6 @@ Paths in this group use the `/openapi/v1/mc-account/` prefix.
 | Method | Path | Permission | Description |
 | --- | --- | --- | --- |
 | GET | /openapi/v1/mc-account/symbol/list | READ | Query symbol network list |
-| GET | /openapi/v1/mc-account/symbol/exchange/list | READ | Query exchangeable symbol list |
 | GET | `/openapi/v1/mc-account/symbol/detail/{id}` | READ | Get currency details |
 
 <Note>
@@ -50,39 +49,6 @@ Paths in this group use the `/openapi/v1/mc-account/` prefix.
 
 ```bash
 curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/symbol/list" \
-  -H "X-Access-Key: YOUR_ACCESS_KEY" \
-  -H "X-Signature: YOUR_SIGNATURE" \
-  -H "X-Timestamp: YOUR_TIMESTAMP" \
-  -H "X-Nonce: YOUR_NONCE"
-```
-
----
-
-## Query exchangeable symbol list
-
-`GET /openapi/v1/mc-account/symbol/exchange/list` — permission `READ`.
-
-
-### Response `data` fields
-
-`data` is an array of objects. Element fields follow.
-
-`data[]` items:
-
-| Field | Type | Description |
-| --- | --- | --- |
-| symbolId | string | Currency identifier |
-| symbolType | string | Currency type; Allowed values: `CRYPTO`, `FIAT` |
-| symbol | string | Currency Name |
-| minTradeUnit | string | Minimum Transfer Unit |
-| pricePrecision | integer | Price digits |
-| exchangeRate | string | Exchange Rate |
-| minExchangeAmount | string | Minimum Exchange Amount |
-| exchangeOutStatus | integer | Whether source is available, [0: No, 1: Yes] |
-| exchangeInStatus | integer | Whether target is available, [0: No, 1: Yes] |
-
-```bash
-curl -sS -G "https://gateway.mcconnects.com/openapi/v1/mc-account/symbol/exchange/list" \
   -H "X-Access-Key: YOUR_ACCESS_KEY" \
   -H "X-Signature: YOUR_SIGNATURE" \
   -H "X-Timestamp: YOUR_TIMESTAMP" \

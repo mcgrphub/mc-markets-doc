@@ -17,7 +17,9 @@ Referenced from [`AGENTS.md`](AGENTS.md) — do not duplicate these tables inlin
 | API 网关 | API Gateway | |
 | 资金账户 | Fund account | Fund balances |
 | 券面年化 | Nominal annual rate | Used for `couponNominalAnnualRate`; retain the percent unit from the schema |
-| 闪兑 | Flash conversion | |
+| 方向融资费率 | Directional financing rate | 每小时小数率 |
+| 融资费率快照 | Financing snapshot | 费率和配置的历史记录 |
+| 闪兑历史 | Conversion history | 仅用于历史记录与导出 |
 | 储备金证明（PoR） | Proof of Reserves (PoR) | |
 | 币种 | Symbol / Currency | Prefer consistency with endpoint pages; Spec tag en uses Currency |
 | `READ` / `TRADE` / `WITHDRAW` | `READ` / `TRADE` / `WITHDRAW` | Keep as-is |
