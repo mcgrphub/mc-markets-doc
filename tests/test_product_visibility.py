@@ -9,6 +9,7 @@ HIDDEN = re.compile(
     r"/mc-account/(?:mlp|user-vaults|finance)(?:/|\b)"
     r"|/mc-trade/trade/(?:positions|orders)/current/export\b"
     r"|/mc-account/(?:symbol/exchange/list|transaction/exchange/v2|exchange-rate/convert-rate)(?:/|\b)"
+    r"|EXCHANGE_RATE_QUOTE_INVALID|EXCHANGE_SYMBOL_ERROR"
     r"|quoteSessionId|vault|金库|理财|mlp_|earn_|finance-account", re.I
 )
 
